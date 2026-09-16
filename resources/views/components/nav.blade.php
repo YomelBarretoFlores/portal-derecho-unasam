@@ -30,15 +30,24 @@
             </span>
         </a>
 
-        {{-- Menú desktop --}}
-        <div class="hidden items-center gap-1 lg:flex">
+        {{-- Menú de escritorio.
+
+             El punto de corte es «xl» (1280 px) y no «lg» (1024). Medido: la
+             barra completa —marca, seis entradas y los botones— ocupa 1179 px,
+             así que a 1024 se salía 203 px por la derecha. Entre 1024 y 1279 se
+             usa el menú plegable, que ya funciona bien y no obliga a recortar
+             los nombres de los grupos hasta volverlos ilegibles. --}}
+        <div class="hidden items-center gap-1 xl:flex">
             <x-nav-link :href="route('home')">Inicio</x-nav-link>
 
             @foreach ($grupos as $label => $items)
                 <x-nav-dropdown :label="$label" :items="$items" />
             @endforeach
 
-            <x-nav-link :href="route('comunicados')">Comunicados</x-nav-link>
+            {{-- La revista va suelta, no dentro de un grupo: tiene identidad
+                 propia —su granate, su logo— y quince secciones con su propia
+                 barra. Colgarla de «Actualidad» la reduciría a una novedad más. --}}
+            <x-nav-link :href="route('revista')">Revista</x-nav-link>
         </div>
 
         {{-- Buscador + CTA + toggle móvil --}}
@@ -47,7 +56,7 @@
                  añade estado a una barra que ya gestiona tres desplegables. --}}
             <a href="{{ route('buscar') }}" wire:navigate.hover aria-label="Buscar en el portal"
                @if (request()->routeIs('buscar')) aria-current="page" @endif
-               class="hidden p-2 text-navy-800 transition-colors hover:text-navy-950 lg:inline-flex">
+               class="hidden p-2 text-navy-800 transition-colors hover:text-navy-950 xl:inline-flex">
                 <x-ui-icon name="buscar" class="h-5 w-5" />
             </a>
             <a href="https://unasam.edu.pe" target="_blank" rel="noopener"
@@ -55,7 +64,7 @@
                 Portal UNASAM
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
-            <button type="button" data-mobile-menu-toggle @click="mobile = !mobile" class="p-2 text-navy-900 lg:hidden"
+            <button type="button" data-mobile-menu-toggle @click="mobile = !mobile" class="p-2 text-navy-900 xl:hidden"
                     :aria-expanded="mobile" aria-controls="mobile-menu"
                     :aria-label="mobile ? 'Cerrar menú' : 'Abrir menú'">
                 <svg x-show="!mobile" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -69,7 +78,7 @@
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 -translate-y-2"
          x-transition:enter-end="opacity-100 translate-y-0"
-        class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-stone-200 bg-paper-deep lg:hidden">
+        class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-stone-200 bg-paper-deep xl:hidden">
         <div class="space-y-1 px-6 py-5">
             <a href="{{ route('home') }}" wire:navigate.hover @click="mobile = false" class="block py-2 font-medium text-navy-900">Inicio</a>
 
@@ -87,7 +96,7 @@
                 </div>
             @endforeach
 
-            <a href="{{ route('comunicados') }}" wire:navigate.hover @click="mobile = false" class="block border-t border-stone-100 py-2 font-medium text-navy-900">Comunicados</a>
+            <a href="{{ route('revista') }}" wire:navigate.hover @click="mobile = false" class="block border-t border-stone-100 py-2 font-medium text-navy-900">Revista</a>
             <a href="{{ route('buscar') }}" wire:navigate.hover @click="mobile = false" class="flex items-center gap-2 border-t border-stone-100 py-2 font-medium text-navy-900">
                 <x-ui-icon name="buscar" class="h-4 w-4" /> Buscar
             </a>
@@ -107,14 +116,16 @@
          En su lugar se marca el estado con la clase «js» en <html> (ver el layout)
          y se decide en CSS, que es inmune a cómo se analice el documento. --}}
     <nav data-sin-js aria-label="Navegación principal sin JavaScript"
-         class="flex gap-5 overflow-x-auto border-t border-stone-200 bg-paper-deep px-6 py-3 text-sm font-medium text-navy-900 lg:hidden">
+         class="flex gap-5 overflow-x-auto border-t border-stone-200 bg-paper-deep px-6 py-3 text-sm font-medium text-navy-900 xl:hidden">
         <a href="{{ route('home') }}">Inicio</a>
-        <a href="{{ route('presentacion') }}">La Facultad</a>
+        <a href="{{ route('historia') }}">La Facultad</a>
+        <a href="{{ route('presentacion') }}">El Programa</a>
         <a href="{{ route('plan-2023') }}">Plan de estudios</a>
+        <a href="{{ route('docentes') }}">Docentes</a>
         <a href="{{ route('revista') }}">Revista</a>
         <a href="{{ route('blog') }}">Blog</a>
-        <a href="{{ route('docentes') }}">Docentes</a>
         <a href="{{ route('comunicados') }}">Comunicados</a>
+        <a href="{{ route('documentos') }}">Documentos</a>
         <a href="{{ route('buscar') }}">Buscar</a>
     </nav>
 </header>

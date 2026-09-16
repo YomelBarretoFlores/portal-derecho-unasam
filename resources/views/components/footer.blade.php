@@ -1,41 +1,29 @@
 @php
     /**
-     * El mapa del pie refleja la misma arquitectura que el menú («La Facultad»,
-     * «Estudiantes», «Investigación»); antes usaba una agrupación distinta
-     * —Formación / Publicaciones / Institucional— que obligaba al lector a
-     * aprenderse dos mapas del mismo sitio.
+     * El pie reproduce la MISMA arquitectura que el menú («La Facultad», «El
+     * Programa», «Actualidad», «Transparencia»); antes usaba una agrupación
+     * distinta —Formación / Publicaciones / Institucional— que obligaba al
+     * lector a aprenderse dos mapas del mismo sitio.
      *
-     * Aquí no caben todas las páginas: el pie recoge las principales de cada
-     * grupo. La cobertura completa la garantiza el menú, y NavegacionTest
-     * comprueba que ninguna página pública quede fuera de ambos.
+     * Y aquí sí caben todas: el mapa se genera desde App\Support\Navegacion, de
+     * modo que una página nueva aparece en el pie el mismo día que entra en el
+     * menú, sin que nadie tenga que acordarse de añadirla en dos ficheros.
+     * Antes era una lista escrita a mano con «las principales de cada grupo», y
+     * cada vez que el menú cambiaba había que revisarla a ojo.
+     *
+     * La revista no está en ningún grupo —es una publicación con su propia
+     * barra—, así que se añade explícitamente al final.
      */
-    $mapa = [
-        'La Facultad' => [
-            ['Presentación', route('presentacion')],
-            ['Historia', route('historia')],
-            ['Misión y Visión', route('mision')],
-            ['Organigrama', route('organigrama')],
-            ['Plana docente', route('docentes')],
-        ],
-        'Estudiantes' => [
-            ['Plan de Estudios 2023', route('plan-2023')],
-            ['Competencias', route('competencias')],
-            ['Perfil de Egreso', route('perfil-egreso')],
-            ['Campo Laboral', route('campo-laboral')],
-            ['Documentos', route('documentos')],
-        ],
-        'Investigación' => [
-            ['Revista Derecho y Cultura', route('revista')],
-            ['Blog', route('blog')],
-            ['Estadísticas', route('estadisticas', 'matriculados')],
-            ['Comunicados', route('comunicados')],
-        ],
+    $mapa = \App\Support\Navegacion::enlaces();
+    $mapa['Publicación'] = [
+        ['Revista Derecho y Cultura', route('revista')],
+        ['Buscar en el portal', route('buscar')],
     ];
 @endphp
 
 <footer class="bg-navy-900 text-white">
     <div class="mx-auto max-w-7xl px-6 pb-7 pt-12">
-        <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-7">
 
             {{-- Marca + contacto + CTA --}}
             <div class="sm:col-span-2 lg:col-span-2">

@@ -59,6 +59,30 @@ class NavegacionTest extends TestCase
             'Páginas publicadas a las que no se llega navegando: '.implode(', ', $huerfanas));
     }
 
+    /**
+     * El menú agrupa por audiencia; el pie, por eso mismo, no puede quedarse con
+     * «las principales de cada grupo» escritas a mano. Se genera desde la misma
+     * fuente, y esto lo comprueba: si alguien vuelve a escribirlo a mano y se
+     * deja una página, el test lo dice.
+     */
+    public function test_the_footer_map_lists_every_navigable_page(): void
+    {
+        $pie = \App\Support\Navegacion::enlaces();
+        $urls = collect($pie)->flatten(1)->pluck(1)->all();
+
+        $fuera = collect($this->paginasNavegables())
+            ->reject(fn (string $nombre): bool => in_array(
+                $nombre === 'estadisticas' ? route($nombre, 'matriculados') : route($nombre),
+                $urls, true,
+            ))
+            // «buscar» y la revista se enlazan aparte: no pertenecen a ningún grupo.
+            ->reject(fn (string $nombre): bool => in_array($nombre, ['buscar'], true))
+            ->all();
+
+        $this->assertSame([], $fuera,
+            'Páginas ausentes del mapa del pie: '.implode(', ', $fuera));
+    }
+
     public function test_the_navigation_no_longer_has_a_catch_all_group(): void
     {
         // «Más» era el grupo donde caía todo lo que no encajaba en el organigrama.
@@ -66,7 +90,7 @@ class NavegacionTest extends TestCase
         $html = $this->get(route('home'))->assertOk()->getContent();
 
         $this->assertStringNotContainsString('>Más<', $html);
-        foreach (['La Facultad', 'Estudiantes', 'Investigación'] as $grupo) {
+        foreach (['La Facultad', 'El Programa', 'Actualidad', 'Transparencia'] as $grupo) {
             $this->assertStringContainsString($grupo, $html, "Falta el grupo «{$grupo}» en la navegación.");
         }
     }

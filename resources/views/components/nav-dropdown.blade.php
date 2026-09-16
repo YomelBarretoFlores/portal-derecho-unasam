@@ -2,6 +2,11 @@
 
 @php
     $active = collect($items)->contains(fn (array $item): bool => url()->current() === $item[1]);
+
+    // Un desplegable de diez entradas en una sola columna obliga a recorrer media
+    // pantalla de arriba abajo. A partir de siete se parte en dos columnas, que
+    // se leen de un vistazo y dejan el panel a la altura de los demás.
+    $dosColumnas = count($items) > 6;
 @endphp
 
 {{-- Dropdown accesible: abre por hover (ratón) y por el botón (clic, toque, Enter
@@ -31,8 +36,12 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 translate-y-0"
          x-transition:leave-end="opacity-0 -translate-y-1"
-         class="absolute left-0 top-full z-50 min-w-56 pt-2">
-        <div role="menu" aria-label="{{ $label }}" class="overflow-hidden rounded-[1.25rem] border border-stone-200 bg-white py-2 shadow-card-lg">
+         @class(['absolute left-0 top-full z-50 pt-2', 'min-w-56' => ! $dosColumnas, 'min-w-[30rem]' => $dosColumnas])>
+        <div role="menu" aria-label="{{ $label }}"
+             @class([
+                 'overflow-hidden rounded-[1.25rem] border border-stone-200 bg-white py-2 shadow-card-lg',
+                 'grid grid-cols-2 gap-x-2' => $dosColumnas,
+             ])>
             @foreach ($items as [$texto, $url])
                 <a href="{{ $url }}" wire:navigate.hover role="menuitem" @click="open = false"
                    class="block px-4 py-2.5 text-sm text-stone-600 transition-colors duration-150 hover:bg-stone-50 hover:text-navy-900">
