@@ -128,8 +128,16 @@ class HeroTest extends TestCase
 
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertStringContainsString('https://cdn.unasam.edu.pe/patio-2027.jpg', $html);
-        $this->assertStringNotContainsString('campus-derecho', $html);
+        // Se recorta la portada antes de la banda de cierre: esa banda también
+        // usa la fotografía del repositorio, y de forma legítima —tendrá su
+        // propio campo en el panel—. Lo que aquí se vigila es que la cabecera
+        // no siga sirviendo la foto de la aplicación cuando hay una puesta a
+        // mano, no que el archivo desaparezca de la página entera.
+        $cabecera = strstr($html, 'id="cierre"', before_needle: true);
+        $this->assertNotFalse($cabecera, 'No se encontró la banda de cierre para acotar la búsqueda.');
+
+        $this->assertStringContainsString('https://cdn.unasam.edu.pe/patio-2027.jpg', $cabecera);
+        $this->assertStringNotContainsString('campus-derecho', $cabecera);
     }
 
     public function test_without_a_configured_photograph_the_optimised_one_is_served(): void

@@ -24,4 +24,7 @@
     @include('sections.docentes-preview')
 
     @include('sections.blog-preview')
+
+    {{-- Maqueta con texto provisional: ver la cabecera del archivo. --}}
+    @include('sections.cierre')
 @endsection

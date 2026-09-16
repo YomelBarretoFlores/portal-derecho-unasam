@@ -8,7 +8,8 @@
     <x-divisor-ondulado posicion="superior" color="text-paper-deep" />
     <x-divisor-ondulado posicion="inferior" color="text-paper-deep" />
 
-    <div class="aurora -top-10 right-[8%] h-80 w-80 aurora-oro" aria-hidden="true"></div>
+    <div class="aurora -top-20 right-[4%] h-[34rem] w-[34rem] aurora-oro" aria-hidden="true"></div>
+    <div class="aurora bottom-[-6rem] left-[-4rem] h-[28rem] w-[28rem] aurora-granate" aria-hidden="true"></div>
 
     <div class="mx-auto max-w-7xl px-6">
     <div class="grid gap-14 lg:grid-cols-[1fr_440px] lg:gap-20">
@@ -46,7 +47,9 @@
                 {{-- La comilla es tipografía, no un icono: sale de la misma
                      familia de display que los titulares, así que la pieza
                      pertenece visiblemente al sistema. --}}
-                <span class="pointer-events-none absolute -right-2 -top-10 select-none font-display text-[11rem] font-extrabold leading-none text-white/[0.07]" aria-hidden="true">&rdquo;</span>
+                {{-- La comilla vive DENTRO del recuadro: a «-top-10» la recortaba el
+                     borde superior y parecía un error de pintado, no un adorno. --}}
+                <span class="pointer-events-none absolute right-5 top-2 select-none font-display text-[7rem] font-extrabold leading-[0.8] text-white/[0.10]" aria-hidden="true">&rdquo;</span>
                 <div class="accent-line"></div>
                 <blockquote class="relative mt-5 text-xl italic leading-relaxed text-white/90">
                     {{ $home['home_about_cita'] }}

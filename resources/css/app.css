@@ -687,11 +687,16 @@
        secciones claras para que no sean un rectángulo blanco. Va siempre por
        debajo del contenido y con opacidad muy baja: si se nota, está mal. */
     .aurora {
-        @apply pointer-events-none absolute -z-10 rounded-full blur-3xl;
+        @apply pointer-events-none absolute -z-10 rounded-full blur-2xl;
     }
-    .aurora-oro { background: radial-gradient(circle, rgba(174, 117, 31, 0.16), transparent 68%); }
-    .aurora-navy { background: radial-gradient(circle, rgba(23, 51, 92, 0.13), transparent 68%); }
-    .aurora-granate { background: radial-gradient(circle, rgba(98, 21, 39, 0.10), transparent 68%); }
+    /* El degradado radial ya se apaga solo hacia los bordes; el desenfoque de
+       64 px que tenía encima lo diluía hasta hacerlo invisible. Con 40 px de
+       desenfoque y el triple de opacidad se ve lo que se tiene que ver: un
+       tinte, no una mancha. El tamaño también importa — una aurora de 18 rem
+       desaparece; estas van de 26 a 40 rem. */
+    .aurora-oro { background: radial-gradient(circle, rgba(174, 117, 31, 0.42), transparent 70%); }
+    .aurora-navy { background: radial-gradient(circle, rgba(23, 51, 92, 0.24), transparent 70%); }
+    .aurora-granate { background: radial-gradient(circle, rgba(98, 21, 39, 0.20), transparent 70%); }
 
     /* ---- Greca ----
        El logo de la revista lleva una greca escalonada en el hombro de la «C»:
@@ -915,20 +920,29 @@ html:not(.sin-js) .bar-grow.is-visible {
             animation-range: entry 0% exit 100%;
         }
 
-        /* El contenido del hero se aparta al salir: sube un poco y se apaga,
-           de modo que la sección siguiente no lo empuja, lo releva. */
-        .hero-se-aparta {
-            animation: hero-se-aparta linear both;
-            animation-timeline: view();
-            animation-range: exit -10% exit 90%;
-        }
+        /* El hero se mide contra el SCROLL DE LA PÁGINA, no contra su propia
+           visibilidad.
 
-        /* La fotografía del hero se agranda despacio al bajar. Es el parallax
-           de escala, y aquí no hace falta el JavaScript de initParallax. */
+           Con view() no se movía nada, y por una razón concreta: view() mide
+           cuánto ha recorrido un elemento la pantalla, y el hero nace ya
+           visible y arriba del todo. Sus fases «entry» caen en posiciones de
+           scroll negativas, la línea de tiempo queda inactiva y el progreso
+           se queda en null. Estaba escrito, no fallaba y no hacía nada.
+
+           Con scroll(root) el rango es explícito en alto de ventana: a scroll
+           cero está al principio, a 90vh al final. Es determinista y se nota. */
         .zoom-scroll {
             animation: zoom-scroll linear both;
-            animation-timeline: view();
-            animation-range: entry 0% exit 100%;
+            animation-timeline: scroll(root block);
+            animation-range: 0 90vh;
+        }
+        /* El texto no empieza a apagarse hasta haber bajado un quinto de
+           pantalla: si empezara en cero, el titular se atenuaría con el primer
+           roce de la rueda del ratón. */
+        .hero-se-aparta {
+            animation: hero-se-aparta linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 20vh 80vh;
         }
     }
 }
@@ -951,7 +965,7 @@ html:not(.sin-js) .bar-grow.is-visible {
 }
 @keyframes zoom-scroll {
     from { transform: scale(1); }
-    to { transform: scale(1.12); }
+    to { transform: scale(1.16); }
 }
 
 /* La barra existe siempre; solo se mueve donde hay scroll-timeline. */

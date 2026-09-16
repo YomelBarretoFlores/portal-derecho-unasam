@@ -18,7 +18,9 @@
    ])>
 
     @if ($orden)
-        <span class="cifra-fondo absolute -right-2 -top-4 text-[5.5rem]" aria-hidden="true">{{ str_pad((string) $orden, 2, '0', STR_PAD_LEFT) }}</span>
+        {{-- Dentro del recuadro, no a caballo del borde: la baldosa recorta
+             y el número salía partido por la mitad. --}}
+        <span class="cifra-fondo absolute right-5 top-3 text-[4.5rem] leading-[0.8]" aria-hidden="true">{{ str_pad((string) $orden, 2, '0', STR_PAD_LEFT) }}</span>
     @endif
 
     <span class="marco-icono relative border-white/70 bg-white/70" aria-hidden="true">
