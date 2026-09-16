@@ -1,7 +1,9 @@
 @props(['label', 'items' => []])
 
 @php
-    $active = collect($items)->contains(fn (array $item): bool => url()->current() === $item[1]);
+    $actual = url()->current();
+    // El grupo se marca cuando la página que se está leyendo es una de las suyas.
+    $active = collect($items)->contains(fn (array $item): bool => $actual === $item[1]);
 
     // Un desplegable de diez entradas en una sola columna obliga a recorrer media
     // pantalla de arriba abajo. A partir de siete se parte en dos columnas, que
@@ -23,8 +25,8 @@
      class="relative">
     <button x-ref="trigger" type="button" @click="open = !open"
             aria-haspopup="true" :aria-expanded="open"
-            @if ($active) aria-current="page" @endif
-            class="flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium transition hover:bg-stone-100 hover:text-navy-900 {{ $active ? 'bg-stone-100 text-navy-950' : 'text-navy-800' }}">
+            @if ($active) aria-current="true" @endif
+            @class(['grupo-nav', 'esta-activo' => $active])>
         {{ $label }}
         <svg class="h-3.5 w-3.5 transition" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
     </button>
@@ -44,7 +46,8 @@
              ])>
             @foreach ($items as [$texto, $url])
                 <a href="{{ $url }}" wire:navigate.hover role="menuitem" @click="open = false"
-                   class="block px-4 py-2.5 text-sm text-stone-600 transition-colors duration-150 hover:bg-stone-50 hover:text-navy-900">
+                   @if ($actual === $url) aria-current="page" @endif
+                   @class(['opcion-menu', 'esta-activo' => $actual === $url])>
                     {{ $texto }}
                 </a>
             @endforeach

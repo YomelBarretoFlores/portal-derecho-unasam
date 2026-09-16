@@ -208,12 +208,32 @@ Carácter general: **refinado y discreto**. Geometría recta, micro-transiciones
 - **Focus:** borde navy-700 + anillo `ring-2 ring-navy-700/10`.
 
 ### Navigation
-- **Arquitectura:** agrupada por audiencia —**La Facultad · Estudiantes · Investigación · Comunicados**—, no por organigrama. Vive en `App\Support\Navegacion`, fuente única que alimenta el menú, el pie y las migas de pan: sin ella cada superficie acababa nombrando los mismos contenidos de forma distinta.
-- **Buscador:** enlace con lupa, no panel plegable. Funciona sin JavaScript y no añade estado a una barra que ya gestiona tres desplegables.
+- **Arquitectura:** agrupada por audiencia —**La Facultad · El Programa · Actualidad · Transparencia**, más **Revista** suelta—, no por organigrama ni por tipo de documento. Vive en `App\Support\Navegacion`, fuente única que alimenta el menú, el pie y las migas de pan: sin ella cada superficie acababa nombrando los mismos contenidos de forma distinta. El pie se **genera** desde ahí, no se escribe a mano.
+- **La Facultad y El Programa son cosas distintas.** El portal oficial de la UNASAM publica dos sitios, con misión, visión, objetivos, organigrama y documentos propios de cada uno. Nuestro contenido es hoy casi todo del Programa; «La Facultad» solo lleva lo que de verdad es suyo. Un grupo corto y cierto vale más que uno lleno y equivocado.
+- **Punto de corte `xl` (1280 px), no `lg`.** Medido: la barra completa ocupa 1179 px y a 1024 se salía 203 px. Entre 1024 y 1279 manda el plegable.
+- **Buscador:** enlace con lupa, no panel plegable. Funciona sin JavaScript y no añade estado a una barra que ya gestiona cuatro desplegables.
 - **Style:** barra fija sobre fondo blanco/papel; al hacer scroll gana fondo translúcido (`bg-white/80 backdrop-blur`) + hairline inferior (sin sombra).
-- **Links:** texto navy-800; hover muestra subrayado dorado animado (`.nav-link`); página activa marcada con una barra dorada de 1px bajo el enlace.
-- **Dropdowns:** panel recto, borde 1px; items en stone-600 con hover a navy-900. Accesibles por teclado (focus/Escape).
-- **Mobile:** menú desplegable que cierra al navegar; toggle con `aria-expanded`.
+- **Dropdowns:** panel curvo, borde 1px, accesible por teclado (focus/Escape). A partir de **siete** entradas se parte en dos columnas.
+- **Mobile:** menú desplegable que cierra al navegar; toggle con `aria-expanded`. El grupo de la página actual llega **ya abierto**.
+
+#### Estado activo y hover
+
+El estado se dice con **color**, no con un lavado gris. Cuatro clases, todas en `app.css`: `.enlace-nav` (enlace suelto), `.grupo-nav` (disparador de grupo), `.opcion-menu` (entrada del panel) y `.enlace-movil` / `.opcion-movil` (plegable). El modificador es `.esta-activo`.
+
+| Estado | Color | Peso | Marca |
+|---|---|---|---|
+| Reposo | navy-800 | 500 | — |
+| Hover / foco | `var(--acento)` | 500 | filete dorado de 2 px que crece desde el centro |
+| Activo | `var(--acento)` | **600** | filete dorado fijo |
+| Entrada activa del panel | `var(--acento)` sobre `var(--acento-tenue)` | 600 | barra dorada de 3 px al margen |
+
+**La Regla del Peso Delator.** Activo y hover comparten color a propósito —el cliente pidió que ambos se tiñan—, pero el **peso** los separa. Sin esa diferencia, pasar el ratón por la barra deja dos secciones aparentemente activas y el lector pierde la referencia de dónde está.
+
+**El acento manda, no el navy.** El color sale de `var(--acento)`, así que dentro de la revista la barra se marca en **granate** y en el resto del sitio en **navy**, sin duplicar una sola regla. Es la Regla de las Dos Casas aplicada a la navegación.
+
+**El dorado no tiñe texto.** Sigue la Regla del Filete Dorado: vive en la regla de 2 px y en la barra de 3 px, nunca en la letra ni en el fondo.
+
+**Ojo con la Capa que Gana.** Nada de este estado puede escribirse como utilidad en la plantilla: en Tailwind v4 `utilities` se emite después de `components`, así que un `hover:bg-stone-100` suelto ganaría por orden de cascada —no por especificidad— y devolvería el activo al gris. `LaRutaActivaSeMarcaTest` lo vigila.
 
 ### Hero fotográfico
 La portada abre con la fotografía institucional a sangre completa (el patio de la facultad, con el escudo en mosaico y la Cordillera Blanca al fondo), no encajonada a media pantalla. Sobre ella, **dos velos navy**: uno parejo (`navy-950/55`) que garantiza el contraste en cualquier zona de la imagen, y otro direccional (`from-navy-950 via-navy-950/75 to-navy-950/25`) que oscurece el lado del titular sin apagar la imagen entera. Al pie, una banda **opaca** —nunca translúcida— con las últimas publicaciones: su texto baja a 11px y su contraste no puede depender de qué haya detrás.

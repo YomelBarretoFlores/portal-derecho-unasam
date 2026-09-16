@@ -1,0 +1,118 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+/**
+ * El visitante tiene que saber en qué sección está.
+ *
+ * El estado activo existía —un filete dorado de 20 px bajo el enlace y un
+ * lavado gris en el grupo—, pero era tan discreto que el cliente no lo veía. Y
+ * las entradas del desplegable no tenían estado ninguno: se abría el grupo y
+ * las diez se veían iguales, aunque una fuera la página que se estaba leyendo.
+ *
+ * Ahora el estado se dice con color —el acento de la casa— y se marca en los
+ * cuatro sitios: el grupo, la entrada del panel, el enlace suelto y el menú
+ * plegable de móvil. Este test lo fija, porque es exactamente el tipo de
+ * detalle que un barrido de estilos aplana sin que nadie se entere.
+ */
+class LaRutaActivaSeMarcaTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public static function paginasConGrupo(): array
+    {
+        return [
+            'historia marca La Facultad' => ['historia', 'Historia'],
+            'presentación marca El Programa' => ['presentacion', 'Presentación'],
+            'blog marca Actualidad' => ['blog', 'Blog'],
+            'documentos marca Transparencia' => ['documentos', 'Documentos normativos'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('paginasConGrupo')]
+    public function test_the_current_page_is_marked_in_its_group_and_in_its_menu_entry(string $ruta, string $entrada): void
+    {
+        $html = $this->get(route($ruta))->assertOk()->getContent();
+
+        // El grupo que contiene la página.
+        $this->assertMatchesRegularExpression('/class="grupo-nav esta-activo"/', $html,
+            "El grupo de «{$ruta}» no queda marcado en la barra.");
+
+        // La entrada concreta dentro del panel, con su marca dorada.
+        $this->assertMatchesRegularExpression(
+            '/class="opcion-menu esta-activo"[^>]*>\s*'.preg_quote($entrada, '/').'/u', $html,
+            "La entrada «{$entrada}» no queda marcada dentro de su desplegable.");
+
+        // Y el menú plegable de móvil, que antes no tenía estado ninguno.
+        $this->assertStringContainsString('opcion-movil esta-activo', $html,
+            "El menú de móvil no marca la página actual en «{$ruta}».");
+    }
+
+    public function test_a_section_with_many_routes_stays_marked_in_its_inner_pages(): void
+    {
+        // La revista son quince páginas. Comparando solo la URL exacta, el
+        // enlace se apagaba en cuanto se entraba en cualquiera de sus secciones.
+        \App\Models\Revista::query()->create([
+            'nombre' => 'Derecho y Cultura',
+            'nombre_corto' => 'Derecho y Cultura',
+            'presentacion' => '<p>Presentación.</p>',
+            'enfoque_alcance' => '<p>Enfoque.</p>',
+            'unidad_responsable' => 'Unidad de Investigación',
+            'resolucion_numero' => '063-2026',
+            'resolucion_fecha' => '2026-07-06',
+            'resolucion_resumen' => 'Creación aprobada.',
+            'normas_publicacion' => '<p>Normas.</p>',
+            'introduccion_envios' => '<p>Introducción.</p>',
+            'contenido_preservacion' => '<p>Preservación.</p>',
+            'periodicidad' => 'Semestral',
+            'contacto_email' => 'revista@unasam.edu.pe',
+            'contenido_sobre' => '<p>Sobre la revista.</p>',
+            'estado_editorial' => \App\Enums\EditorialStatus::Published->value,
+        ]);
+
+        $html = $this->get(route('revista.sobre'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('class="enlace-nav esta-activo"', $html,
+            'La revista deja de marcarse al entrar en una de sus secciones.');
+    }
+
+    public function test_the_active_state_is_said_with_colour_not_with_a_grey_wash(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        foreach (['enlace-nav', 'grupo-nav', 'opcion-menu'] as $clase) {
+            $this->assertMatchesRegularExpression(
+                '/\.'.$clase.'[^{}]*\.esta-activo[^{}]*\{[^}]*color:\s*var\(--acento\)/s',
+                $css,
+                "«{$clase}» no tiñe el estado activo con var(--acento): el acento es lo que ".
+                'hace que la revista se marque en granate y el resto del sitio en navy.');
+        }
+
+        // Y el hover tiene que teñir igual: es lo que pidió el cliente.
+        foreach (['enlace-nav', 'grupo-nav', 'opcion-menu'] as $clase) {
+            $this->assertMatchesRegularExpression(
+                '/\.'.$clase.':hover[^{}]*\{[^}]*color:\s*var\(--acento\)/s',
+                $css,
+                "«{$clase}» no tiñe al pasar el ratón.");
+        }
+    }
+
+    public function test_the_markup_does_not_re_introduce_utilities_that_would_beat_the_state(): void
+    {
+        // La Regla de la Capa que Gana: en Tailwind v4 «utilities» se emite
+        // después de «components», así que un hover:bg-… o un text-navy-800
+        // suelto en la plantilla ganaría a estas reglas por orden de cascada, no
+        // por especificidad, y devolvería el activo al gris de antes.
+        foreach (['nav-link', 'nav-dropdown'] as $componente) {
+            $blade = file_get_contents(resource_path("views/components/{$componente}.blade.php"));
+
+            $this->assertStringNotContainsString('hover:bg-stone', $blade,
+                "«{$componente}» vuelve a pintar el hover con una utilidad.");
+            $this->assertStringNotContainsString('hover:text-navy', $blade,
+                "«{$componente}» vuelve a pintar el hover con una utilidad.");
+        }
+    }
+}

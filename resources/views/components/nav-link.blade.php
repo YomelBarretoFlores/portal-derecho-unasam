@@ -1,14 +1,18 @@
-@props(['href'])
+@props(['href', 'active' => null])
 
-@php $active = url()->current() === $href; @endphp
+@php
+    // «active» permite forzar el estado cuando la sección tiene más de una ruta:
+    // la revista son quince páginas, y comparando solo la URL exacta el enlace
+    // se apagaba en cuanto se entraba en «Sobre la revista» o en un artículo.
+    $activo = $active ?? (url()->current() === $href);
+@endphp
 
-<a href="{{ $href }}" wire:navigate.hover @if ($active) aria-current="page" @endif {{ $attributes->class([
-    'nav-link relative px-3.5 py-2 text-[15px] font-medium transition hover:bg-stone-100',
-    'text-navy-900' => $active,
-    'text-navy-800 hover:text-navy-900' => !$active,
-]) }}>
+{{-- Todo el estado —color, peso, filete— vive en .enlace-nav (app.css). Aquí no
+     se ponen utilidades de color: en Tailwind v4 la capa «utilities» se emite
+     después de «components», así que un hover:bg-… suelto ganaría por orden de
+     cascada y volvería a dejar el activo en gris. --}}
+<a href="{{ $href }}" wire:navigate.hover
+   @if ($activo) aria-current="page" @endif
+   {{ $attributes->class(['enlace-nav', 'esta-activo' => $activo]) }}>
     {{ $slot }}
-    @if ($active)
-        <span class="absolute -bottom-1 left-1/2 h-px w-5 -translate-x-1/2 bg-gold-400"></span>
-    @endif
 </a>

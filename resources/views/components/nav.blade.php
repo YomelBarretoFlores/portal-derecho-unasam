@@ -2,6 +2,7 @@
     // La arquitectura vive en App\Support\Navegacion: menú, pie y migas de pan
     // beben de la misma fuente para que no puedan volver a contradecirse.
     $grupos = \App\Support\Navegacion::enlaces();
+    $actual = url()->current();
 @endphp
 
 <header
@@ -47,7 +48,7 @@
             {{-- La revista va suelta, no dentro de un grupo: tiene identidad
                  propia —su granate, su logo— y quince secciones con su propia
                  barra. Colgarla de «Actualidad» la reduciría a una novedad más. --}}
-            <x-nav-link :href="route('revista')">Revista</x-nav-link>
+            <x-nav-link :href="route('revista')" :active="request()->routeIs('revista*')">Revista</x-nav-link>
         </div>
 
         {{-- Buscador + CTA + toggle móvil --}}
@@ -80,23 +81,35 @@
          x-transition:enter-end="opacity-100 translate-y-0"
         class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-stone-200 bg-paper-deep xl:hidden">
         <div class="space-y-1 px-6 py-5">
-            <a href="{{ route('home') }}" wire:navigate.hover @click="mobile = false" class="block py-2 font-medium text-navy-900">Inicio</a>
+            <a href="{{ route('home') }}" wire:navigate.hover @click="mobile = false"
+               @if ($actual === route('home')) aria-current="page" @endif
+               @class(['enlace-movil', 'esta-activo' => $actual === route('home')])>Inicio</a>
 
             @foreach ($grupos as $label => $items)
-                <div x-data="{ open: false }" class="border-t border-stone-100 pt-1">
-                    <button @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between py-2 font-medium text-navy-900">
+                @php $grupoActivo = collect($items)->contains(fn (array $i): bool => $actual === $i[1]); @endphp
+                {{-- El grupo de la página que se está leyendo llega ya abierto: si
+                     no, al abrir el menú en móvil hay que adivinar en cuál de los
+                     cuatro se está y desplegarlo a mano para comprobarlo. --}}
+                <div x-data="{ open: {{ $grupoActivo ? 'true' : 'false' }} }" class="border-t border-stone-100 pt-1">
+                    <button @click="open = !open" :aria-expanded="open"
+                            @if ($grupoActivo) aria-current="true" @endif
+                            @class(['enlace-movil flex w-full items-center justify-between', 'esta-activo' => $grupoActivo])>
                         {{ $label }}
                         <svg class="h-4 w-4 transition" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
                     </button>
                     <div x-show="open" x-cloak class="pl-3">
                         @foreach ($items as [$texto, $url])
-                            <a href="{{ $url }}" wire:navigate.hover @click="mobile = false" class="block py-1.5 text-sm text-stone-600 hover:text-navy-900">{{ $texto }}</a>
+                            <a href="{{ $url }}" wire:navigate.hover @click="mobile = false"
+                               @if ($actual === $url) aria-current="page" @endif
+                               @class(['opcion-movil', 'esta-activo' => $actual === $url])>{{ $texto }}</a>
                         @endforeach
                     </div>
                 </div>
             @endforeach
 
-            <a href="{{ route('revista') }}" wire:navigate.hover @click="mobile = false" class="block border-t border-stone-100 py-2 font-medium text-navy-900">Revista</a>
+            <a href="{{ route('revista') }}" wire:navigate.hover @click="mobile = false"
+               @if (request()->routeIs('revista*')) aria-current="page" @endif
+               @class(['enlace-movil border-t border-stone-100', 'esta-activo' => request()->routeIs('revista*')])>Revista</a>
             <a href="{{ route('buscar') }}" wire:navigate.hover @click="mobile = false" class="flex items-center gap-2 border-t border-stone-100 py-2 font-medium text-navy-900">
                 <x-ui-icon name="buscar" class="h-4 w-4" /> Buscar
             </a>
