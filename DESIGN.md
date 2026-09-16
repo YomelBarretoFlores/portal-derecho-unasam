@@ -293,6 +293,10 @@ Hubo dos pieles conviviendo durante una revisión: la recta —radios de 2-3 px,
 
 **La Regla del Desplegable.** Un menú desplegable **no** es una `.tarjeta`. Comparte radio y sombra, pero no debe levantarse ni teñirse de acento al pasar el ratón: eso lo hace parecer un destino, cuando es un contenedor de destinos.
 
+**La Regla de la Capa que Gana.** En Tailwind v4 la capa `utilities` se emite **después** de `components`, así que una utilidad escrita en el marcado gana a una regla de componente por muy específica que sea esta. Consecuencia práctica: **un estado `:hover` definido en `@layer components` no puede sobrescribir una propiedad que la propia vista fija con una utilidad.** Si lo intenta, cambia solo la mitad de lo que pretendía.
+
+Ya pasó una vez: `.group:hover .marco-icono` ponía fondo de acento y glifo blanco, pero las vistas escriben `bg-white/70` en el marcado. El fondo no cambiaba y el glifo sí, así que **el icono desaparecía al pasar el ratón** — blanco sobre blanco, contraste 1:1. No falla nada, se pinta perfectamente y solo se ve mirando. Por eso ese aviso pasó al tamaño, que es lo único que el marcado no fija. `ElIconoNoDesapareceAlPasarElRatonTest` lo vigila.
+
 **La Regla del Degradado Solidario.** Un degradado que difumina el borde de una banda tiene que apuntar al color de **esa banda**, no al del lienzo. Cuando el `body` pasó de blanco a papel y la cabecera interior a papel hondo, el degradado de la fotografía siguió apuntando al papel y dejó una costura vertical a media página en las veinte páginas interiores del sitio.
 
 ## 8. Maquetas pendientes de conectar

@@ -521,11 +521,24 @@
         border-color: color-mix(in srgb, var(--acento) 20%, transparent);
         background: var(--acento-tenue);
         color: var(--acento);
-        transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
+        transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth),
+                    border-color 0.25s var(--ease-smooth), transform 0.28s var(--ease-smooth);
     }
+    /* El icono NO se invierte al pasar por encima, y no es un capricho.
+       Esta regla decía «fondo de acento, glifo blanco», pero las dos piezas que
+       usan el marco lo escriben en el HTML con «bg-white/70». En Tailwind v4 la
+       capa «utilities» va después de «components», así que una utilidad del
+       HTML gana a una regla de componente por muy específica que sea esta: el
+       fondo seguía blanco y solo cambiaba el color del glifo. Resultado, un
+       icono blanco sobre un disco blanco — al pasar el ratón el icono
+       desaparecía.
+
+       Un estado :hover de componente no puede pelear contra una utilidad que el
+       propio marcado pone. Así que el aviso pasa a lo único que nadie sobrescribe
+       desde el HTML: el tamaño. */
     .group:hover .marco-icono {
-        background: var(--acento);
-        @apply text-white;
+        transform: scale(1.08);
+        border-color: white;
     }
 
     /* ---- Número de orden grande, de fondo ---- */
@@ -1067,7 +1080,8 @@ html:not(.sin-js) .bar-grow.is-visible {
     .foco-luz::after {
         opacity: 0 !important;
     }
-    .group:hover .boton-circular {
+    .group:hover .boton-circular,
+    .group:hover .marco-icono {
         transform: none !important;
     }
     .acordeon::details-content {
