@@ -32,4 +32,6 @@
             <div class="mt-10">{{ $documentos->links() }}</div>
         @endif
     </section>
+
+    <x-mas-en-seccion />
 @endsection

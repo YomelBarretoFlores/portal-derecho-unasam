@@ -45,4 +45,6 @@
             </aside>
         </div>
     </section>
+
+    <x-mas-en-seccion />
 @endsection

@@ -23,4 +23,6 @@
             <x-empty-state class="reveal mx-auto max-w-3xl" title="Estructura organizativa" description="Consulta los documentos institucionales disponibles del Programa de Derecho y Ciencias Políticas." action="Consultar documentos" :href="route('documentos')" />
         @endif
     </section>
+
+    <x-mas-en-seccion />
 @endsection

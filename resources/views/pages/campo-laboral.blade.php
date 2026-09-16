@@ -25,4 +25,6 @@
         </div>
         @endif
     </section>
+
+    <x-mas-en-seccion />
 @endsection

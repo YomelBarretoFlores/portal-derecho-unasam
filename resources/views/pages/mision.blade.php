@@ -27,4 +27,6 @@
             </x-reveal>
         </div>
     </section>
+
+    <x-mas-en-seccion />
 @endsection

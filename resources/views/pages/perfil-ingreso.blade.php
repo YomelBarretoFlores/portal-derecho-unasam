@@ -60,4 +60,6 @@
                  class="hidden w-56 shrink-0 select-none lg:block xl:w-64">
         </div>
     </section>
+
+    <x-mas-en-seccion />
 @endsection

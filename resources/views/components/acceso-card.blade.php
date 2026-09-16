@@ -23,11 +23,11 @@
         <span class="cifra-fondo absolute right-5 top-3 text-[4.5rem] leading-[0.8]" aria-hidden="true">{{ str_pad((string) $orden, 2, '0', STR_PAD_LEFT) }}</span>
     @endif
 
+    {{-- Cada acceso lleva el icono de su destino, no el mismo dibujo cuatro
+         veces: con un solo icono repetido las tarjetas eran indistinguibles de
+         un vistazo, que es lo contrario de lo que hace un acceso directo. --}}
     <span class="marco-icono relative border-white/70 bg-white/70" aria-hidden="true">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-            <path d="M4 5h11a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5Z"/>
-            <path d="M8 9h5M8 13h5"/>
-        </svg>
+        <x-acceso-icono :titulo="$titulo" :href="$href" />
     </span>
 
     <h3 class="relative mt-6 text-lg font-semibold leading-snug text-navy-900">{{ $titulo }}</h3>
