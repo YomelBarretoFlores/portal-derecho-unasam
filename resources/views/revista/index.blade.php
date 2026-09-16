@@ -77,7 +77,7 @@
                     </div>
                 </div>
 
-                <aside class="border-t-2 border-navy-900 bg-paper p-6" aria-label="Ficha institucional de la revista">
+                <aside class="border-t-2 border-granate-800 bg-paper-deep p-6" aria-label="Ficha institucional de la revista">
                     <p class="eyebrow">Ficha institucional</p>
                     <dl class="mt-5 space-y-5 text-sm">
                         <div>
@@ -91,7 +91,7 @@
                         </div>
                         <div>
                             <dt class="font-semibold text-navy-900">Contacto editorial</dt>
-                            <dd class="mt-1"><a class="text-navy-700 underline underline-offset-4" href="mailto:{{ $revista->contacto_email }}">{{ $revista->contacto_email }}</a></dd>
+                            <dd class="mt-1"><a class="text-granate-700 underline underline-offset-4" href="mailto:{{ $revista->contacto_email }}">{{ $revista->contacto_email }}</a></dd>
                         </div>
                         @if($revista->issn)<div>
                             <dt class="font-semibold text-navy-900">ISSN en línea</dt>
@@ -99,7 +99,7 @@
                         </div>@endif
                     </dl>
                     @if ($resolucionUrl)
-                        <a href="{{ $resolucionUrl }}" target="_blank" rel="noopener" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 underline underline-offset-4">
+                        <a href="{{ $resolucionUrl }}" target="_blank" rel="noopener" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-granate-800 underline underline-offset-4">
                             Consultar resolución oficial <x-ui-icon name="external-link" />
                         </a>
                     @endif
@@ -135,7 +135,7 @@
                 </div>
                 <form method="get" class="flex w-full max-w-xl gap-3" role="search">
                     <label class="sr-only" for="q-revista">Buscar número</label>
-                    <input id="q-revista" name="q" value="{{ $q }}" type="search" placeholder="Buscar por título…" class="min-w-0 flex-1 border border-stone-300 px-4 py-3 text-sm focus:border-navy-700">
+                    <input id="q-revista" name="q" value="{{ $q }}" type="search" placeholder="Buscar por título…" class="min-w-0 flex-1 border border-stone-300 px-4 py-3 text-sm focus:border-granate-700">
                     <button class="btn btn-primary" type="submit">Buscar</button>
                 </form>
             </div>
@@ -156,7 +156,7 @@
                         <article class="card-hover border border-stone-200 bg-white">
                             @if ($portadaUrl)<img src="{{ $portadaUrl }}" alt="Portada de {{ $numero->titulo }}" class="aspect-[4/5] w-full object-cover">@endif
                             <div class="p-6">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-navy-600">Vol. {{ $numero->volumen }} · Núm. {{ $numero->numero }}</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-granate-700">Vol. {{ $numero->volumen }} · Núm. {{ $numero->numero }}</p>
                                 <h3 class="mt-3 text-2xl leading-tight"><a href="{{ route('revista.numero', $numero->slug) }}" wire:navigate.hover>{{ $numero->titulo }}</a></h3>
                                 @if ($numero->descripcion)<p class="mt-3 text-sm leading-relaxed text-stone-500">{{ \Illuminate\Support\Str::limit($numero->descripcion, 170) }}</p>@endif
                                 @if($numero->fecha_publicacion)<time class="mt-5 block text-xs text-stone-500">{{ $numero->fecha_publicacion->translatedFormat('F Y') }}</time>@endif

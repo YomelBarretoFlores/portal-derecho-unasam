@@ -6,7 +6,7 @@
 @endphp
 
 @if ($terminos->isNotEmpty())
-    <section class="marquee border-y border-stone-200 bg-paper py-10" aria-hidden="true">
+    <section class="marquee border-y border-stone-200 bg-paper-deep py-10" aria-hidden="true">
         <div class="marquee-track">
             {{-- Se repite la lista dos veces para el bucle sin costuras (translateX -50%) --}}
             @foreach (range(1, 2) as $vuelta)

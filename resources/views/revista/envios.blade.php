@@ -5,7 +5,7 @@
 <section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
     @if($revista->introduccion_envios)<div class="prose-editorial max-w-3xl">{{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($revista->introduccion_envios) }}</div>@endif
     <ol class="mt-12 grid gap-px border border-stone-200 bg-stone-200 sm:grid-cols-3 lg:grid-cols-6" aria-label="Flujo editorial">
-        @foreach(array_keys(\App\Models\RevistaEnvio::FASES_PUBLICAS) as $step)<li class="relative bg-white p-5"><span class="eyebrow">{{ str_pad((string)$loop->iteration,2,'0',STR_PAD_LEFT) }}</span><p class="mt-2 font-semibold text-navy-900">{{ $step }}</p>@unless($loop->last)<x-ui-icon name="arrow-right" class="absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 bg-white text-navy-500 lg:block" />@endunless</li>@endforeach
+        @foreach(array_keys(\App\Models\RevistaEnvio::FASES_PUBLICAS) as $step)<li class="relative bg-white p-5"><span class="eyebrow">{{ str_pad((string)$loop->iteration,2,'0',STR_PAD_LEFT) }}</span><p class="mt-2 font-semibold text-navy-900">{{ $step }}</p>@unless($loop->last)<x-ui-icon name="arrow-right" class="absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 bg-white text-granate-600 lg:block" />@endunless</li>@endforeach
     </ol>
     {{-- El portal no manda avisos automáticos: las respuestas las escribe el
          equipo editorial desde su propio correo. Decirlo evita que un autor se
@@ -17,8 +17,8 @@
     </p>
     <div class="mt-12 flex flex-wrap gap-3"><a class="btn btn-primary" href="{{ route('revista.normas') }}">Normas para autores</a><a class="btn btn-ghost" href="{{ route('revista.formatos') }}">Formatos y plantillas</a><a class="btn btn-ghost" href="{{ route('revista.envios.consulta') }}">Consultar mi envío</a></div>
     @if(session('envio_codigo_reciente'))
-        <div class="mt-10 border-2 border-navy-900 bg-white" role="status" x-data="{ copiado: false, sinPortapapeles: false }">
-            <div class="border-b border-stone-200 bg-paper px-7 py-5">
+        <div class="mt-10 border-2 border-granate-800 bg-white" role="status" x-data="{ copiado: false, sinPortapapeles: false }">
+            <div class="border-b border-stone-200 bg-paper-deep px-7 py-5">
                 <p class="eyebrow">Envío recibido correctamente</p>
                 <h2 class="mt-2 text-2xl">Guarda tu código de seguimiento</h2>
             </div>
@@ -45,7 +45,7 @@
                      ya lo tiene. Antes bastaba con recargar para perderlo, y
                      perderlo deja al autor sin forma de consultar su envío. --}}
                 <form method="post" action="{{ route('revista.envios.codigo-guardado') }}" class="mt-5 print:hidden">@csrf
-                    <button type="submit" class="text-sm font-semibold text-navy-700 underline underline-offset-4 hover:text-navy-900">Ya lo guardé, ocultar este aviso</button>
+                    <button type="submit" class="text-sm font-semibold text-granate-700 underline underline-offset-4 hover:text-navy-900">Ya lo guardé, ocultar este aviso</button>
                 </form>
             </div>
         </div>
@@ -74,7 +74,7 @@
                 @if($errors->getBag('default')->any())<div class="border-l-4 border-red-600 bg-red-50 p-5" role="alert" tabindex="-1" x-data x-init="$el.focus()"><p class="font-semibold text-red-900">Revisa los datos:</p><ul class="mt-2 list-disc pl-5 text-sm">@foreach($errors->getBag('default')->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
                 <button class="btn btn-primary" type="submit">Enviar manuscrito</button>
             </form>
-            <aside id="correccion" class="h-fit border-t-2 border-navy-900 bg-paper p-6"><h2 class="text-2xl">Enviar corrección</h2><p class="mt-3 text-sm leading-relaxed">Usa el código recibido y el mismo correo institucional.</p><form method="post" action="{{ route('revista.envios.correction') }}" enctype="multipart/form-data" class="mt-6 space-y-4">@csrf<input name="website_correction" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true"><label class="block text-sm font-semibold">Código<input name="codigo_seguimiento" required class="mt-2 w-full border border-stone-300 bg-white px-3 py-2"></label><label class="block text-sm font-semibold">Correo institucional<input type="email" name="email_institucional_correccion" required class="mt-2 w-full border border-stone-300 bg-white px-3 py-2"></label><label class="block text-sm font-semibold">DOCX corregido<input type="file" name="manuscrito_corregido" accept=".docx" required class="mt-2 block w-full border border-stone-300 bg-white p-2"></label><label class="block text-sm font-semibold">Nota opcional<textarea name="nota_autor" rows="3" class="mt-2 w-full border border-stone-300 bg-white p-2"></textarea></label>@if($errors->getBag('correccion')->any())<div class="border-l-4 border-red-600 bg-red-50 p-4" role="alert" tabindex="-1" x-data x-init="$el.focus()"><p class="text-sm font-semibold text-red-900">Revisa la corrección:</p><ul class="mt-2 list-disc pl-5 text-sm">@foreach($errors->getBag('correccion')->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif<button class="btn btn-ghost w-full" type="submit">Enviar corrección</button></form></aside>
+            <aside id="correccion" class="h-fit border-t-2 border-granate-800 bg-paper-deep p-6"><h2 class="text-2xl">Enviar corrección</h2><p class="mt-3 text-sm leading-relaxed">Usa el código recibido y el mismo correo institucional.</p><form method="post" action="{{ route('revista.envios.correction') }}" enctype="multipart/form-data" class="mt-6 space-y-4">@csrf<input name="website_correction" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true"><label class="block text-sm font-semibold">Código<input name="codigo_seguimiento" required class="mt-2 w-full border border-stone-300 bg-white px-3 py-2"></label><label class="block text-sm font-semibold">Correo institucional<input type="email" name="email_institucional_correccion" required class="mt-2 w-full border border-stone-300 bg-white px-3 py-2"></label><label class="block text-sm font-semibold">DOCX corregido<input type="file" name="manuscrito_corregido" accept=".docx" required class="mt-2 block w-full border border-stone-300 bg-white p-2"></label><label class="block text-sm font-semibold">Nota opcional<textarea name="nota_autor" rows="3" class="mt-2 w-full border border-stone-300 bg-white p-2"></textarea></label>@if($errors->getBag('correccion')->any())<div class="border-l-4 border-red-600 bg-red-50 p-4" role="alert" tabindex="-1" x-data x-init="$el.focus()"><p class="text-sm font-semibold text-red-900">Revisa la corrección:</p><ul class="mt-2 list-disc pl-5 text-sm">@foreach($errors->getBag('correccion')->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif<button class="btn btn-ghost w-full" type="submit">Enviar corrección</button></form></aside>
         </div>
     @endif
 </section>

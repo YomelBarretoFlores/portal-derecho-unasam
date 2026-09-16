@@ -9,10 +9,17 @@ colors:
   navy-200: "#c2d5e9"
   navy-50: "#f1f5fa"
   navy-950: "#0f2240"
-  gold-400: "#c4aa4e"
-  gold-300: "#d4c078"
-  gold-600: "#826d3a"
+  granate-800: "#621527"
+  granate-900: "#4d1020"
+  granate-700: "#752536"
+  granate-100: "#f8e6e8"
+  granate-50: "#fcf4f5"
+  gold-500: "#ae751f"
+  gold-400: "#c9a449"
+  gold-300: "#dcc179"
+  gold-600: "#8a5c18"
   paper: "#faf8f4"
+  paper-deep: "#f2ece1"
   surface-white: "#ffffff"
   ink-body: "#57534e"
   ink-muted: "#78716c"
@@ -20,40 +27,40 @@ colors:
   border-strong: "#d6d3d1"
 typography:
   display:
-    fontFamily: "EB Garamond, ui-serif, Georgia, serif"
+    fontFamily: "Fraunces, ui-serif, Georgia, serif"
     fontSize: "clamp(2.75rem, 6vw, 5.5rem)"
     fontWeight: 700
     lineHeight: 1.05
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.015em"
   headline:
-    fontFamily: "EB Garamond, ui-serif, Georgia, serif"
+    fontFamily: "Fraunces, ui-serif, Georgia, serif"
     fontSize: "clamp(1.875rem, 3vw, 2.25rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
   label:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.14em"
 rounded:
   none: "0px"
-  sm: "0px"
-  md: "0px"
-  lg: "0px"
+  sm: "2px"
+  md: "3px"
+  lg: "4px"
   full: "9999px"
 spacing:
   section-mobile: "5rem"
@@ -90,41 +97,53 @@ components:
 
 **Creative North Star: "El Tratado Moderno"**
 
-El sistema se comporta como un tratado jurídico contemporáneo: la autoridad la carga la palabra, no el ornamento. Titulares en serif (EB Garamond) le dan voz de doctrina y tradición; el soporte —cuerpo, navegación, datos— va en un sans limpio (Outfit) que mantiene la página vigente y nunca anticuada. Entre ambos, mucho aire y reglas finas de 1px que ordenan sin gritar. Es la "tradición vigente" del PRODUCT.md hecha superficie: peso institucional con ejecución actual.
+El sistema se comporta como un tratado jurídico contemporáneo: la autoridad la carga la palabra, no el ornamento. Titulares en serif (Fraunces) le dan voz de doctrina y tradición; el soporte —cuerpo, navegación, datos— va en un sans con carácter (Plus Jakarta Sans) que mantiene la página vigente y nunca anticuada. Entre ambos, aire, filetes de oro y bandas de color que ordenan la lectura sin gritar. Es la "tradición vigente" del PRODUCT.md hecha superficie: peso institucional con ejecución actual.
 
-La densidad es baja y deliberada. La jerarquía se construye con tamaño tipográfico, espacio y hairlines —no con tarjetas flotantes, sombras ni cajas anidadas. El dorado institucional aparece solo como trazo fino (subrayados, una regla de acento, cifras editoriales); el navy de la UNASAM es el color estructural que sostiene todo. El carácter de los componentes es **refinado y discreto**: micro-transiciones de color, realce por borde, cero movimiento gratuito.
+La densidad es baja y deliberada, pero la página **no es blanca**. La jerarquía se construye con tipografía, espacio y **turno de superficie**: papel, papel hondo, tinta. El dorado aparece como filete —reglas de acento, el guion del antetítulo, la línea superior del botón primario, la greca—; el navy es la estructura de la facultad y el granate la de la revista. El carácter de los componentes es **refinado, no invisible**: la tarjeta se levanta 2 px al pasar por encima y proyecta una sombra corta, para que se lea como objeto y no como párrafo enmarcado.
+
+Este documento describe la segunda versión del sistema. La primera era estrictamente plana —radio 0, cero sombras, fondo blanco de principio a fin— y el resultado, en manos del cliente, fue que la página "no se entendía" y "era todo blanco". Se conserva la geometría casi recta y la disciplina del dorado; se abandonan la planitud total y el lienzo blanco, que no estaban comunicando sobriedad sino ausencia.
 
 Rechaza explícitamente lo que PRODUCT.md marca como anti-referencias: el **portal gubernamental** recargado y burocrático, el **SaaS genérico** de gradientes y tarjetas con emojis, y lo **recargado/barroco** de dorado excesivo. Si parece una plantilla, falló; si parece una publicación seria, acertó.
 
 **Key Characteristics:**
 - Serif para la voz, sans para el soporte — contraste tipográfico real.
-- Geometría recta (radio 0) y planitud: hairlines de 1px en lugar de sombras.
-- Navy estructural + dorado de acento ≤ trazos finos; nunca masas doradas.
+- Geometría casi recta (radio 2-3 px) y elevación corta: la tarjeta se despega del papel, no flota.
+- Tres colores del escudo y del logo: navy (facultad), granate (revista), oro (filete).
+- Turno de superficies: ninguna página es blanca de arriba abajo.
 - Jerarquía por tipografía y espacio, no por tarjetas repetidas.
 - Accesible por diseño: contraste alto, foco de teclado visible, reduced-motion.
 
 ## 2. Colors
 
-Paleta institucional UNASAM: un navy estructural omnipresente, dorado como único acento de trazo fino, sobre papel cálido casi blanco con texto en gris tibio (stone).
+Paleta institucional UNASAM: navy estructural para la facultad, granate para la revista, oro como filete, sobre papel cálido con texto en gris tibio (stone). Los tres colores están **medidos sobre el logo de la revista** (`public/img/revista/logo-derecho-y-cultura.jpg`): navy #00214E en la columna jónica y el wordmark, granate #621527 en la «C» y la greca, oro #AE751F en la balanza y el filete que separa el nombre del subtítulo.
 
 ### Primary
 - **Navy Institucional** (#17335c, `navy-900`): color estructural principal. Títulos serif, secciones oscuras (hero, estadísticas, footer, topbar a #0f2240), botón primario. Es la identidad de la facultad.
 - **Navy Enlace** (#234a85, `navy-700`): texto de acento de alto contraste sobre papel — eyebrows, enlaces, etiquetas de categoría. Sustituye al dorado donde se necesita texto pequeño legible (8.28:1 sobre papel).
 
 ### Secondary
-- **Dorado Acento** (#c4aa4e, `gold-400`): único acento decorativo, reservado a **trazos finos**: subrayado del nav activo/hover, `.accent-line` de 1px, el `·` del marquee. Nunca como masa ni fondo grande.
-- **Dorado Tinta** (#826d3a, `gold-600`): variante oscura para cifras editoriales grandes (`.num-editorial`) y donde el dorado necesita acercarse a texto (4.72:1 sobre papel).
-- **Dorado Claro** (#d4c078, `gold-300`): solo sobre fondos navy oscuros — barras del gráfico de estadísticas y eyebrows de cifra en el hero (6.98:1 sobre navy-900).
+- **Granate Revista** (#621527, `granate-800`): la identidad de «Derecho y Cultura». Cabecera de sus páginas, barra de secciones, filetes, enlaces y botón primario **dentro de la revista**. Fuera de ella solo aparece en el bloque que la anuncia desde la portada. Blanco sobre él: 12.68:1.
+- **Granate Enlace** (#752536, `granate-700`): texto de acento sobre papel dentro de la revista — antetítulos, enlaces, etiquetas (9.54:1 sobre papel).
+- **Dorado Filete** (#ae751f, `gold-500`): el oro del logo. Reglas de acento, guion del antetítulo, línea superior del botón primario, greca. **Nunca como texto pequeño** (3.69:1 sobre papel: no cumple AA, y `AccesibilidadTest` prohíbe la clase `text-gold-500`).
+- **Dorado Tinta** (#8a5c18, `gold-600`): variante oscura para cifras editoriales grandes (`.num-editorial`) y donde el dorado necesita acercarse a texto (5.46:1 sobre papel).
+- **Dorado Claro** (#dcc179, `gold-300`): solo sobre fondos de tinta — barras del gráfico y eyebrows de cifra en el hero (7.18:1 sobre navy-900; 7.21:1 sobre granate-800).
 
 ### Neutral
-- **Papel** (#faf8f4): fondo cálido de secciones de respiro (`bg-paper`); la superficie sobre la que descansa el contenido.
-- **Blanco** (#ffffff): fondo de tarjetas y del cuerpo principal.
+- **Papel** (#faf8f4): **el lienzo**. Es el fondo del `body`; el sitio ya no arranca en blanco.
+- **Papel Hondo** (#f2ece1, `paper-deep`): la segunda superficie, para bandas y paneles que antes iban en `bg-paper` cuando el lienzo era blanco. Es lo que hace que una sección se distinga de la siguiente.
+- **Blanco** (#ffffff): reservado a lo que **es una pieza** —tarjetas, formularios, desplegables—, para que se despegue del papel en vez de fundirse con él.
 - **Tinta Cuerpo** (#57534e, stone-600): texto de párrafo. Bajo, cálido, alto contraste sobre papel/blanco.
 - **Tinta Apoyo** (#78716c, stone-500): subtítulos y texto secundario.
 - **Hairline** (#e7e5e4, stone-200 / #d6d3d1, stone-300): bordes y reglas de 1px que estructuran la página.
 
 ### Named Rules
-**La Regla del Trazo Dorado.** El dorado vive solo en trazos finos y detalles (≤ líneas de 1px, subrayados, cifras decorativas). Está prohibido como fondo, relleno de botón o masa. Su escasez es lo que lo hace institucional, no barroco.
+**La Regla del Filete Dorado.** El dorado vive en filetes y detalles: reglas de 2 px, subrayados, el guion del antetítulo, la línea superior del botón primario, la greca. Está prohibido como fondo, relleno de botón o masa. Su escasez es lo que lo hace institucional, no barroco.
+
+**La Regla de las Dos Casas.** El navy es la facultad; el granate es la revista. Ninguna página mezcla los dos acentos. Quién manda lo decide **una sola línea**: la clase `tema-revista` en el `<body>` del layout, que reescribe `--acento`, `--acento-suave`, `--acento-fuerte` y `--acento-tenue`. Los componentes leen esas variables y cambian de color solos. Escribir un `text-navy-700` a mano dentro de la revista rompe la regla sin que nada avise: úsese `var(--acento-suave)` o una clase que ya lo haga.
+
+**La Regla del Turno de Superficie.** Dos secciones consecutivas no comparten fondo. El orden natural es papel → papel hondo → tinta (`.banda-tinta` en la facultad, `.banda-revista` en la revista) → papel. Una página entera del mismo color es el defecto que esta versión vino a corregir.
+
+**La Greca.** El motivo escalonado del hombro de la «C» del logo es la mitad «Cultura» del nombre, frente a la columna jónica que representa al Derecho. Se usa **solo en banda fina** (`.greca`, 14 px) cerrando la cabecera de la revista. Nunca como fondo de un texto ni fuera de la revista: es lo que distingue de un vistazo una página de la publicación de una página de la facultad.
 
 **La Regla del 55 % sobre Navy.** El texto blanco con opacidad sobre los navy de marca no baja del 55 %. Medido sobre `navy-900` (#17335c): 40 % → 3.36:1, 45 % → 3.83:1, 50 % → 4.37:1 (incumplen AA); 55 % → 4.94:1, 60 % → 5.56:1 (cumplen). Sobre `navy-950`, 45 % → 4.26:1 también incumple. Por debajo del 55 % solo caben elementos decorativos, que van con `aria-hidden` y a los que WCAG pide 3:1 por ser contenido no textual. `AccesibilidadTest` lo vigila por archivo y línea.
 
@@ -132,26 +151,28 @@ Paleta institucional UNASAM: un navy estructural omnipresente, dorado como únic
 
 ## 3. Typography
 
-**Display Font:** EB Garamond (con ui-serif, Georgia, serif)
-**Body Font:** Outfit (con ui-sans-serif, system-ui, sans-serif)
+**Display Font:** Fraunces (con ui-serif, Georgia, serif)
+**Body Font:** Plus Jakarta Sans (con ui-sans-serif, system-ui, sans-serif)
 
-**Character:** Contraste en eje serif↔sans. El serif clásico da gravedad de doctrina jurídica a los titulares; el sans geométrico-humanista mantiene el cuerpo y la UI contemporáneos y legibles. La tensión entre ambos es la "tradición vigente" de la marca.
+**Character:** Contraste en eje serif↔sans. Fraunces es una serif de contraste alto con remates en cuña: a cuerpo de titular manda en la página, que es justo lo que EB Garamond —su antecesora aquí— no hacía, porque a 5 rem se adelgazaba hasta desaparecer. Plus Jakarta Sans sustituye a Outfit, una geométrica de trazo uniforme y sin voz; Jakarta conserva la limpieza pero tiene terminales cortadas en ángulo y «a» de doble piso, que es de donde sale el carácter.
+
+**El eje óptico.** Los `h1`/`h2` llevan `font-variation-settings: 'opsz' 100, 'SOFT' 20, 'WONK' 0`. `opsz` es el eje de tamaño óptico de Fraunces: sin él la fuente se pinta con su forma de texto y el titular parece un párrafo agrandado. `SOFT` redondea mínimamente el vértice para que no corte; `WONK` queda en 0 porque sus formas alternativas son demasiado expresivas para un sitio institucional.
 
 ### Hierarchy
-- **Display** (EB Garamond, 700, `clamp(2.75rem, 6vw, 5.5rem)`, lh 1.05, ls -0.01em): titular del hero. Protagonista, dramático pero con aire.
-- **Headline** (EB Garamond, 600–700, `clamp(1.875rem, 3vw, 2.25rem)`, lh 1.15): títulos de sección (h2) e internos. Serif, peso editorial.
-- **Title** (Outfit, 600, 1.125rem, ls -0.02em): subtítulos (h3/h4). En sans, a propósito, para marcar jerarquía frente a los títulos serif.
-- **Body** (Outfit, 400, 1.0625rem, lh 1.6): párrafos en tinta stone-600. Largo de línea acotado a 65–75ch.
-- **Label / Eyebrow** (Outfit, 600, 0.75rem, mayúsculas, tracking 0.14em, navy-700): antetítulos y etiquetas.
+- **Display** (Fraunces, 700, `clamp(2.75rem, 6vw, 5.5rem)`, lh 1.05, ls -0.015em): titular del hero. Protagonista, dramático pero con aire.
+- **Headline** (Fraunces, 600–700, `clamp(1.875rem, 3vw, 2.25rem)`, lh 1.15): títulos de sección (h2) e internos. Serif, peso editorial.
+- **Title** (Plus Jakarta Sans, 600, 1.125rem, ls -0.02em): subtítulos (h3/h4). En sans, a propósito, para marcar jerarquía frente a los títulos serif.
+- **Body** (Plus Jakarta Sans, 400, 1.0625rem, lh 1.6): párrafos en tinta stone-600. Largo de línea acotado a 65–75ch.
+- **Label / Eyebrow** (Plus Jakarta Sans, 600, 0.75rem, mayúsculas, tracking 0.14em, color `var(--acento-suave)`): antetítulos y etiquetas. `.eyebrow` antepone un guion de oro de 2 px con `::before`, para que ninguna sección empiece en seco.
 
 ### Named Rules
-**La Regla Serif-Sans.** Títulos h1/h2 SIEMPRE en serif (EB Garamond); subtítulos h3/h4 y todo el cuerpo/UI en sans (Outfit). No mezclar: el contraste entre familias ES la jerarquía. Prohibido poner títulos mayores en sans.
+**La Regla Serif-Sans.** Títulos h1/h2 SIEMPRE en serif (Fraunces); subtítulos h3/h4 y todo el cuerpo/UI en sans (Plus Jakarta Sans). No mezclar: el contraste entre familias ES la jerarquía. Prohibido poner títulos mayores en sans.
 
 **La Regla del Eyebrow Navy.** El antetítulo va en navy-700, no en dorado: el dorado claro (#a4894a/`gold-500`) no alcanza 4.5:1 en texto pequeño. Legibilidad antes que decoración.
 
 ## 4. Elevation
 
-Sistema **plano por principio**. No hay sombras de elevación difusas. La profundidad y el orden se transmiten con **reglas finas de 1px** (bordes, hairlines, divisores) y con el contraste de fondos (papel claro vs. secciones navy). Las "sombras" del tema están reducidas a hairlines casi imperceptibles para no romper utilidades heredadas, pero su rol visual es nulo.
+Sistema **de relieve corto**. El orden lo siguen transmitiendo las reglas finas de 1px y el turno de superficies (papel, papel hondo, tinta), pero la profundidad ya no es cero: `--shadow-card` da a cada pieza una sombra de 1-2 px y `--shadow-card-xl` la levanta al pasar por encima, con 2 px de `translateY`. El listón es que la sombra **se note al pasar el dedo por encima y no antes**: nada de halos difusos de 40 px ni de tarjetas flotando en reposo.
 
 ### Shadow Vocabulary
 - **Hairline reposo** (`box-shadow: 0 1px 0 rgba(26,26,26,0.06)`): línea inferior sutil; única "sombra" admitida, equivalente a un borde.
@@ -165,14 +186,14 @@ Sistema **plano por principio**. No hay sombras de elevación difusas. La profun
 Carácter general: **refinado y discreto**. Geometría recta, micro-transiciones de color (0.2–0.25s, `cubic-bezier(0.16, 1, 0.3, 1)`), realce por borde y color, nunca por movimiento.
 
 ### Buttons
-- **Shape:** esquinas rectas (radio 0).
+- **Shape:** esquinas casi rectas (radio 3 px).
 - **Primary:** fondo navy-900 (#17335c), texto blanco, padding 12px 24px. Hover → navy-800 (#1d3e6e); el texto blanco siempre mantiene ≥10:1.
 - **Ghost:** transparente, texto navy-900, borde 1px stone-300; hover refuerza el borde a navy-900. Sin cambio de fondo ni movimiento.
 - **Sobre fondos oscuros:** `light` (fondo blanco, texto navy) y `ghost-light` (borde blanco/30, hover bg blanco/10).
 - **Hover / Focus:** transición solo de color; foco de teclado con outline 2px (navy-600 sobre claro, blanco sobre navy). El anillo blanco cubre enlaces **y botones** sobre navy: navy-600 sobre navy-950 rinde 2.13:1, por debajo del 3:1 que WCAG exige a un indicador de foco.
 
 ### Cards / Containers
-- **Corner Style:** rectas (radio 0).
+- **Corner Style:** casi rectas (radio 3 px).
 - **Background:** blanco sobre secciones de papel.
 - **Shadow Strategy:** ninguna (ver Elevation). Borde 1px stone-200 en reposo.
 - **Hover:** el borde pasa a navy-900 (`.card-hover`); sin elevación.
@@ -199,13 +220,14 @@ La portada abre con la fotografía institucional a sangre completa (el patio de 
 ### Signature: Eyebrow + Accent-line + Cifra editorial
 - **Eyebrow** (`.eyebrow`): mayúsculas tracked 0.14em en navy-700. Úsese con cadencia, no sobre cada sección.
 - **Accent-line** (`.accent-line`): regla dorada de 1px × 12 — firma del sistema sobre cabeceras de página y columnas de footer.
-- **Cifra editorial** (`.num-editorial`): numeración 01/02 en EB Garamond dorado-tinta (gold-600), solo cuando hay una secuencia real. Sobre navy usa `.num-editorial-claro` (gold-300, 6.98:1), porque el dorado tinta se apaga hasta ser ilegible. Se emplea en la tira de novedades del hero y en la tabla de contenidos del número de la revista.
+- **Cifra editorial** (`.num-editorial`): numeración 01/02 en Fraunces dorado-tinta (gold-600), solo cuando hay una secuencia real. Sobre tinta usa `.num-editorial-claro` (gold-300, 7.18:1), porque el dorado tinta se apaga hasta ser ilegible. Se emplea en la tira de novedades del hero y en la tabla de contenidos del número de la revista.
 
 ## 6. Do's and Don'ts
 
 ### Do:
 - **Do** usar navy #17335c como color estructural y dorado solo en trazos de 1px, subrayados y cifras (la "Regla del Trazo Dorado").
-- **Do** poner títulos h1/h2 en EB Garamond y cuerpo/UI en Outfit; el contraste serif↔sans es la jerarquía.
+- **Do** poner títulos h1/h2 en Fraunces y cuerpo/UI en Plus Jakarta Sans; el contraste serif↔sans es la jerarquía.
+- **Do** dejar que el acento lo decida `tema-revista`: escribe `var(--acento)` y la pieza vale para la facultad y para la revista.
 - **Do** estructurar con hairlines de 1px y espacio en blanco; superficies planas, borde a navy en hover.
 - **Do** verificar contraste ≥4.5:1 (texto) — eyebrow en navy-700, no en dorado claro; cuerpo en stone-600, nunca gris claro "por elegancia".
 - **Do** mantener foco de teclado visible y alternativa `prefers-reduced-motion` en toda animación (meta WCAG 2.1 AA).
@@ -214,6 +236,6 @@ La portada abre con la fotografía institucional a sangre completa (el patio de 
 - **Don't** verse como **portal gubernamental genérico**: menús infinitos, tablas feas, recargado. Curar, no burocratizar.
 - **Don't** verse como **SaaS/startup genérico**: gradientes morados, tarjetas con emojis, plantilla tech. (Anti-referencia de PRODUCT.md.)
 - **Don't** caer en lo **recargado/barroco**: dorado como masa o fondo, ornamento pesado. El dorado es trazo fino o no es.
-- **Don't** usar sombras de elevación, `translateY` en hover, glassmorphism decorativo ni esquinas redondeadas (radio 0 es ley). La ley se aplica en los tokens —todos los `--radius-*` valen 0—, así que escribir `rounded-2xl` no redondea nada: solo afirma en el código lo contrario del sistema. No se escriben; `rounded-full` sí existe y es la única admitida.
+- **Don't** usar glassmorphism decorativo, halos difusos ni esquinas de píldora. La elevación permitida es la de los tokens `--shadow-card*` (1-8 px) y el `translateY(-2px)` de `.card-hover`; cualquier otra se escribe a mano y rompe el sistema. Los radios son los del tema (2-4 px): escribir `rounded-2xl` da 6 px, no la caja blanda que sugiere el nombre. `rounded-full` sigue siendo la única excepción.
 - **Don't** usar bordes laterales de color (`border-left`/`right` >1px) como acento, ni texto con gradiente (`background-clip: text`).
 - **Don't** poner eyebrow ni numeración 01/02 sobre cada sección por reflejo; solo donde hay una secuencia o jerarquía real.

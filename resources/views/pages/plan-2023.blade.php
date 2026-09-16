@@ -11,7 +11,7 @@
         {{-- Metadatos: pares clave/valor en una lista de definición. --}}
         <dl class="reveal grid gap-4 sm:grid-cols-3">
             @foreach ([['Grado académico', $grado], ['Título profesional', $tituloProf], ['Modalidad', $modalidad]] as [$k, $v])
-                <div class=" border border-stone-200 bg-paper p-5 text-center">
+                <div class=" border border-stone-200 bg-paper-deep p-5 text-center">
                     <dt class="font-sans text-xs uppercase tracking-wide text-stone-500">{{ $k }}</dt>
                     <dd class="mt-1 font-semibold text-navy-900">{{ $v }}</dd>
                 </div>

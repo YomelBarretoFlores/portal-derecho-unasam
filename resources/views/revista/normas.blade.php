@@ -19,7 +19,7 @@
                 @if($revista->normas_publicacion){{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($revista->normas_publicacion) }}@endif
             </div>
         </div>
-        <aside class="h-fit border-t-2 border-navy-900 bg-paper p-6 lg:sticky lg:top-6"><p class="eyebrow">Documento completo</p><p class="mt-4 text-sm leading-relaxed">Consulta el texto oficial aprobado. Ante cualquier diferencia con otro archivo, prevalece este PDF.</p>@if($documento?->download_url)<a class="btn btn-primary mt-6 w-full" href="{{ $documento->download_url }}" target="_blank" rel="noopener">Abrir PDF</a><a class="btn btn-ghost mt-3 w-full" href="{{ $documento->download_url }}" download>Descargar PDF</a>@endif<a class="mt-5 block text-center text-sm font-semibold text-navy-700 underline" href="{{ route('revista.formatos') }}">Formatos y plantillas</a></aside>
+        <aside class="h-fit border-t-2 border-granate-800 bg-paper-deep p-6 lg:sticky lg:top-6"><p class="eyebrow">Documento completo</p><p class="mt-4 text-sm leading-relaxed">Consulta el texto oficial aprobado. Ante cualquier diferencia con otro archivo, prevalece este PDF.</p>@if($documento?->download_url)<a class="btn btn-primary mt-6 w-full" href="{{ $documento->download_url }}" target="_blank" rel="noopener">Abrir PDF</a><a class="btn btn-ghost mt-3 w-full" href="{{ $documento->download_url }}" download>Descargar PDF</a>@endif<a class="mt-5 block text-center text-sm font-semibold text-granate-700 underline" href="{{ route('revista.formatos') }}">Formatos y plantillas</a></aside>
     </div>
     {{-- Visor del PDF, solo en pantallas grandes.
 

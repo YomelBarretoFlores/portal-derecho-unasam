@@ -32,7 +32,7 @@
         <dl class="mt-6 grid gap-px border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($credenciales as [$etiqueta, $valor])
                 <div class="bg-white p-5">
-                    <dt class="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-700">{{ $etiqueta }}</dt>
+                    <dt class="text-[11px] font-semibold uppercase tracking-[0.14em] text-granate-700">{{ $etiqueta }}</dt>
                     <dd class="mt-2 text-sm leading-relaxed text-stone-600">{{ $valor }}</dd>
                 </div>
             @endforeach

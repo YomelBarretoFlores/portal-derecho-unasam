@@ -20,7 +20,7 @@
 
             {{-- Visión (clara) --}}
             <x-reveal :delay="0.12">
-                <div class="flex h-full flex-col border border-stone-200 bg-paper p-10">
+                <div class="flex h-full flex-col border border-stone-200 bg-paper-deep p-10">
                     <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">Visión</h2>
                     <div class="accent-line mt-4"></div>
                     <p class="mt-6 text-2xl leading-relaxed text-navy-900">{{ $vision }}</p>

@@ -36,7 +36,7 @@
                  único sitio de esta página donde no hay contenido con el que
                  competir. Decorativa y sin animar: aquí el visitante busca
                  algo, no quiere que le llamen la atención. --}}
-            <div class="mt-10 flex items-center gap-8 border border-stone-200 bg-paper p-8">
+            <div class="mt-10 flex items-center gap-8 border border-stone-200 bg-paper-deep p-8">
                 <div class="min-w-0">
                     <p class="font-serif text-2xl text-navy-900">Sin resultados para «{{ $q }}»</p>
                     <p class="mt-3 leading-relaxed text-stone-600">
@@ -56,7 +56,7 @@
             <ol class="mt-6 border-t border-stone-200">
                 @foreach ($resultados as $resultado)
                     <li class="border-b border-stone-200">
-                        <a href="{{ $resultado->url }}" wire:navigate.hover class="group block py-6 transition-colors hover:bg-paper">
+                        <a href="{{ $resultado->url }}" wire:navigate.hover class="group block py-6 transition-colors hover:bg-paper-deep">
                             <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-navy-700">{{ $resultado->tipo }}</p>
                             <h2 class="mt-1.5 text-xl font-semibold leading-snug text-navy-900">{{ $resultado->titulo }}</h2>
                             @if (filled($resultado->extracto))

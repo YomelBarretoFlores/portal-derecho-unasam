@@ -6,7 +6,7 @@
     <div class="grid gap-5 md:grid-cols-3">
         @foreach($documentos as $documento)
             <article class="border border-stone-200 p-6">
-                <div class="flex items-center gap-3 text-navy-800"><x-ui-icon name="document" class="h-9 w-9" /><span class="text-xs font-semibold uppercase tracking-wider">DOCX</span></div>
+                <div class="flex items-center gap-3 text-granate-800"><x-ui-icon name="document" class="h-9 w-9" /><span class="text-xs font-semibold uppercase tracking-wider">DOCX</span></div>
                 <h2 class="mt-5 text-xl">{{ $documento->titulo }}</h2>
                 <p class="mt-3 text-sm leading-relaxed">{{ $documento->descripcion }}</p>
                 <a href="{{ $documento->download_url }}" class="btn btn-primary mt-6" download>Descargar Word</a>

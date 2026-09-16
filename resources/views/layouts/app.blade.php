@@ -31,9 +31,12 @@
     <meta property="og:image" content="{{ url()->to($__env->yieldContent('og_image', asset('img/escudo-unasam.png'))) }}">
     <link rel="icon" href="{{ asset('img/escudo-unasam.png') }}">
 
-    {{-- Tipografía: Outfit (cuerpo/UI) + EB Garamond (títulos) — Bunny Fonts, sin rastreo --}}
+    {{-- Tipografía: Plus Jakarta Sans (cuerpo/UI) + Fraunces (títulos) — Bunny Fonts, sin rastreo.
+         Fraunces se pide en variable para poder usar su eje óptico «opsz»: es lo
+         que hace que un titular de 5 rem tenga el contraste de un titular y no
+         el de un párrafo agrandado. --}}
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=eb-garamond:500,600,700&family=outfit:300,400,500,600,700,800&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:400,600,700,900&family=plus-jakarta-sans:300,400,500,600,700,800&display=swap">
 
     {{-- Datos estructurados de la organización (schema.org) --}}
     @php
@@ -67,7 +70,13 @@
     @livewireStyles
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-white text-stone-600 antialiased">
+{{-- «tema-revista» reescribe el acento de navy a granate para todo lo que
+     cuelga del body. Es el único sitio donde se decide que la revista tiene
+     color propio: los componentes leen var(--acento) y se adaptan solos. --}}
+<body @class([
+    'flex min-h-screen flex-col bg-paper text-stone-600 antialiased',
+    'tema-revista' => request()->routeIs('revista*'),
+])>
 
     @if ($previewMode ?? false)
         <x-preview-banner />

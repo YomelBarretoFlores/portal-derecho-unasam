@@ -6,7 +6,7 @@
 <section class="mx-auto max-w-5xl px-6 py-16 md:py-20">
     <div class="grid gap-12 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
 
-        <form method="post" action="{{ route('revista.envios.consulta.buscar') }}" class="border-t-2 border-navy-900 bg-paper p-6">
+        <form method="post" action="{{ route('revista.envios.consulta.buscar') }}" class="border-t-2 border-granate-800 bg-paper-deep p-6">
             @csrf
             <h2 class="text-2xl">Datos de seguimiento</h2>
             <p class="mt-3 text-sm leading-relaxed text-stone-600">Introduce el código que recibiste al enviar tu manuscrito y el mismo correo institucional con el que lo presentaste.</p>
@@ -34,7 +34,7 @@
 
             <p class="mt-6 border-t border-stone-300 pt-5 text-sm leading-relaxed text-stone-600">
                 ¿Perdiste tu código? Escribe a
-                <a class="font-semibold text-navy-700 underline" href="mailto:{{ $revista->contacto_email }}">{{ $revista->contacto_email }}</a>
+                <a class="font-semibold text-granate-700 underline" href="mailto:{{ $revista->contacto_email }}">{{ $revista->contacto_email }}</a>
                 desde el mismo correo con el que hiciste el envío y el equipo editorial te lo recuperará.
             </p>
         </form>
@@ -42,7 +42,7 @@
         <div>
             @if($resultado)
                 <article class="border border-stone-200 bg-white">
-                    <div class="border-b border-stone-200 bg-paper px-7 py-6">
+                    <div class="border-b border-stone-200 bg-paper-deep px-7 py-6">
                         <p class="eyebrow">Envío {{ $resultado['codigo'] }}</p>
                         <h2 class="mt-3 text-3xl leading-tight">{{ $resultado['titulo'] }}</h2>
                     </div>

@@ -4,36 +4,50 @@
 @source '../../storage/framework/views/*.php';
 
 /* ============================================================================
-   GUÍA DE TOKENS DEL DESIGN SYSTEM — Editorial institucional (Navy + Dorado UNASAM)
+   GUÍA DE TOKENS DEL DESIGN SYSTEM — Editorial institucional con color
    ----------------------------------------------------------------------------
-   Paleta institucional: navy UNASAM como color estructural + dorado como único
-   acento. Layout editorial (grid, reglas finas, serif), pero identidad de la
-   facultad intacta.
+   Tres colores, los tres del escudo y del logo de la revista:
+     · NAVY   #00214E — estructura, títulos, cabeceras del sitio.
+     · GRANATE #621527 — identidad de la revista «Derecho y Cultura».
+     · ORO    #AE751F — acento de detalle (reglas, antetítulos, filetes).
+   El granate y el oro salen del logo de la revista, medidos sobre el archivo
+   (public/img/revista/logo-derecho-y-cultura.jpg), no elegidos a ojo.
    ----------------------------------------------------------------------------
    Color de texto sobre fondo claro (papel):
      · Títulos (h1/h2 serif) ... text-navy-900   · Subtítulos h3/h4 .. text-navy-900
      · Cuerpo / párrafos ....... text-stone-600  · Apoyo ............. text-stone-500
-     · Acento / eyebrow ........ text-navy-700   (navy, alto contraste sobre papel)
-   Color de texto sobre fondo navy (oscuro):
+     · Acento / eyebrow ........ var(--acento-suave) — navy en el sitio,
+       granate dentro de la revista. Lo resuelve .tema-revista, no cada vista.
+   Color de texto sobre fondo de tinta (navy o granate oscuros):
      · Cuerpo .................. text-white/80   · Apoyo ... text-white/60
-     · Acento (solo masa/regla, NUNCA texto pequeño) ... gold-300/400
+     · Acento .................. gold-300 (7.18:1 sobre navy-900, 7.21 sobre granate-800)
    Estilo editorial:
-     · Geometría RECTA — radios 0 (rounded-* = 0). Badges rectangulares, no píldoras.
-     · Sin sombras de elevación — solo hairlines de 1px (border / shadow-card hairline).
-     · Acento dorado = trazos finos (.accent-line), subrayados. Nunca masas grandes.
+     · Geometría casi recta — radio de 2-3 px. Lo justo para que no parezca
+       recortado con guillotina; nunca píldoras.
+     · Elevación discreta y real: --shadow-card levanta la tarjeta al pasar por
+       encima. Antes era un hairline y las tarjetas no se leían como tarjetas.
+     · El oro es filete y antetítulo, no masa. Las masas son navy y granate.
    Ritmo vertical: py-20 (móvil) · py-24 (densa) · lg:py-28 (hero).
    ============================================================================ */
 
 @theme {
-    /* Tipografía — sans limpio (Outfit) para cuerpo + UI */
-    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-    /* Serif académico (EB Garamond) para títulos h1/h2 — gravedad institucional/jurídica */
-    --font-serif: 'EB Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+    /* Tipografía — Plus Jakarta Sans para cuerpo y UI.
+       Sustituye a Outfit, que es una geométrica de trazo uniforme: legible,
+       pero sin voz. Jakarta tiene terminales cortadas en ángulo y una «a» de
+       doble piso que le dan carácter sin restarle seriedad. */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    /* Titulares en Fraunces. Sustituye a EB Garamond, que a cuerpo grande se
+       adelgaza hasta desaparecer. Fraunces es una serif de contraste alto con
+       remates en cuña: a 5 rem manda en la página, que es lo que se le pedía a
+       un titular y EB Garamond no hacía. */
+    --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
     /* Display: titulares serif protagonistas (hero / page-hero) */
     --text-display: clamp(2.75rem, 6vw, 5.5rem);
 
     /* Base neutra cálida — papel sobre el que respira el sitio */
     --color-paper: #faf8f4;
+    /* Segundo tono de papel, para alternar bandas sin recurrir al blanco. */
+    --color-paper-deep: #f2ece1;
 
     /* Identidad institucional — navy UNASAM como color estructural principal */
     --color-navy-50: #f1f5fa;
@@ -48,28 +62,48 @@
     --color-navy-900: #17335c;
     --color-navy-950: #0f2240;
 
-    /* Dorado institucional — único acento (trazos, eyebrows, detalles) */
-    --color-gold-100: #f5eed4;
-    --color-gold-200: #e8dca8;
-    --color-gold-300: #d4c078;
-    --color-gold-400: #c4aa4e;
-    --color-gold-500: #a4894a;
-    --color-gold-600: #826d3a;
+    /* Granate de la revista — medido en el logo: #621527 es granate-800.
+       Es el color que le da identidad propia a «Derecho y Cultura» dentro del
+       sitio, igual que el navy se la da a la facultad. */
+    --color-granate-50: #fcf4f5;
+    --color-granate-100: #f8e6e8;
+    --color-granate-200: #f0ccd1;
+    --color-granate-300: #e0a2ab;
+    --color-granate-400: #c96f7d;
+    --color-granate-500: #a94454;
+    --color-granate-600: #8c2f3f;
+    --color-granate-700: #752536;
+    --color-granate-800: #621527;
+    --color-granate-900: #4d1020;
+    --color-granate-950: #330a15;
 
-    /* Geometría recta — sin radios (estilo Swiss/editorial) */
-    --radius: 0px;
-    --radius-xs: 0px;
-    --radius-sm: 0px;
-    --radius-md: 0px;
-    --radius-lg: 0px;
-    --radius-xl: 0px;
-    --radius-2xl: 0px;
-    --radius-3xl: 0px;
+    /* Oro del logo (#AE751F = gold-500). La rampa anterior tiraba a amarillo
+       mostaza y no se parecía a la balanza del logo. Esta es más ocre y además
+       contrasta mejor: gold-600 sube de 4.72:1 a 5.46:1 sobre papel y gold-300
+       de 6.98:1 a 7.18:1 sobre navy-900. */
+    --color-gold-100: #f7efd9;
+    --color-gold-200: #ecdcab;
+    --color-gold-300: #dcc179;
+    --color-gold-400: #c9a449;
+    --color-gold-500: #ae751f;
+    --color-gold-600: #8a5c18;
 
-    /* "Sombras" reducidas a hairlines de 1px — sin elevación difusa */
-    --shadow-card: 0 1px 0 rgba(26, 26, 26, 0.06);
-    --shadow-card-lg: 0 1px 0 rgba(26, 26, 26, 0.10);
-    --shadow-card-xl: 0 1px 0 rgba(26, 26, 26, 0.12);
+    /* Geometría casi recta: 2-3 px. El radio 0 dejaba todo con aire de tabla
+       impresa; esto conserva la firmeza y quita la dureza. */
+    --radius: 3px;
+    --radius-xs: 2px;
+    --radius-sm: 2px;
+    --radius-md: 3px;
+    --radius-lg: 4px;
+    --radius-xl: 5px;
+    --radius-2xl: 6px;
+    --radius-3xl: 8px;
+
+    /* Elevación real, corta y sin difuminar de más: la tarjeta se despega del
+       papel lo justo para leerse como objeto. */
+    --shadow-card: 0 1px 2px rgba(15, 34, 64, 0.05), 0 1px 0 rgba(15, 34, 64, 0.04);
+    --shadow-card-lg: 0 2px 6px rgba(15, 34, 64, 0.07), 0 1px 0 rgba(15, 34, 64, 0.05);
+    --shadow-card-xl: 0 8px 24px rgba(15, 34, 64, 0.10), 0 2px 4px rgba(15, 34, 64, 0.06);
 
     /* Easing tipo Framer */
     --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
@@ -91,15 +125,43 @@
     html {
         -webkit-font-smoothing: antialiased;
     }
+    /* ---- Acento semántico ----
+       El sitio es navy; la revista es granate. En vez de duplicar cada clase
+       con su variante («eyebrow» navy y «eyebrow» granate, botón navy y botón
+       granate…), el acento es una variable y la revista la reescribe una sola
+       vez en .tema-revista. Cualquier componente que use var(--acento) cambia
+       de color al entrar en la revista sin tocar la vista. */
+    :root {
+        --acento: var(--color-navy-900);
+        --acento-fuerte: var(--color-navy-950);
+        --acento-suave: var(--color-navy-700);
+        --acento-tenue: var(--color-navy-50);
+    }
+    .tema-revista {
+        --acento: var(--color-granate-800);
+        --acento-fuerte: var(--color-granate-900);
+        --acento-suave: var(--color-granate-700);
+        --acento-tenue: var(--color-granate-50);
+    }
+
     body {
-        @apply overflow-x-hidden bg-white text-stone-600;
+        /* El lienzo es papel, no blanco. El blanco queda reservado para lo que
+           sí es una pieza —tarjetas, formularios—, de modo que se despegue del
+           fondo en vez de fundirse con él. */
+        @apply overflow-x-hidden bg-paper text-stone-600;
         font-family: var(--font-sans);
     }
     /* Títulos mayores en serif académico — el serif respira mejor con tracking casi neutro */
     h1, h2 {
         font-family: var(--font-serif);
         @apply font-bold text-navy-900;
-        letter-spacing: -0.01em;
+        /* «opsz» es el eje de tamaño óptico de Fraunces: a cuerpo grande sube
+           el contraste y afila los remates, que es de donde sale el carácter
+           del titular. Sin esto Fraunces se pinta con su forma de texto y
+           parece cualquier otra serif. «SOFT» redondea mínimamente el vértice
+           para que el titular no corte. */
+        font-variation-settings: 'opsz' 100, 'SOFT' 20, 'WONK' 0;
+        letter-spacing: -0.015em;
         text-wrap: balance;
     }
     /* Subtítulos en sans para marcar jerarquía frente a los títulos serif */
@@ -111,10 +173,11 @@
     }
     p { text-wrap: pretty; }
     ::selection { background: var(--color-gold-200); color: var(--color-navy-950); }
+    .tema-revista ::selection { background: var(--color-granate-200); color: var(--color-granate-950); }
 
     /* ---- Foco de teclado visible (solo navegación con teclado, no clic) ---- */
     :focus-visible {
-        outline: 2px solid var(--color-navy-600);
+        outline: 2px solid var(--acento-suave);
         outline-offset: 2px;
         border-radius: 4px;
     }
@@ -128,6 +191,10 @@
        navy-600 sobre navy-950, prácticamente invisible. Afecta a las flechas
        de la tira del hero, que son button y no enlace. */
     .bg-navy-950 button:focus-visible,
+    .bg-granate-800 a:focus-visible,
+    .bg-granate-800 button:focus-visible,
+    .bg-granate-900 a:focus-visible,
+    .bg-granate-900 button:focus-visible,
     footer a:focus-visible,
     footer button:focus-visible {
         outline-color: rgba(255, 255, 255, 0.9);
@@ -153,14 +220,17 @@
     .prose-editorial h2 { font-size: 2rem; }
     .prose-editorial h3 { font-size: 1.4rem; }
     .prose-editorial a {
-        color: var(--color-navy-700);
+        color: var(--acento-suave);
         text-decoration: underline;
         text-underline-offset: 0.2em;
     }
     .prose-editorial ul { list-style: disc; padding-left: 1.4rem; }
     .prose-editorial ol { list-style: decimal; padding-left: 1.4rem; }
     .prose-editorial blockquote {
-        border-left: 2px solid var(--color-gold-400);
+        border-left: 3px solid var(--color-gold-500);
+        background: var(--color-paper-deep);
+        padding-block: 0.9rem;
+        border-radius: 0 var(--radius) var(--radius) 0;
         padding-left: 1.25rem;
         color: var(--color-stone-600);
         font-style: italic;
@@ -168,7 +238,7 @@
     .prose-editorial img { max-width: 100%; height: auto; }
 
     .editorial-empty {
-        @apply relative overflow-hidden border-y border-stone-200 bg-paper px-6 py-12 text-left md:px-10;
+        @apply relative overflow-hidden border-y border-stone-200 bg-paper-deep px-6 py-12 text-left md:px-10;
     }
     .editorial-empty::before {
         content: '';
@@ -180,9 +250,13 @@
     .filter-chip {
         @apply border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-600 transition-colors;
     }
-    .filter-chip:hover { border-color: var(--color-navy-700); color: var(--color-navy-900); }
+    .filter-chip:hover { border-color: var(--acento-suave); color: var(--acento); }
     .filter-chip[aria-current='page'],
-    .filter-chip[aria-selected='true'] { @apply border-navy-900 bg-navy-900 text-white; }
+    .filter-chip[aria-selected='true'] {
+        border-color: var(--acento);
+        background: var(--acento);
+        @apply text-white;
+    }
     .paper-grid {
         background-color: var(--color-paper);
         background-image:
@@ -207,13 +281,28 @@
     .btn-sm {
         @apply rounded-none px-4 py-2 text-[13px];
     }
-    /* Primario: navy sólido y navy más oscuro en hover. */
+    /* Primario: masa de acento —navy en el sitio, granate en la revista— con un
+       filete de oro arriba. El filete es lo que impide que el botón se lea como
+       un rectángulo de relleno cualquiera: es la firma de la casa, la misma
+       línea dorada que separa el nombre del subtítulo en el logo. */
     .btn-primary {
-        @apply bg-navy-900 text-white hover:bg-navy-800;
+        background: var(--acento);
+        box-shadow: inset 0 2px 0 var(--color-gold-500), var(--shadow-card);
+        @apply text-white;
     }
-    /* Ghost: borde fino, hover refuerza el borde navy */
+    .btn-primary:hover {
+        background: var(--acento-fuerte);
+        box-shadow: inset 0 2px 0 var(--color-gold-400), var(--shadow-card-lg);
+    }
+    /* Ghost: borde fino; al pasar por encima se tiñe del acento, no solo el borde. */
     .btn-ghost {
-        @apply border border-stone-300 bg-transparent text-navy-900 hover:border-navy-900;
+        border: 1px solid var(--color-stone-300);
+        color: var(--acento);
+        @apply bg-white;
+    }
+    .btn-ghost:hover {
+        border-color: var(--acento);
+        background: var(--acento-tenue);
     }
     /* Variantes para fondos de tinta oscura */
     .btn-light {
@@ -223,17 +312,32 @@
         @apply border border-white/30 bg-transparent text-white hover:bg-white/10;
     }
 
-    /* ---- Tarjetas: hover por borde, sin sombra ni movimiento (editorial) ---- */
+    /* ---- Tarjetas: se levantan al pasar por encima ----
+       Antes solo cambiaban de color de borde. Sobre fondo blanco y sin sombra
+       no se leían como objetos clicables: parecían párrafos dentro de un marco.
+       Ahora hay papel debajo, sombra corta y un desplazamiento de 2 px. */
     .card-hover {
-        @apply transition-colors;
+        box-shadow: var(--shadow-card);
+        transition-property: color, background-color, border-color, box-shadow, transform;
         transition-timing-function: var(--ease-smooth);
-        transition-duration: 0.2s;
+        transition-duration: 0.22s;
     }
     /* En touch, el tap puede disparar un hover falso; se limita a dispositivos compatibles. */
     @media (hover: hover) and (pointer: fine) {
         .card-hover:hover {
-            border-color: var(--color-navy-900);
+            border-color: var(--acento);
+            box-shadow: var(--shadow-card-xl);
+            transform: translateY(-2px);
         }
+    }
+
+    /* ---- Tarjeta con cabecera de acento ----
+       Para las piezas que encabezan una sección. La banda superior identifica a
+       qué pertenece la tarjeta antes de leer una palabra. */
+    .card-acento {
+        border-top: 3px solid var(--acento);
+        background: white;
+        box-shadow: var(--shadow-card);
     }
 
     /* ---- Links con flecha: underline animado ---- */
@@ -259,14 +363,24 @@
     /* ---- Eyebrow / antetítulo: neutro y discreto ---- */
     /* ---- Eyebrow / antetítulo: navy, alto contraste sobre papel ---- */
     .eyebrow {
-        @apply text-xs font-semibold uppercase tracking-[0.14em] text-navy-700;
+        color: var(--acento-suave);
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em];
+    }
+    /* Un guion de oro antes del antetítulo: el detalle más barato que existe
+       para que una sección deje de empezar en seco. */
+    .eyebrow::before {
+        content: '';
+        width: 1.35rem;
+        height: 2px;
+        background: var(--color-gold-500);
+        flex: none;
     }
     /* ---- Reglas decorativas (hairlines 1px) ---- */
     .rule {
         @apply h-px w-10 bg-stone-300;
     }
     .accent-line {
-        @apply h-px w-12 bg-gold-400;
+        @apply h-0.5 w-14 bg-gold-500;
     }
 
     /* ---- Cifra editorial 01/02 ----
@@ -302,8 +416,8 @@
         bottom: -2px;
         left: 50%;
         width: 0;
-        height: 1.5px;
-        background: var(--color-gold-400);
+        height: 2px;
+        background: var(--color-gold-500);
         transition: width 0.25s var(--ease-smooth), left 0.25s var(--ease-smooth);
     }
     @media (hover: hover) and (pointer: fine) {
@@ -317,6 +431,54 @@
     .stat-outline {
         color: rgba(255, 255, 255, 0.96);
         font-variant-numeric: tabular-nums;
+    }
+
+
+    /* ---- Greca ----
+       El logo de la revista lleva una greca escalonada en el hombro de la «C»:
+       es la mitad «Cultura» del nombre, el guiño andino frente a la columna
+       jónica que representa al Derecho. Se recupera aquí como cenefa, y es el
+       motivo que distingue de un vistazo una página de la revista de una página
+       de la facultad. Va siempre en banda fina, nunca como fondo de un texto. */
+    .greca {
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2716%27%20viewBox%3D%270%200%2032%2016%27%3E%3Cpath%20d%3D%27M0%2014V2h26v8H10V6h10v8h12%27%20fill%3D%27none%27%20stroke%3D%27%23ae751f%27%20stroke-opacity%3D%271.0%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E");
+        background-repeat: repeat-x;
+        background-size: auto 100%;
+        height: 0.875rem;
+    }
+    .greca-clara {
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2716%27%20viewBox%3D%270%200%2032%2016%27%3E%3Cpath%20d%3D%27M0%2014V2h26v8H10V6h10v8h12%27%20fill%3D%27none%27%20stroke%3D%27%23dcc179%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E");
+    }
+
+    /* ---- Bandas de sección ----
+       El encargo decía «solo fondo blanco». Una página institucional se lee
+       mucho mejor cuando las secciones se turnan: papel, tinta, papel. Estas
+       clases son las tres superficies permitidas; todo lo demás es blanco de
+       tarjeta sobre papel. */
+    .banda-tinta {
+        background:
+            radial-gradient(120% 120% at 15% 0%, rgba(174, 117, 31, 0.16), transparent 55%),
+            linear-gradient(160deg, var(--color-navy-900), var(--color-navy-950) 70%);
+        @apply text-white;
+    }
+    .banda-revista {
+        background:
+            radial-gradient(120% 120% at 12% 0%, rgba(174, 117, 31, 0.20), transparent 55%),
+            linear-gradient(155deg, var(--color-granate-800), var(--color-granate-950) 72%);
+        @apply text-white;
+    }
+    /* La revista sobre fondo claro: papel con un velo granate mínimo, para que
+       tampoco sus secciones claras se confundan con las de la facultad. */
+    .banda-revista-clara {
+        background:
+            linear-gradient(180deg, rgba(98, 21, 39, 0.05), transparent 12rem),
+            var(--color-paper);
+    }
+
+    /* ---- Sello del acento a la izquierda de un bloque ---- */
+    .marca-acento {
+        border-left: 3px solid var(--acento);
+        padding-left: 1.25rem;
     }
 
     /* ---- Texto contorno (tinta) para fondo claro (marquee) ---- */

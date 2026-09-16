@@ -19,7 +19,12 @@
         ?? 'Presentación';
 @endphp
 
-<nav class="border-b border-stone-200 bg-white" aria-label="Navegación de la revista">
+{{-- La barra de la revista va tintada de granate, no en blanco: es el aviso
+     de que se ha entrado en una publicación con identidad propia y no en otra
+     página más de la facultad. El filete de oro superior la separa del menú
+     del sitio, que queda justo encima y es blanco. --}}
+<nav class="border-b border-granate-100 bg-granate-50" aria-label="Navegación de la revista">
+    <div class="h-0.5 w-full bg-gold-500" aria-hidden="true"></div>
 
     {{-- Móvil: lista plegable.
 
@@ -33,7 +38,7 @@
          @keydown.escape.stop="abierto = false; $refs.disparador.focus()">
         <button x-ref="disparador" type="button" @click="abierto = ! abierto"
                 :aria-expanded="abierto" aria-controls="revista-secciones"
-                class="flex w-full items-center justify-between gap-3 px-6 py-3 text-left text-sm font-medium text-navy-900">
+                class="flex w-full items-center justify-between gap-3 px-6 py-3 text-left text-sm font-medium text-granate-800">
             <span class="min-w-0">
                 <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-500">Secciones de la revista</span>
                 <span class="block truncate">{{ $seccionActual }}</span>
@@ -42,14 +47,14 @@
         </button>
 
         <div id="revista-secciones" x-show="abierto" x-cloak
-             class="border-t border-stone-200 bg-paper px-6 py-3">
+             class="border-t border-stone-200 bg-paper-deep px-6 py-3">
             @foreach ($links as [$routeName, $label])
                 <a href="{{ route($routeName) }}" wire:navigate.hover @click="abierto = false"
                    @if (request()->routeIs($routeName)) aria-current="page" @endif
                    @class([
                        'block border-l-2 py-2 pl-3 text-sm transition-colors',
-                       'border-navy-900 font-medium text-navy-900' => request()->routeIs($routeName),
-                       'border-transparent text-stone-600 hover:text-navy-900' => ! request()->routeIs($routeName),
+                       'border-granate-800 font-medium text-granate-800' => request()->routeIs($routeName),
+                       'border-transparent text-stone-600 hover:text-granate-800' => ! request()->routeIs($routeName),
                    ])>{{ $label }}</a>
             @endforeach
 
@@ -61,8 +66,8 @@
                    @if (request()->routeIs($routeName)) aria-current="page" @endif
                    @class([
                        'block border-l-2 py-2 pl-3 text-sm transition-colors',
-                       'border-navy-900 font-medium text-navy-900' => request()->routeIs($routeName),
-                       'border-transparent text-stone-600 hover:text-navy-900' => ! request()->routeIs($routeName),
+                       'border-granate-800 font-medium text-granate-800' => request()->routeIs($routeName),
+                       'border-transparent text-stone-600 hover:text-granate-800' => ! request()->routeIs($routeName),
                    ])>{{ $label }}</a>
             @endforeach
         </div>
@@ -75,8 +80,8 @@
                @if (request()->routeIs($routeName)) aria-current="page" @endif
                @class([
                 'shrink-0 border px-3 py-2 font-medium transition-colors',
-                'border-navy-900 bg-navy-900 text-white' => request()->routeIs($routeName),
-                'border-transparent text-stone-600 hover:border-stone-300 hover:text-navy-900' => ! request()->routeIs($routeName),
+                'border-granate-800 bg-granate-800 text-white' => request()->routeIs($routeName),
+                'border-transparent text-stone-600 hover:border-stone-300 hover:text-granate-800' => ! request()->routeIs($routeName),
             ])>{{ $label }}</a>
         @endforeach
 
@@ -95,8 +100,8 @@
                     @if ($acercaDeActivo) aria-current="page" @endif
                     @class([
                         'flex items-center gap-1.5 border px-3 py-2 font-medium transition-colors',
-                        'border-navy-900 bg-navy-900 text-white' => $acercaDeActivo,
-                        'border-transparent text-stone-600 hover:border-stone-300 hover:text-navy-900' => ! $acercaDeActivo,
+                        'border-granate-800 bg-granate-800 text-white' => $acercaDeActivo,
+                        'border-transparent text-stone-600 hover:border-stone-300 hover:text-granate-800' => ! $acercaDeActivo,
                     ])>
                 Acerca de
                 <x-ui-icon name="chevron-down" class="h-3.5 w-3.5 transition" ::class="open && 'rotate-180'" />
@@ -106,7 +111,7 @@
                  class="absolute right-0 top-full z-40 mt-1 min-w-64 border border-stone-200 bg-white p-2 shadow-card-lg">
                 <div role="menu" aria-label="Acerca de la revista">
                     @foreach ($acercaDe as [$routeName, $label])
-                        <a class="block px-3 py-2 text-stone-600 hover:bg-paper hover:text-navy-900"
+                        <a class="block px-3 py-2 text-stone-600 hover:bg-paper-deep hover:text-granate-800"
                            href="{{ route($routeName) }}" wire:navigate.hover role="menuitem" @click="open = false"
                            @if (request()->routeIs($routeName)) aria-current="page" @endif>{{ $label }}</a>
                     @endforeach

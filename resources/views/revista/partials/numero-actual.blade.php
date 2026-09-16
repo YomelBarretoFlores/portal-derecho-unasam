@@ -18,7 +18,7 @@
 @endphp
 
 @if ($actual)
-    <section class="border-b border-stone-200 bg-paper">
+    <section class="border-b border-stone-200 bg-paper-deep">
         <div class="mx-auto max-w-7xl px-6 py-14 md:py-16">
             {{-- La columna de portada solo se reserva cuando hay portada: sin
                  imagen dejaba dieciséis rems en blanco a la izquierda del número. --}}
@@ -35,7 +35,7 @@
 
                 <div>
                     <p class="eyebrow">Número actual</p>
-                    <p class="mt-3 font-serif text-lg text-navy-800">
+                    <p class="mt-3 font-serif text-lg text-granate-800">
                         Vol. {{ $actual->volumen }} · Núm. {{ $actual->numero }}@if ($actual->fecha_publicacion)
                             <span class="text-stone-500"> · {{ $actual->fecha_publicacion->translatedFormat('F \d\e Y') }}</span>
                         @endif
@@ -49,7 +49,7 @@
 
                     @if ($articulosActual->isNotEmpty())
                         <div class="mt-9 border-t border-stone-300 pt-7">
-                            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-700">
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-granate-700">
                                 Tabla de contenidos
                             </p>
                             <ol class="mt-5">
@@ -58,7 +58,7 @@
                                         <span class="num-editorial shrink-0 pt-1 text-sm leading-none" aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
                                         <div class="min-w-0">
                                             @if ($articulo->categoria)
-                                                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-navy-600">{{ $articulo->categoria }}</p>
+                                                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-granate-700">{{ $articulo->categoria }}</p>
                                             @endif
                                             <h3 class="mt-1 text-lg font-semibold leading-snug text-navy-900">
                                                 <a href="{{ route('revista.articulo', [$actual->slug, $articulo->slug]) }}" wire:navigate.hover>{{ $articulo->titulo }}</a>

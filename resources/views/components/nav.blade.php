@@ -65,7 +65,7 @@
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 -translate-y-2"
          x-transition:enter-end="opacity-100 translate-y-0"
-        class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-stone-200 bg-paper lg:hidden">
+        class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-stone-200 bg-paper-deep lg:hidden">
         <div class="space-y-1 px-6 py-5">
             <a href="{{ route('home') }}" wire:navigate.hover @click="mobile = false" class="block py-2 font-medium text-navy-900">Inicio</a>
 
@@ -103,7 +103,7 @@
          En su lugar se marca el estado con la clase «js» en <html> (ver el layout)
          y se decide en CSS, que es inmune a cómo se analice el documento. --}}
     <nav data-sin-js aria-label="Navegación principal sin JavaScript"
-         class="flex gap-5 overflow-x-auto border-t border-stone-200 bg-paper px-6 py-3 text-sm font-medium text-navy-900 lg:hidden">
+         class="flex gap-5 overflow-x-auto border-t border-stone-200 bg-paper-deep px-6 py-3 text-sm font-medium text-navy-900 lg:hidden">
         <a href="{{ route('home') }}">Inicio</a>
         <a href="{{ route('presentacion') }}">La Facultad</a>
         <a href="{{ route('plan-2023') }}">Plan de estudios</a>

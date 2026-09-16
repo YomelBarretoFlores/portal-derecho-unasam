@@ -42,7 +42,7 @@
             <div class="max-w-3xl grow">
                 <div class="accent-line"></div>
                 <h2 class="mt-4 text-2xl font-semibold text-navy-900">Perfil de ingreso específico</h2>
-                <p class="mt-4 border border-stone-200 bg-paper p-6 font-sans text-[17px] leading-relaxed text-stone-600">
+                <p class="mt-4 border border-stone-200 bg-paper-deep p-6 font-sans text-[17px] leading-relaxed text-stone-600">
                     {{ $especifico }}
                 </p>
             </div>
