@@ -35,7 +35,7 @@
 
                 <div>
                     <p class="eyebrow">Número actual</p>
-                    <p class="mt-3 font-serif text-lg text-granate-800">
+                    <p class="mt-3 font-display text-lg text-granate-800">
                         Vol. {{ $actual->volumen }} · Núm. {{ $actual->numero }}@if ($actual->fecha_publicacion)
                             <span class="text-stone-500"> · {{ $actual->fecha_publicacion->translatedFormat('F \d\e Y') }}</span>
                         @endif

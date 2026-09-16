@@ -38,7 +38,7 @@
                  algo, no quiere que le llamen la atención. --}}
             <div class="mt-10 flex items-center gap-8 border border-stone-200 bg-paper-deep p-8">
                 <div class="min-w-0">
-                    <p class="font-serif text-2xl text-navy-900">Sin resultados para «{{ $q }}»</p>
+                    <p class="font-display text-2xl text-navy-900">Sin resultados para «{{ $q }}»</p>
                     <p class="mt-3 leading-relaxed text-stone-600">
                         Pruebe con menos palabras o con otras. También puede recorrer el portal desde el menú.
                     </p>

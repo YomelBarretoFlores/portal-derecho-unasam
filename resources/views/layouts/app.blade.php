@@ -12,7 +12,25 @@
          parpadeo. wire:navigate reemplaza los atributos de <html> con los del
          servidor, que vuelven a traer «sin-js»; app.js la retira de nuevo al
          recibir livewire:navigated. --}}
-    <script>document.documentElement.classList.remove('sin-js')</script>
+    <script>
+        document.documentElement.classList.remove('sin-js');
+
+        // Las animaciones de entrada se «arman» aquí, antes del primer pintado:
+        // el contenido nace invisible y app.js lo va revelando al entrar en
+        // pantalla. Hacerlo desde app.js daría un parpadeo —se vería todo y
+        // luego desaparecería— porque para entonces la página ya está pintada.
+        //
+        // El temporizador es el seguro. Si app.js no llega a arrancar (error de
+        // red, bloqueador, un fallo nuestro), a los 1,6 s se desarma y la página
+        // se ve entera. Una animación no puede dejar en blanco un portal
+        // institucional: es exactamente el fallo que este mecanismo evita.
+        document.documentElement.classList.add('reveal-armado');
+        setTimeout(function () {
+            if (! document.documentElement.dataset.revealListo) {
+                document.documentElement.classList.remove('reveal-armado');
+            }
+        }, 1600);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="view-transition" content="same-origin">
     <title>@yield('title', $ajustes['seo_title'] ?? 'Derecho y Ciencias Políticas — UNASAM')</title>
@@ -31,12 +49,9 @@
     <meta property="og:image" content="{{ url()->to($__env->yieldContent('og_image', asset('img/escudo-unasam.png'))) }}">
     <link rel="icon" href="{{ asset('img/escudo-unasam.png') }}">
 
-    {{-- Tipografía: Plus Jakarta Sans (cuerpo/UI) + Fraunces (títulos) — Bunny Fonts, sin rastreo.
-         Fraunces se pide en variable para poder usar su eje óptico «opsz»: es lo
-         que hace que un titular de 5 rem tenga el contraste de un titular y no
-         el de un párrafo agrandado. --}}
+    {{-- Tipografía: Geist (cuerpo/UI) + Bricolage Grotesque (títulos) — Bunny Fonts, sin rastreo. --}}
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:400,600,700,900&family=plus-jakarta-sans:300,400,500,600,700,800&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:500,600,700,800&family=geist:300,400,500,600,700&display=swap">
 
     {{-- Datos estructurados de la organización (schema.org) --}}
     @php

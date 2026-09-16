@@ -29,7 +29,7 @@
             @foreach ($siguientes as [$ruta, $titulo, $descripcion])
                 <a href="{{ route($ruta) }}" wire:navigate.hover
                    class="group flex flex-col bg-white p-6 transition-colors hover:bg-paper-deep">
-                    <h2 class="font-serif text-xl text-navy-900">{{ $titulo }}</h2>
+                    <h2 class="font-display text-xl text-navy-900">{{ $titulo }}</h2>
                     <p class="mt-2 grow text-sm leading-relaxed text-stone-600">{{ $descripcion }}</p>
                     <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-granate-700">
                         Consultar

@@ -31,18 +31,28 @@
    ============================================================================ */
 
 @theme {
-    /* Tipografía — Plus Jakarta Sans para cuerpo y UI.
-       Sustituye a Outfit, que es una geométrica de trazo uniforme: legible,
-       pero sin voz. Jakarta tiene terminales cortadas en ángulo y una «a» de
-       doble piso que le dan carácter sin restarle seriedad. */
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-    /* Titulares en Fraunces. Sustituye a EB Garamond, que a cuerpo grande se
-       adelgaza hasta desaparecer. Fraunces es una serif de contraste alto con
-       remates en cuña: a 5 rem manda en la página, que es lo que se le pedía a
-       un titular y EB Garamond no hacía. */
-    --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
-    /* Display: titulares serif protagonistas (hero / page-hero) */
-    --text-display: clamp(2.75rem, 6vw, 5.5rem);
+    /* Tipografía — Geist para cuerpo, UI y cifras.
+       Es la grotesca contemporánea más neutra que existe sin caer en lo
+       anodino: dibujo cerrado, cifras tabulares de serie y una legibilidad a
+       13-15 px que es justo donde vive la mayoría de este sitio (etiquetas,
+       fichas, tablas de la malla). */
+    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    /* Titulares en Bricolage Grotesque.
+       El encargo pedía «una fuente moderna», y una serif —por bien elegida que
+       esté— siempre va a leerse como tradición. Bricolage es una grotesca de
+       display con irregularidades deliberadas en las terminales: a cuerpo
+       grande tiene la presencia que se le pide a un titular y la voz propia
+       que no tienen las grotescas de sistema. La autoridad la ponen ahora el
+       color y la estructura; la tipografía pone la actualidad. */
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    /* Alias defensivo: quedan usos de la utilidad «font-serif» en el código y,
+       si este token desapareciera, Tailwind los resolvería contra su serif por
+       defecto —Times— y el titular saldría con otra letra sin que nada avise.
+       Apunta a la misma familia de display a propósito. */
+    --font-serif: var(--font-display);
+    /* Display: titular protagonista (hero / page-hero) */
+    --text-display: clamp(2.75rem, 6.4vw, 6rem);
 
     /* Base neutra cálida — papel sobre el que respira el sitio */
     --color-paper: #faf8f4;
@@ -153,15 +163,13 @@
     }
     /* Títulos mayores en serif académico — el serif respira mejor con tracking casi neutro */
     h1, h2 {
-        font-family: var(--font-serif);
+        font-family: var(--font-display);
         @apply font-bold text-navy-900;
-        /* «opsz» es el eje de tamaño óptico de Fraunces: a cuerpo grande sube
-           el contraste y afila los remates, que es de donde sale el carácter
-           del titular. Sin esto Fraunces se pinta con su forma de texto y
-           parece cualquier otra serif. «SOFT» redondea mínimamente el vértice
-           para que el titular no corte. */
-        font-variation-settings: 'opsz' 100, 'SOFT' 20, 'WONK' 0;
-        letter-spacing: -0.015em;
+        /* Bricolage llega ya apretada de espaciado; a cuerpo de titular pide
+           todavía menos aire entre letras para leerse como un bloque y no como
+           una fila de palabras sueltas. */
+        letter-spacing: -0.032em;
+        line-height: 1.04;
         text-wrap: balance;
     }
     /* Subtítulos en sans para marcar jerarquía frente a los títulos serif */
@@ -388,7 +396,7 @@
        nunca llegó a existir en el CSS: la clase estaba documentada y ningún
        estilo la respaldaba. Solo se usa donde hay una secuencia real. */
     .num-editorial {
-        font-family: var(--font-serif);
+        font-family: var(--font-display);
         color: var(--color-gold-600);
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.02em;
@@ -401,9 +409,10 @@
 
     /* ---- Hero title: serif académico, dramático pero con aire ---- */
     .hero-title {
-        font-family: var(--font-serif);
-        letter-spacing: -0.01em;
-        line-height: 1.05;
+        font-family: var(--font-display);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 0.96;
     }
 
     /* ---- Nav link con underline animado ---- */
@@ -433,6 +442,116 @@
         font-variant-numeric: tabular-nums;
     }
 
+
+
+    /* ---- Tarjeta ----
+       Recta, como pidió el encargo, pero no muda: una barra de acento crece de
+       izquierda a derecha por el borde superior al pasar por encima. Es el
+       gesto que le faltaba a una tarjeta que antes solo cambiaba de color de
+       borde y no parecía clicable. */
+    .tarjeta {
+        @apply relative border border-stone-200 bg-white;
+        box-shadow: var(--shadow-card);
+        transition: border-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+    }
+    .tarjeta::before {
+        content: '';
+        @apply absolute inset-x-0 top-0 h-[3px] origin-left;
+        background: var(--acento);
+        transform: scaleX(0);
+        transition: transform 0.38s var(--ease-smooth);
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .tarjeta:hover {
+            border-color: var(--color-stone-300);
+            box-shadow: var(--shadow-card-xl);
+            transform: translateY(-3px);
+        }
+        .tarjeta:hover::before { transform: scaleX(1); }
+    }
+    /* El foco de teclado tiene que enseñar lo mismo que el ratón: si la barra
+       solo saliera en «:hover», quien navega con tabulador no vería nunca la
+       señal de que la tarjeta está seleccionada. */
+    .tarjeta:focus-within::before { transform: scaleX(1); }
+
+    /* ---- Foco de luz que sigue al puntero ----
+       Las coordenadas las pone app.js en --foco-x/--foco-y. Sin JavaScript, o
+       en una pantalla táctil, los valores de reserva dejan el brillo centrado
+       y la pieza se ve igual de bien, solo que quieta. */
+    .foco-luz {
+        position: relative;
+        isolation: isolate;
+    }
+    .foco-luz::after {
+        content: '';
+        @apply pointer-events-none absolute inset-0 -z-10;
+        background: radial-gradient(
+            22rem circle at var(--foco-x, 50%) var(--foco-y, 50%),
+            rgba(174, 117, 31, 0.16),
+            transparent 62%
+        );
+        opacity: 0;
+        transition: opacity 0.4s var(--ease-smooth);
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .foco-luz:hover::after { opacity: 1; }
+    }
+
+    /* ---- Chip de sección ----
+       Antetítulo con caja. El «.eyebrow» suelto se perdía sobre las bandas de
+       color; con fondo se sostiene sobre cualquier superficie. */
+    .chip {
+        @apply inline-flex items-center gap-2 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em];
+        border-color: color-mix(in srgb, var(--acento) 22%, transparent);
+        background: var(--acento-tenue);
+        color: var(--acento-suave);
+    }
+    .chip-claro {
+        @apply border-white/20 bg-white/10 text-white;
+    }
+
+    /* ---- Marco de icono ---- */
+    .marco-icono {
+        @apply flex h-12 w-12 shrink-0 items-center justify-center border;
+        border-color: color-mix(in srgb, var(--acento) 20%, transparent);
+        background: var(--acento-tenue);
+        color: var(--acento);
+        transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
+    }
+    .group:hover .marco-icono {
+        background: var(--acento);
+        @apply text-white;
+    }
+
+    /* ---- Número de orden grande, de fondo ---- */
+    .cifra-fondo {
+        font-family: var(--font-display);
+        @apply pointer-events-none select-none font-bold leading-none;
+        color: color-mix(in srgb, var(--acento) 8%, transparent);
+    }
+
+    /* ---- Subrayado que se dibuja al entrar en pantalla ----
+       Se apoya en el mismo «is-visible» que el scroll-reveal, así que no
+       necesita JavaScript propio. */
+    .subrayado-vivo {
+        @apply block h-[3px] origin-left bg-gold-500;
+        transform: scaleX(0);
+    }
+    .reveal.is-visible .subrayado-vivo,
+    .subrayado-vivo.is-visible {
+        animation: dibujar-linea 0.75s var(--ease-smooth) 0.15s both;
+    }
+    html.sin-js .subrayado-vivo { transform: none; }
+    @keyframes dibujar-linea {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+    }
+
+    /* ---- Flecha que avanza al pasar por encima ---- */
+    .flecha-avanza {
+        transition: transform 0.28s var(--ease-smooth);
+    }
+    .group:hover .flecha-avanza { transform: translateX(0.35rem); }
 
     /* ---- Greca ----
        El logo de la revista lleva una greca escalonada en el hombro de la «C»:
@@ -489,24 +608,50 @@
     }
 }
 
-/* ---- Scroll-reveal no bloqueante: el contenido siempre parte visible. ---- */
-.reveal {
-    opacity: 1;
-    transform: none;
+/* ---- Scroll-reveal ----
+   El contenido parte VISIBLE. Solo se esconde cuando «reveal-armado» está en
+   el <html>, y esa clase la pone el script de la cabecera antes del primer
+   pintado y la retira sola si app.js no arranca (ver layouts/app.blade.php).
+   Escrito al revés —invisible por defecto, visible al animar— una portada
+   institucional se queda en blanco el día que falle un script. */
+html.reveal-armado .reveal {
+    opacity: 0;
+    transform: translateY(22px);
 }
-.reveal.is-visible { animation: reveal-in 0.42s var(--ease-smooth) both; }
+html.reveal-armado .reveal.is-visible {
+    animation: reveal-in 0.66s var(--ease-smooth) both;
+}
 @keyframes reveal-in {
-    from { opacity: 0.72; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(22px); }
     to { opacity: 1; transform: none; }
 }
 
-/* ---- Stagger automático para hijos reveal ---- */
-.stagger-children > .reveal:nth-child(1) { transition-delay: 0s; }
-.stagger-children > .reveal:nth-child(2) { transition-delay: 0.07s; }
-.stagger-children > .reveal:nth-child(3) { transition-delay: 0.14s; }
-.stagger-children > .reveal:nth-child(4) { transition-delay: 0.21s; }
-.stagger-children > .reveal:nth-child(5) { transition-delay: 0.28s; }
-.stagger-children > .reveal:nth-child(6) { transition-delay: 0.35s; }
+/* Variantes de entrada, para que no todo suba igual. */
+html.reveal-armado .reveal-izq { transform: translateX(-26px); }
+html.reveal-armado .reveal-izq.is-visible { animation-name: reveal-izq; }
+@keyframes reveal-izq {
+    from { opacity: 0; transform: translateX(-26px); }
+    to { opacity: 1; transform: none; }
+}
+html.reveal-armado .reveal-zoom { transform: scale(0.965); }
+html.reveal-armado .reveal-zoom.is-visible { animation-name: reveal-zoom; }
+@keyframes reveal-zoom {
+    from { opacity: 0; transform: scale(0.965); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---- Stagger automático para hijos reveal ----
+   Van en «animation-delay», no en «transition-delay»: la entrada es una
+   animación desde que existe reveal-armado, y el retardo de transición no la
+   tocaba. Era la razón de que las rejillas entraran todas a la vez. */
+.stagger-children > .reveal:nth-child(1) { animation-delay: 0s; }
+.stagger-children > .reveal:nth-child(2) { animation-delay: 0.08s; }
+.stagger-children > .reveal:nth-child(3) { animation-delay: 0.16s; }
+.stagger-children > .reveal:nth-child(4) { animation-delay: 0.24s; }
+.stagger-children > .reveal:nth-child(5) { animation-delay: 0.32s; }
+.stagger-children > .reveal:nth-child(6) { animation-delay: 0.40s; }
+.stagger-children > .reveal:nth-child(7) { animation-delay: 0.48s; }
+.stagger-children > .reveal:nth-child(8) { animation-delay: 0.56s; }
 
 /* ---- Marquee: banda de scroll horizontal infinito ---- */
 .marquee {
@@ -533,11 +678,11 @@
 .bar-grow {
     transform-origin: bottom;
 }
-.js .bar-grow {
-    animation: barGrow 0.8s var(--ease-smooth) both;
+html:not(.sin-js) .bar-grow {
+    animation: barGrow 0.9s var(--ease-smooth) both;
     animation-play-state: paused;
 }
-.js .bar-grow.is-visible {
+html:not(.sin-js) .bar-grow.is-visible {
     animation-play-state: running;
 }
 @keyframes barGrow {
@@ -594,6 +739,7 @@
 
 /* ---- Respeto a usuarios que prefieren menos movimiento ---- */
 @media (prefers-reduced-motion: reduce) {
+    html.reveal-armado .reveal,
     .reveal {
         opacity: 1 !important;
         transform: none !important;
@@ -615,6 +761,17 @@
     .mascota-cae img {
         animation: none !important;
         transform: none !important;
+    }
+    .subrayado-vivo,
+    .tarjeta::before {
+        animation: none !important;
+        transform: none !important;
+    }
+    .tarjeta:hover {
+        transform: none !important;
+    }
+    .foco-luz::after {
+        opacity: 0 !important;
     }
     html {
         scroll-behavior: auto !important;

@@ -17,7 +17,7 @@
 @endphp
 
 <article @class([
-    'card-hover overflow-hidden border border-stone-200 bg-white',
+    'tarjeta group overflow-hidden',
     'grid md:grid-cols-[minmax(15rem,0.72fr)_minmax(0,1.28fr)]' => $horizontal,
     'flex h-full flex-col' => ! $horizontal,
 ])>
@@ -25,14 +25,14 @@
     @if ($imagen)
         <div @class(['overflow-hidden', 'min-h-64' => $horizontal, 'aspect-[3/2]' => ! $horizontal])>
             <img src="{{ $imagen }}" alt="{{ $post->titulo }}" loading="lazy" decoding="async"
-                 class="h-full w-full object-cover">
+                 class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
         </div>
     @elseif ($horizontal)
         <div class="paper-grid relative flex min-h-60 items-end overflow-hidden border-b border-stone-200 p-8 md:min-h-full md:border-b-0 md:border-r">
-            <span class="pointer-events-none absolute right-7 top-7 select-none font-serif text-[8rem] font-bold leading-none text-navy-900/[0.045] md:right-9 md:top-8 md:text-[9rem]" aria-hidden="true">D</span>
+            <span class="pointer-events-none absolute right-7 top-7 select-none font-display text-[8rem] font-bold leading-none text-navy-900/[0.045] md:right-9 md:top-8 md:text-[9rem]" aria-hidden="true">D</span>
             <div class="relative">
                 <span class="eyebrow">Actualidad institucional</span>
-                <p class="mt-3 max-w-xs font-serif text-2xl font-semibold leading-tight text-navy-900">Derecho, cultura y vida universitaria</p>
+                <p class="mt-3 max-w-xs font-display text-2xl font-semibold leading-tight text-navy-900">Derecho, cultura y vida universitaria</p>
             </div>
         </div>
     @endif

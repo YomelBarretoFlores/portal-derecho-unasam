@@ -27,31 +27,31 @@ colors:
   border-strong: "#d6d3d1"
 typography:
   display:
-    fontFamily: "Fraunces, ui-serif, Georgia, serif"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(2.75rem, 6vw, 5.5rem)"
     fontWeight: 700
     lineHeight: 1.05
-    letterSpacing: "-0.015em"
+    letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Fraunces, ui-serif, Georgia, serif"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 3vw, 2.25rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
   label:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.2
@@ -97,16 +97,16 @@ components:
 
 **Creative North Star: "El Tratado Moderno"**
 
-El sistema se comporta como un tratado jurídico contemporáneo: la autoridad la carga la palabra, no el ornamento. Titulares en serif (Fraunces) le dan voz de doctrina y tradición; el soporte —cuerpo, navegación, datos— va en un sans con carácter (Plus Jakarta Sans) que mantiene la página vigente y nunca anticuada. Entre ambos, aire, filetes de oro y bandas de color que ordenan la lectura sin gritar. Es la "tradición vigente" del PRODUCT.md hecha superficie: peso institucional con ejecución actual.
+El sistema se comporta como un tratado jurídico contemporáneo: la autoridad la carga la palabra, no el ornamento. Titulares en una grotesca de display (Bricolage Grotesque), grandes y muy apretados; el soporte —cuerpo, navegación, datos— en una grotesca neutra y contemporánea (Geist). Entre ambos, aire, filetes de oro y bandas de color que ordenan la lectura sin gritar. Es la "tradición vigente" del PRODUCT.md hecha superficie: peso institucional con ejecución actual. **La autoridad la ponen el color y la estructura; la tipografía pone la actualidad.**
 
 La densidad es baja y deliberada, pero la página **no es blanca**. La jerarquía se construye con tipografía, espacio y **turno de superficie**: papel, papel hondo, tinta. El dorado aparece como filete —reglas de acento, el guion del antetítulo, la línea superior del botón primario, la greca—; el navy es la estructura de la facultad y el granate la de la revista. El carácter de los componentes es **refinado, no invisible**: la tarjeta se levanta 2 px al pasar por encima y proyecta una sombra corta, para que se lea como objeto y no como párrafo enmarcado.
 
-Este documento describe la segunda versión del sistema. La primera era estrictamente plana —radio 0, cero sombras, fondo blanco de principio a fin— y el resultado, en manos del cliente, fue que la página "no se entendía" y "era todo blanco". Se conserva la geometría casi recta y la disciplina del dorado; se abandonan la planitud total y el lienzo blanco, que no estaban comunicando sobriedad sino ausencia.
+Este documento describe la tercera versión del sistema. La primera era estrictamente plana —radio 0, cero sombras, fondo blanco de principio a fin— y el resultado, en manos del cliente, fue que la página "no se entendía" y "era todo blanco". La segunda le devolvió el color, las bandas y el relieve corto. La tercera cambia la voz: la serif se leía como tradición y lo que se pedía era una página moderna, así que los titulares pasan a una grotesca de display. Se conservan la geometría casi recta —el cliente la aprobó explícitamente—, la disciplina del dorado y las dos casas de color.
 
 Rechaza explícitamente lo que PRODUCT.md marca como anti-referencias: el **portal gubernamental** recargado y burocrático, el **SaaS genérico** de gradientes y tarjetas con emojis, y lo **recargado/barroco** de dorado excesivo. Si parece una plantilla, falló; si parece una publicación seria, acertó.
 
 **Key Characteristics:**
-- Serif para la voz, sans para el soporte — contraste tipográfico real.
+- Display para la voz, grotesca neutra para el soporte — el contraste es de tamaño y peso, no de familia.
 - Geometría casi recta (radio 2-3 px) y elevación corta: la tarjeta se despega del papel, no flota.
 - Tres colores del escudo y del logo: navy (facultad), granate (revista), oro (filete).
 - Turno de superficies: ninguna página es blanca de arriba abajo.
@@ -151,22 +151,26 @@ Paleta institucional UNASAM: navy estructural para la facultad, granate para la 
 
 ## 3. Typography
 
-**Display Font:** Fraunces (con ui-serif, Georgia, serif)
-**Body Font:** Plus Jakarta Sans (con ui-sans-serif, system-ui, sans-serif)
+**Display Font:** Bricolage Grotesque (con ui-sans-serif, system-ui, sans-serif)
+**Body Font:** Geist (con ui-sans-serif, system-ui, sans-serif)
 
-**Character:** Contraste en eje serif↔sans. Fraunces es una serif de contraste alto con remates en cuña: a cuerpo de titular manda en la página, que es justo lo que EB Garamond —su antecesora aquí— no hacía, porque a 5 rem se adelgazaba hasta desaparecer. Plus Jakarta Sans sustituye a Outfit, una geométrica de trazo uniforme y sin voz; Jakarta conserva la limpieza pero tiene terminales cortadas en ángulo y «a» de doble piso, que es de donde sale el carácter.
+**Character:** El contraste ya no es serif↔sans, sino **peso y aire**. Bricolage es una grotesca de display con irregularidades deliberadas en las terminales —la cola larga de la «Q», la «a» de una sola pieza—: a 4-6 rem tiene voz propia y no se confunde con la grotesca de sistema de cualquier otro portal. Geist es lo contrario a propósito: neutra, cerrada, con cifras tabulares de serie, que es lo que hace falta en las tablas de la malla, las fichas de docente y el gráfico de matriculados.
 
-**El eje óptico.** Los `h1`/`h2` llevan `font-variation-settings: 'opsz' 100, 'SOFT' 20, 'WONK' 0`. `opsz` es el eje de tamaño óptico de Fraunces: sin él la fuente se pinta con su forma de texto y el titular parece un párrafo agrandado. `SOFT` redondea mínimamente el vértice para que no corte; `WONK` queda en 0 porque sus formas alternativas son demasiado expresivas para un sitio institucional.
+Esta pareja sustituye a Fraunces + Plus Jakarta Sans, que duraron una revisión: la serif hacía leer la página como tradición cuando lo que se pedía era que se leyera como actual.
+
+**Los titulares van apretados.** `h1`/`h2` llevan `letter-spacing: -0.032em` y el hero `-0.04em`. Bricolage viene ya de espaciado corto y a cuerpo de titular necesita todavía menos aire para leerse como un bloque y no como una fila de palabras sueltas. Es el ajuste que separa un titular moderno de un texto grande.
+
+**Aviso: se sirven instancias estáticas.** Bricolage tiene ejes variables (`opsz`, `wdth`), pero Bunny Fonts entrega pesos fijos. Escribir `font-variation-settings` aquí no hace nada: no falla, simplemente se ignora, que es peor porque parece que funciona.
 
 ### Hierarchy
-- **Display** (Fraunces, 700, `clamp(2.75rem, 6vw, 5.5rem)`, lh 1.05, ls -0.015em): titular del hero. Protagonista, dramático pero con aire.
-- **Headline** (Fraunces, 600–700, `clamp(1.875rem, 3vw, 2.25rem)`, lh 1.15): títulos de sección (h2) e internos. Serif, peso editorial.
-- **Title** (Plus Jakarta Sans, 600, 1.125rem, ls -0.02em): subtítulos (h3/h4). En sans, a propósito, para marcar jerarquía frente a los títulos serif.
-- **Body** (Plus Jakarta Sans, 400, 1.0625rem, lh 1.6): párrafos en tinta stone-600. Largo de línea acotado a 65–75ch.
-- **Label / Eyebrow** (Plus Jakarta Sans, 600, 0.75rem, mayúsculas, tracking 0.14em, color `var(--acento-suave)`): antetítulos y etiquetas. `.eyebrow` antepone un guion de oro de 2 px con `::before`, para que ninguna sección empiece en seco.
+- **Display** (Bricolage Grotesque, 800, `clamp(2.75rem, 6vw, 5.5rem)`, lh 1.05, ls -0.015em): titular del hero. Protagonista, dramático pero con aire.
+- **Headline** (Bricolage Grotesque, 700, `clamp(1.875rem, 3vw, 2.25rem)`, lh 1.15): títulos de sección (h2) e internos. Serif, peso editorial.
+- **Title** (Geist, 600, 1.125rem, ls -0.02em): subtítulos (h3/h4). En sans, a propósito, para marcar jerarquía frente a los títulos serif.
+- **Body** (Geist, 400, 1.0625rem, lh 1.6): párrafos en tinta stone-600. Largo de línea acotado a 65–75ch.
+- **Label / Eyebrow** (Geist, 600, 0.75rem, mayúsculas, tracking 0.14em, color `var(--acento-suave)`): antetítulos y etiquetas. `.eyebrow` antepone un guion de oro de 2 px con `::before`, para que ninguna sección empiece en seco.
 
 ### Named Rules
-**La Regla Serif-Sans.** Títulos h1/h2 SIEMPRE en serif (Fraunces); subtítulos h3/h4 y todo el cuerpo/UI en sans (Plus Jakarta Sans). No mezclar: el contraste entre familias ES la jerarquía. Prohibido poner títulos mayores en sans.
+**La Regla de las Dos Familias.** Títulos h1/h2 SIEMPRE en la familia de display (`font-display`); subtítulos h3/h4 y todo el cuerpo/UI en Geist. La utilidad `font-serif` sigue existiendo por compatibilidad y apunta al mismo display a propósito: si el token desapareciera, Tailwind resolvería esos usos contra Times y el titular cambiaría de letra sin que nada avisara.
 
 **La Regla del Eyebrow Navy.** El antetítulo va en navy-700, no en dorado: el dorado claro (#a4894a/`gold-500`) no alcanza 4.5:1 en texto pequeño. Legibilidad antes que decoración.
 
@@ -220,13 +224,39 @@ La portada abre con la fotografía institucional a sangre completa (el patio de 
 ### Signature: Eyebrow + Accent-line + Cifra editorial
 - **Eyebrow** (`.eyebrow`): mayúsculas tracked 0.14em en navy-700. Úsese con cadencia, no sobre cada sección.
 - **Accent-line** (`.accent-line`): regla dorada de 1px × 12 — firma del sistema sobre cabeceras de página y columnas de footer.
-- **Cifra editorial** (`.num-editorial`): numeración 01/02 en Fraunces dorado-tinta (gold-600), solo cuando hay una secuencia real. Sobre tinta usa `.num-editorial-claro` (gold-300, 7.18:1), porque el dorado tinta se apaga hasta ser ilegible. Se emplea en la tira de novedades del hero y en la tabla de contenidos del número de la revista.
+- **Cifra editorial** (`.num-editorial`): numeración 01/02 en la familia de display, dorado-tinta (gold-600), solo cuando hay una secuencia real. Sobre tinta usa `.num-editorial-claro` (gold-300, 7.18:1), porque el dorado tinta se apaga hasta ser ilegible. Se emplea en la tira de novedades del hero y en la tabla de contenidos del número de la revista.
 
-## 6. Do's and Don'ts
+
+## 6. Movimiento
+
+El movimiento existe para **explicar el orden de lectura**, no para adornar. Cada sección entra cuando el lector llega a ella, en el orden en que debe leerse, y se queda quieta. Nada se mueve solo, nada se repite en bucle salvo el marquee y la mascota de la portada.
+
+**El inventario completo:**
+
+| Gesto | Dónde | Qué comunica |
+|---|---|---|
+| `.reveal` (+ `-izq`, `-zoom`) | Cada bloque de la portada | Orden de lectura. El retardo lo pone `data-reveal-delay` o el `.stagger-children`. |
+| `.subrayado-vivo` | Bajo cada titular de sección | Cierra el titular. Se dibuja de izquierda a derecha, una sola vez. |
+| `.tarjeta::before` | Borde superior de la tarjeta | La pieza es clicable. Sale también en `:focus-within`, no solo al pasar el ratón. |
+| `.flecha-avanza` | Flechas de enlace | Dirección: esto lleva a otro sitio. |
+| `.foco-luz` | Accesos directos | Seguimiento del puntero. Decorativo y prescindible por definición. |
+| `data-parallax` | Fotografía del hero | Profundidad. La foto va más lenta que la página. |
+| `.bar-grow` | Gráfico de matriculados | Las cifras crecen; la barra lo cuenta. |
+| `[data-count]` | Cifras del hero y de estadísticas | Lo mismo, en número. |
+
+### Named Rules
+
+**La Regla del Seguro.** El scroll-reveal esconde contenido, así que **tiene que poder desarmarse solo**. La clase `reveal-armado` la pone el script en línea de la cabecera antes del primer pintado (si la pusiera app.js habría parpadeo: se vería todo y luego desaparecería) y un temporizador de 1,6 s la retira si app.js nunca marcó `data-reveal-listo`. Sin ese seguro, un bloqueador de scripts o un error de red dejan la portada **en blanco**, y nadie se entera porque en desarrollo app.js siempre carga. `AnimacionesNoDejanLaPaginaEnBlancoTest` vigila las dos piezas y que ninguna regla de CSS esconda `.reveal` fuera de `reveal-armado`.
+
+**La Regla del Retardo en Cascada.** Las entradas se retrasan con `animation-delay`, nunca con `transition-delay`. Son animaciones, no transiciones: con `transition-delay` el retardo se escribe, no falla y no hace nada. Estuvo así lo suficiente como para que los `data-reveal-delay` del hero no sirvieran para nada.
+
+**La Regla de la Pantalla Quieta.** `prefers-reduced-motion: reduce` apaga todo lo de la tabla de arriba con `!important`, incluidos los gestos nuevos. Lo que quede sin apagar se nota justo en quien pidió no notarlo.
+
+## 7. Do's and Don'ts
 
 ### Do:
 - **Do** usar navy #17335c como color estructural y dorado solo en trazos de 1px, subrayados y cifras (la "Regla del Trazo Dorado").
-- **Do** poner títulos h1/h2 en Fraunces y cuerpo/UI en Plus Jakarta Sans; el contraste serif↔sans es la jerarquía.
+- **Do** poner títulos h1/h2 en Bricolage Grotesque y cuerpo/UI en Geist; el salto de peso y tamaño entre las dos es la jerarquía.
 - **Do** dejar que el acento lo decida `tema-revista`: escribe `var(--acento)` y la pieza vale para la facultad y para la revista.
 - **Do** estructurar con hairlines de 1px y espacio en blanco; superficies planas, borde a navy en hover.
 - **Do** verificar contraste ≥4.5:1 (texto) — eyebrow en navy-700, no en dorado claro; cuerpo en stone-600, nunca gris claro "por elegancia".

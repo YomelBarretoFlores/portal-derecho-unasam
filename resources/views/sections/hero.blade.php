@@ -12,7 +12,10 @@
      wire:navigate es además una fuga. --}}
 <section class="relative isolate overflow-hidden bg-navy-950">
 
-    <div class="absolute inset-0 -z-10">
+    {{-- El contenedor sobra 6 rem por arriba porque el parallax lo desplaza hacia
+         abajo hasta 96 px: sin ese margen, al bajar dejaría una franja vacía en
+         la cabecera. La sección recorta, así que el sobrante no se ve. --}}
+    <div class="absolute inset-x-0 -top-24 -z-10 h-[calc(100%_+_6rem)]" data-parallax style="will-change: transform">
         @if (filled($home['home_hero_foto_url'] ?? ''))
             {{-- Fotografía puesta desde el panel. Se sirve tal cual: de una
                  imagen que no controlamos no podemos generar las versiones
@@ -37,6 +40,9 @@
                  class="h-full w-full object-cover" style="object-position: 50% 42%">
         </picture>
         @endif
+    </div>
+
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
         {{-- El velo oscurece SOLO donde hay texto.
 
              Antes eran dos capas superpuestas —un velo plano del 55 % más un
@@ -60,6 +66,12 @@
                  rgba(15,34,64,0.82) 55%,
                  rgba(15,34,64,0.25) 80%,
                  rgba(15,34,64,0.05) 100%)"></div>
+
+        {{-- Halo de oro tras el titular. El hero era navy plano de punta a
+             punta; esto le da un foco de luz sin tocar el velo, que es lo que
+             sostiene el contraste del texto y no se puede aflojar. --}}
+        <div class="pointer-events-none absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full opacity-70"
+             style="background: radial-gradient(circle, rgba(174,117,31,0.30), transparent 62%)"></div>
     </div>
 
     <div class="relative mx-auto max-w-7xl px-6 pb-40 pt-16 sm:pb-44 sm:pt-20 lg:pb-20 lg:pt-28">
@@ -95,13 +107,20 @@
         @endif
 
         <div class="relative z-10 max-w-2xl">
-            <p class="reveal text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300 sm:text-xs">
-                UNASAM · Huaraz, Áncash
+            <p class="reveal">
+                <span class="chip chip-claro">UNASAM · Huaraz, Áncash</span>
             </p>
 
-            <h1 class="reveal hero-title mt-5 text-display text-white" data-reveal-delay="0.08">
+            <h1 class="reveal hero-title mt-6 text-display text-white" data-reveal-delay="0.08">
                 {{ $home['home_hero_titulo'] }}
             </h1>
+
+            {{-- El filete de oro se dibuja de izquierda a derecha cuando el
+                 titular entra. Es la única animación del hero que no es una
+                 entrada: subraya, en el sentido literal. --}}
+            <span class="reveal mt-7 block w-24" data-reveal-delay="0.14" aria-hidden="true">
+                <span class="subrayado-vivo"></span>
+            </span>
 
             <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-white/80" data-reveal-delay="0.16">
                 {{ $home['home_hero_subtitulo'] }}
@@ -117,14 +136,14 @@
                 <x-button :href="route('plan-2023')" variant="ghost-light" class="w-full sm:w-auto">{{ $home['home_hero_cta2'] }}</x-button>
             </div>
 
-            <div class="reveal mt-12 grid max-w-md grid-cols-2 divide-x divide-white/15 border-t border-white/15 pt-7" data-reveal-delay="0.32">
+            <div class="reveal mt-12 grid max-w-md grid-cols-2 divide-x divide-white/15 border-t border-white/15 pt-7" data-reveal-delay="0.34">
                 <div class="px-3 text-left first:pl-0 sm:px-6">
                     <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300 sm:text-xs">{{ $home['home_hero_stat1_label'] }}</div>
-                    <div class="stat-outline mt-3 text-3xl font-bold tracking-tight sm:text-5xl" data-count="{{ $home['home_hero_stat1_valor'] }}" data-count-suffix="{{ $home['home_hero_stat1_sufijo'] }}">{{ $home['home_hero_stat1_valor'] }}{{ $home['home_hero_stat1_sufijo'] }}</div>
+                    <div class="stat-outline mt-3 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl" data-count="{{ $home['home_hero_stat1_valor'] }}" data-count-suffix="{{ $home['home_hero_stat1_sufijo'] }}">{{ $home['home_hero_stat1_valor'] }}{{ $home['home_hero_stat1_sufijo'] }}</div>
                 </div>
                 <div class="px-3 text-left sm:px-6">
                     <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300 sm:text-xs">{{ $home['home_hero_stat2_label'] }}</div>
-                    <div class="stat-outline mt-3 text-3xl font-bold tracking-tight sm:text-5xl" data-count="{{ $home['home_hero_stat2_valor'] }}" data-count-suffix="{{ $home['home_hero_stat2_sufijo'] }}">{{ $home['home_hero_stat2_valor'] }}{{ $home['home_hero_stat2_sufijo'] }}</div>
+                    <div class="stat-outline mt-3 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl" data-count="{{ $home['home_hero_stat2_valor'] }}" data-count-suffix="{{ $home['home_hero_stat2_sufijo'] }}">{{ $home['home_hero_stat2_valor'] }}{{ $home['home_hero_stat2_sufijo'] }}</div>
                 </div>
             </div>
         </div>

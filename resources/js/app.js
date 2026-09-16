@@ -6,6 +6,12 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 // ---- Scroll reveal ----
 function initReveal() {
+    // El script de la cabecera armó las animaciones antes del primer pintado y
+    // dejó un temporizador de seguridad que las desarma si esto no llega a
+    // ejecutarse. Marcar aquí es la señal de «ya estoy, no desarmes».
+    document.documentElement.dataset.revealListo = '1';
+    document.documentElement.classList.add('reveal-armado');
+
     const els = document.querySelectorAll('.reveal:not(.is-visible)');
     if (!els.length) return;
 
@@ -23,12 +29,19 @@ function initReveal() {
                 }
             });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        // Se dispara en cuanto asoma un pelo del elemento y algo antes del
+        // borde inferior: si se espera al 8 % de un bloque alto, la animación
+        // arranca cuando el lector ya lo está mirando y se pierde el efecto.
+        { threshold: 0, rootMargin: '0px 0px -12% 0px' }
     );
 
     els.forEach((el) => {
+        // «animationDelay», no «transitionDelay»: la entrada es una animación.
+        // Con transición el retardo no hacía nada y los data-reveal-delay del
+        // hero —pensados para que el titular entrara antes que los botones—
+        // llevaban tiempo sin efecto.
         const delay = el.dataset.revealDelay;
-        if (delay) el.style.transitionDelay = `${delay}s`;
+        if (delay) el.style.animationDelay = `${delay}s`;
         observer.observe(el);
     });
 }
@@ -129,6 +142,7 @@ function initAnimations() {
     initCounters();
     initBars();
     initParallax();
+    initFoco();
 }
 
 // wire:navigate reemplaza los atributos de <html> con los que manda el servidor,
@@ -137,6 +151,24 @@ function initAnimations() {
 // desaparecía y salía en su lugar la tira de enlaces de respaldo.
 function marcarConJs() {
     document.documentElement.classList.remove('sin-js');
+}
+
+// ---- Puntero de luz que sigue al ratón sobre las piezas marcadas ----
+// Solo alimenta dos variables CSS; quien decide si se ven y cómo es la hoja de
+// estilos. Sin JavaScript, o en táctil, la pieza se queda con su foco centrado
+// y no pierde nada.
+function initFoco() {
+    if (reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    document.querySelectorAll('[data-foco]').forEach((el) => {
+        if (el.dataset.focoListo) return;
+        el.dataset.focoListo = '1';
+        el.addEventListener('pointermove', (evento) => {
+            const caja = el.getBoundingClientRect();
+            el.style.setProperty('--foco-x', `${((evento.clientX - caja.left) / caja.width) * 100}%`);
+            el.style.setProperty('--foco-y', `${((evento.clientY - caja.top) / caja.height) * 100}%`);
+        });
+    });
 }
 
 document.addEventListener('livewire:navigated', () => {

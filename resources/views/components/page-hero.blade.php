@@ -51,7 +51,7 @@
              fondo y la greca del logo cerrando la banda por abajo. Antes la
              cabecera era un rectángulo navy liso, idéntico al resto del sitio
              salvo por el color: nada decía que se había entrado en otra casa. --}}
-        <div class="absolute right-6 top-1/2 hidden -translate-y-1/2 font-serif text-[11rem] font-bold leading-none text-white/[0.06] md:block" aria-hidden="true">DC</div>
+        <div class="absolute right-6 top-1/2 hidden -translate-y-1/2 font-display text-[11rem] font-bold leading-none text-white/[0.06] md:block" aria-hidden="true">DC</div>
         <div class="greca absolute inset-x-0 bottom-0 greca-clara" aria-hidden="true"></div>
     @endif
 
