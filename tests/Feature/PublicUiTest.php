@@ -81,8 +81,21 @@ class PublicUiTest extends TestCase
             // anuncia: el eyebrow como antetítulo y el título como título.
             ->assertSee('Accesos directos')
             ->assertSee('Explora el programa')
-            ->assertSee('Plan de Estudios')
-            ->assertDontSee('lg:grid-cols-4', false);
+            ->assertSee('Plan de Estudios');
+
+        // Se mira la rejilla de accesos y solo esa. Buscar «lg:grid-cols-4» en
+        // la página entera daba un falso positivo en cuanto otra sección usaba
+        // cuatro columnas, que es algo que pasa a menudo y no tiene nada que
+        // ver con lo que esta prueba vigila.
+        $html = $this->get(route('home'))->getContent();
+
+        $this->assertSame(
+            1,
+            preg_match('/data-rejilla-accesos[^>]*class="([^"]*)"/', $html, $rejilla),
+            'No se encontró la rejilla de accesos en la portada.',
+        );
+
+        $this->assertStringNotContainsString('lg:grid-cols-4', $rejilla[1]);
     }
 
     private function createPublishedPost(string $titulo, string $slug): BlogPost

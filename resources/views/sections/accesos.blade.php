@@ -30,7 +30,10 @@
                 </p>
             </div>
 
-            <div @class([
+            {{-- El marcador es para la prueba: la rejilla cambia de columnas
+                 según cuántos accesos haya y hace falta poder señalarla sin
+                 depender de que ninguna otra sección use las mismas clases. --}}
+            <div data-rejilla-accesos @class([
                 'stagger-children mt-10 grid gap-5',
                 'md:grid-cols-2' => $totalAccesos === 2,
                 'md:grid-cols-2 lg:grid-cols-3' => $totalAccesos === 3,

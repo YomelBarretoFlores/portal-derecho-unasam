@@ -301,7 +301,19 @@ El sistema tiene dos pieles y **solo una está aprobada**.
 
 **La Regla de la Tarjeta Curva.** Con radio de 28 px, la barra de acento de `.tarjeta::before` asoma por fuera de la curva. En la piel suave se desactiva y la señal de «esto es clicable» pasa al borde teñido más el levantamiento. No se arregla con `overflow: hidden`: eso deja un resto curvo de color que parece un error de pintado.
 
-## 8. Do's and Don'ts
+## 8. Maquetas pendientes de conectar
+
+Tres secciones de la portada existen **solo para decidir si se quedan**. Ninguna debe llegar a producción como está, y las tres lo declaran en la cabecera de su archivo.
+
+| Sección | Qué tiene de real | Qué le falta |
+|---|---|---|
+| `sections/cierre` | Los enlaces apuntan a páginas que existen. | Titular, párrafo, rótulos de botón y fotografía como campos `home_cierre_*` en Ajustes del sitio, más su entrada en `HomeController::textosInicio()`. |
+| `sections/preguntas` | **Las seis respuestas son ciertas**: salen de lo que el portal ya publica (duración, grado, sede, planes vigentes, ficha de la revista, contacto). | Un recurso «Preguntas frecuentes» en el panel —pregunta, respuesta, orden, estado editorial—, como Objetivos o Competencias. |
+| `sections/testimonios` | Nada. | Un recurso «Testimonios» y, antes que eso, testimonios reales recogidos por la facultad con permiso de quien los firma. |
+
+**La Regla del Relleno Declarado.** Un texto de relleno que no se distingue del definitivo acaba publicado. Por eso los testimonios llevan nombres que son marcadores explícitos («Nombre de la egresada») en vez de nombres verosímiles —atribuir declaraciones inventadas a personas con nombre y apellido no es un marcador de posición, es una invención— y las dos secciones muestran una etiqueta visible de «Maqueta». La etiqueta es una línea; se quita el día que el contenido sea real.
+
+## 9. Do's and Don'ts
 
 ### Do:
 - **Do** usar navy #17335c como color estructural y dorado solo en trazos de 1px, subrayados y cifras (la "Regla del Trazo Dorado").

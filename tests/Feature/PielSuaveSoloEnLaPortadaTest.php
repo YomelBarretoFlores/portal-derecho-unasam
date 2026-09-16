@@ -69,7 +69,7 @@ class PielSuaveSoloEnLaPortadaTest extends TestCase
         // Cada selector declarado en el bloque tiene que nombrar «piel-suave»,
         // salvo las piezas que solo se usan en la portada y ya nacen con su
         // propio nombre (baldosa, bloque de color, botón circular…).
-        $propias = ['.baldosa', '.bloque-color', '.boton-circular', '.foto-suave', '.pill', '.aurora'];
+        $propias = ['.baldosa', '.bloque-color', '.boton-circular', '.foto-suave', '.pill', '.aurora', '.pildora-marquesina', '.acordeon', '.testimonio'];
 
         preg_match_all('/^\s{4}(\.[^\{\n]+)\{/m', $bloque, $selectores);
 

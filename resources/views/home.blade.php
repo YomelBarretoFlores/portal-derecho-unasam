@@ -25,6 +25,11 @@
 
     @include('sections.blog-preview')
 
-    {{-- Maqueta con texto provisional: ver la cabecera del archivo. --}}
+    {{-- Las tres piezas de abajo son MAQUETAS. Cada archivo explica en su
+         cabecera qué parte de su contenido es real y qué parte es de relleno,
+         y qué haría falta para conectarlas al panel. Se incluyen aquí para
+         poder juzgar la forma; ninguna debería llegar a producción tal cual. --}}
+    @include('sections.testimonios')
+    @include('sections.preguntas')
     @include('sections.cierre')
 @endsection

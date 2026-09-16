@@ -638,6 +638,9 @@
     .baldosa-granate { background: var(--color-granate-50); }
     .baldosa-oro { background: var(--color-gold-100); }
     .baldosa-papel { background: var(--color-paper-deep); }
+    /* Para cuando la baldosa va SOBRE papel hondo: ahí el tinte «papel» es el
+       mismo color del fondo y la pieza desaparece. */
+    .baldosa-blanca { background: white; }
 
     /* ---- Botón circular con flecha ----
        El gesto que repiten las tres plantillas: un círculo que contiene la
@@ -689,14 +692,88 @@
     .aurora {
         @apply pointer-events-none absolute -z-10 rounded-full blur-2xl;
     }
-    /* El degradado radial ya se apaga solo hacia los bordes; el desenfoque de
-       64 px que tenía encima lo diluía hasta hacerlo invisible. Con 40 px de
-       desenfoque y el triple de opacidad se ve lo que se tiene que ver: un
-       tinte, no una mancha. El tamaño también importa — una aurora de 18 rem
-       desaparece; estas van de 26 a 40 rem. */
-    .aurora-oro { background: radial-gradient(circle, rgba(174, 117, 31, 0.42), transparent 70%); }
-    .aurora-navy { background: radial-gradient(circle, rgba(23, 51, 92, 0.24), transparent 70%); }
-    .aurora-granate { background: radial-gradient(circle, rgba(98, 21, 39, 0.20), transparent 70%); }
+    /* Tres intentos hasta dar con el punto. Con 64 px de desenfoque sobre un
+       degradado que ya se apaga solo, no se veía nada. Subiendo la opacidad
+       hasta que se viera, se veía DEMASIADO: una mancha gris identificable.
+       Esto es el término medio — el papel se entibia y el ojo no encuentra
+       dónde empieza la mancha, que es exactamente lo que tiene que pasar. */
+    .aurora-oro { background: radial-gradient(circle, rgba(174, 117, 31, 0.22), transparent 70%); }
+    .aurora-navy { background: radial-gradient(circle, rgba(23, 51, 92, 0.13), transparent 70%); }
+    .aurora-granate { background: radial-gradient(circle, rgba(98, 21, 39, 0.11), transparent 70%); }
+
+
+    /* ---- Píldora de la marquesina ----
+       En la piel base la marquesina alterna texto en tinta y texto en
+       contorno. Aquí cada rama del derecho va en su propia píldora de color,
+       como la tira de categorías de las plantillas de cursos. */
+    .pildora-marquesina {
+        @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-6 py-3 text-lg font-semibold md:text-xl;
+    }
+
+    /* ---- Acordeón ----
+       Construido sobre <details>/<summary> y no sobre divs con JavaScript: sin
+       scripts sigue abriendo y cerrando, el teclado funciona solo y los
+       lectores de pantalla anuncian el estado sin que haya que declararlo.
+       La animación de apertura es un extra de los navegadores que entienden
+       ::details-content; donde no, abre de golpe y no pasa nada. */
+    .acordeon {
+        @apply overflow-hidden;
+    }
+    .acordeon > summary {
+        @apply flex cursor-pointer list-none items-center justify-between gap-5 px-6 py-5 text-left text-base font-semibold text-navy-900 md:text-lg;
+    }
+    .acordeon > summary::-webkit-details-marker {
+        display: none;
+    }
+    .acordeon-signo {
+        @apply relative h-9 w-9 shrink-0 rounded-full border transition-colors;
+        border-color: color-mix(in srgb, var(--acento) 22%, transparent);
+        background: var(--acento-tenue);
+    }
+    .acordeon-signo::before,
+    .acordeon-signo::after {
+        content: '';
+        @apply absolute left-1/2 top-1/2 block bg-current;
+        color: var(--acento);
+        transition: transform 0.3s var(--ease-smooth), opacity 0.3s var(--ease-smooth);
+    }
+    .acordeon-signo::before {
+        @apply h-[1.5px] w-3.5 -translate-x-1/2 -translate-y-1/2;
+    }
+    .acordeon-signo::after {
+        @apply h-3.5 w-[1.5px] -translate-x-1/2 -translate-y-1/2;
+    }
+    .acordeon[open] .acordeon-signo::after {
+        @apply opacity-0;
+        transform: translate(-50%, -50%) rotate(90deg);
+    }
+    .acordeon[open] .acordeon-signo {
+        background: var(--acento);
+        border-color: var(--acento);
+    }
+    .acordeon[open] .acordeon-signo::before,
+    .acordeon[open] .acordeon-signo::after {
+        @apply text-white;
+    }
+    .acordeon-cuerpo {
+        @apply px-6 pb-6 text-[15px] leading-7 text-stone-600;
+    }
+    @supports selector(::details-content) {
+        .acordeon::details-content {
+            block-size: 0;
+            overflow: hidden;
+            transition: block-size 0.35s var(--ease-smooth), content-visibility 0.35s allow-discrete;
+        }
+        .acordeon[open]::details-content {
+            block-size: auto;
+        }
+    }
+
+    /* ---- Cita de testimonio ----
+       Se combina con «.baldosa» y su tinte en el HTML. --}} */
+    .testimonio {
+        @apply flex h-full flex-col;
+    }
 
     /* ---- Greca ----
        El logo de la revista lleva una greca escalonada en el hombro de la «C»:
@@ -1013,6 +1090,9 @@ html:not(.sin-js) .bar-grow.is-visible {
     }
     .group:hover .boton-circular {
         transform: none !important;
+    }
+    .acordeon::details-content {
+        transition: none !important;
     }
     html {
         scroll-behavior: auto !important;
