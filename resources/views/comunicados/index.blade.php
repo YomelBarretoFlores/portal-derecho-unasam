@@ -16,7 +16,7 @@
                 'sm:grid-cols-2 lg:grid-cols-3' => $comunicados->count() >= 3,
             ])>
                 @foreach ($comunicados as $comunicado)
-                    <article class="card-hover flex flex-col overflow-hidden border border-stone-200 bg-white">
+                    <article class="card-hover flex flex-col overflow-hidden tarjeta">
                         @if ($comunicado->_imagen_url)
                             <img src="{{ $comunicado->_imagen_url }}" alt="{{ $comunicado->titulo }}" loading="lazy" class="aspect-[3/2] w-full object-cover">
                         @endif

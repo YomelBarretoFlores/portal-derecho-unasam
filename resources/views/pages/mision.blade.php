@@ -11,19 +11,18 @@
         <div class="grid gap-8 lg:grid-cols-2">
             {{-- Misión (oscura) --}}
             <x-reveal>
-                <div class="flex h-full flex-col bg-navy-900 p-10 text-white">
-                    <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white/65">Misión</h2>
-                    <div class="accent-line mt-4"></div>
-                    <p class="mt-6 text-2xl leading-relaxed text-white/90">{{ $mision }}</p>
+                <div class="bloque-color banda-tinta relative flex h-full flex-col p-10 md:p-12">
+                    <span class="pointer-events-none absolute -right-6 -top-10 select-none font-display text-[12rem] font-extrabold leading-none text-white/[0.05]" aria-hidden="true">§</span>
+                    <p class="chip chip-claro relative w-fit">Misión</p>
+                    <p class="relative mt-7 text-2xl leading-relaxed text-white/90">{{ $mision }}</p>
                 </div>
             </x-reveal>
 
             {{-- Visión (clara) --}}
             <x-reveal :delay="0.12">
-                <div class="flex h-full flex-col border border-stone-200 bg-paper-deep p-10">
-                    <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">Visión</h2>
-                    <div class="accent-line mt-4"></div>
-                    <p class="mt-6 text-2xl leading-relaxed text-navy-900">{{ $vision }}</p>
+                <div class="baldosa baldosa-oro flex h-full flex-col p-10 md:p-12">
+                    <p class="chip relative w-fit">Visión</p>
+                    <p class="relative mt-7 text-2xl leading-relaxed text-navy-900">{{ $vision }}</p>
                 </div>
             </x-reveal>
         </div>

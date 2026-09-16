@@ -4,7 +4,7 @@
     $numeroSlug = $numero?->slug ?? (isset($articulo->numero) ? $articulo->numero?->slug : null);
 @endphp
 
-<article class="card-hover flex h-full flex-col border border-stone-200 bg-white p-7">
+<article class="tarjeta flex h-full flex-col p-7">
     <span class="w-fit bg-granate-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-granate-700">
         {{ $articulo->categoria }}
     </span>

@@ -281,25 +281,19 @@ Las plantillas de referencia casi nunca cortan dos secciones con una línea rect
 
 Esto **no sustituye** al scroll-reveal con IntersectionObserver del apartado anterior: aquel decide cuándo aparece contenido real y necesita su seguro. Este solo mueve adornos.
 
-## 7. Las dos pieles
+## 7. La piel del sitio
 
-El sistema tiene dos pieles y **solo una está aprobada**.
+Hubo dos pieles conviviendo durante una revisión: la recta —radios de 2-3 px, botones rectangulares— y la suave, acotada a la portada con una clase `piel-suave` en el `<body>`. La idea era poder abrir las dos en dos pestañas y comparar. El cliente comparó, se quedó con la suave, y el ámbito desapareció: las variables están en el `@theme` y las reglas valen en todas las páginas.
 
-- **Piel recta** (por defecto, todo el sitio): radios de 2-3 px, botones rectangulares, elevación corta. Es lo descrito en los apartados 4 y 5.
-- **Piel suave** (`.piel-suave`, **solo en la portada**): radios de 12 a 36 px, botones de píldora, sombras largas y bloques de color con las esquinas curvas. Es la lectura del lenguaje de las plantillas de Framer que trajo el cliente como referencia (Glooma, Eduon, Harbor).
-
-**Qué se tomó de las referencias y qué no.** Se tomó la **forma**: esquinas muy curvas, píldoras, baldosas de color pastel, botones circulares con flecha, bloques de color separados del borde de la ventana, fotografías redondeadas. No se tomó la **gama**: esas plantillas son de una guardería, una plataforma de cursos y una universidad estadounidense, y su verde menta o su amarillo no son los de una facultad de Derecho peruana. Los tintes pastel (`.baldosa-navy`, `-granate`, `-oro`, `-papel`) salen de diluir la propia paleta.
+**Qué se tomó de las plantillas de referencia** (Glooma, Eduon, Harbor) y qué no. Se tomó la **forma**: esquinas de 12 a 36 px, píldoras, baldosas de color pastel, botones circulares con flecha, bloques de color separados del borde de la ventana, fotografías redondeadas, costuras onduladas. No se tomó la **gama**: esas plantillas son de una guardería, una plataforma de cursos y una universidad estadounidense. Los tintes pastel (`.baldosa-navy`, `-granate`, `-oro`, `-papel`, `-blanca`) salen de diluir la propia paleta.
 
 ### Named Rules
 
-**La Regla de las Dos Pieles.** `.piel-suave` la pone el `<body>` del layout y **solo en `home`**. Mientras la decisión esté pendiente, las dos pieles conviven para poder compararlas en dos pestañas. Cada regla del bloque «PIEL SUAVE» de `app.css` lleva el prefijo del ámbito; las piezas que solo existen en la portada (`.baldosa`, `.bloque-color`, `.boton-circular`, `.foto-suave`, `.pill`) van sin prefijo porque nadie más las usa. `PielSuaveSoloEnLaPortadaTest` vigila las dos cosas: que la portada la lleve y que ninguna otra página la herede.
+**La Regla de la Tarjeta Curva.** Con radio de 28 px, una barra de acento de lado a lado asoma por fuera de la curva, así que `.tarjeta::before` está desactivada. La señal de «esto es clicable» es el borde teñido más el levantamiento de 2 px. No se arregla con `overflow: hidden`: eso deja un resto curvo de color que parece un error de pintado.
 
-**Cómo promoverla a todo el sitio** (tres pasos, nada más):
-1. Quitar la condición `'piel-suave' => request()->routeIs('home')` del `<body>` y dejar la clase fija.
-2. Quitar el prefijo `.piel-suave ` de las reglas de ese bloque y mover sus variables al `@theme`.
-3. Borrar `PielSuaveSoloEnLaPortadaTest`, que existe solo mientras dure la comparación.
+**La Regla del Desplegable.** Un menú desplegable **no** es una `.tarjeta`. Comparte radio y sombra, pero no debe levantarse ni teñirse de acento al pasar el ratón: eso lo hace parecer un destino, cuando es un contenedor de destinos.
 
-**La Regla de la Tarjeta Curva.** Con radio de 28 px, la barra de acento de `.tarjeta::before` asoma por fuera de la curva. En la piel suave se desactiva y la señal de «esto es clicable» pasa al borde teñido más el levantamiento. No se arregla con `overflow: hidden`: eso deja un resto curvo de color que parece un error de pintado.
+**La Regla del Degradado Solidario.** Un degradado que difumina el borde de una banda tiene que apuntar al color de **esa banda**, no al del lienzo. Cuando el `body` pasó de blanco a papel y la cabecera interior a papel hondo, el degradado de la fotografía siguió apuntando al papel y dejó una costura vertical a media página en las veinte páginas interiores del sitio.
 
 ## 8. Maquetas pendientes de conectar
 

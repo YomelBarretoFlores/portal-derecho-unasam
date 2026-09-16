@@ -98,22 +98,23 @@
     --color-gold-500: #ae751f;
     --color-gold-600: #8a5c18;
 
-    /* Geometría casi recta: 2-3 px. El radio 0 dejaba todo con aire de tabla
-       impresa; esto conserva la firmeza y quita la dureza. */
-    --radius: 3px;
-    --radius-xs: 2px;
-    --radius-sm: 2px;
-    --radius-md: 3px;
-    --radius-lg: 4px;
-    --radius-xl: 5px;
-    --radius-2xl: 6px;
-    --radius-3xl: 8px;
+    /* Esquinas redondeadas. Fueron 0 px, luego 3 y ahora esto: el cliente
+       comparó la portada con el resto del sitio durante una revisión entera y
+       se quedó con estas. */
+    --radius: 0.75rem;
+    --radius-xs: 0.375rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    --radius-2xl: 1.75rem;
+    --radius-3xl: 2.25rem;
 
-    /* Elevación real, corta y sin difuminar de más: la tarjeta se despega del
-       papel lo justo para leerse como objeto. */
-    --shadow-card: 0 1px 2px rgba(15, 34, 64, 0.05), 0 1px 0 rgba(15, 34, 64, 0.04);
-    --shadow-card-lg: 0 2px 6px rgba(15, 34, 64, 0.07), 0 1px 0 rgba(15, 34, 64, 0.05);
-    --shadow-card-xl: 0 8px 24px rgba(15, 34, 64, 0.10), 0 2px 4px rgba(15, 34, 64, 0.06);
+    /* Sombras largas y muy abiertas: apenas hay oscurecimiento junto a la
+       pieza y mucha caída por debajo. */
+    --shadow-card: 0 1px 2px rgba(15, 34, 64, 0.04), 0 10px 26px -14px rgba(15, 34, 64, 0.22);
+    --shadow-card-lg: 0 2px 4px rgba(15, 34, 64, 0.05), 0 18px 40px -18px rgba(15, 34, 64, 0.26);
+    --shadow-card-xl: 0 4px 10px rgba(15, 34, 64, 0.06), 0 34px 70px -28px rgba(15, 34, 64, 0.34);
 
     /* Easing tipo Framer */
     --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
@@ -245,15 +246,19 @@
     }
     .prose-editorial img { max-width: 100%; height: auto; }
 
+    /* Un estado vacío no es un error: es una sección que todavía no tiene
+       contenido. Se pinta como cualquier otra pieza del sistema —baldosa de
+       papel hondo, esquinas curvas— con un filete de oro a la izquierda para
+       que se distinga de una tarjeta con datos. */
     .editorial-empty {
-        @apply relative overflow-hidden border-y border-stone-200 bg-paper-deep px-6 py-12 text-left md:px-10;
+        @apply relative overflow-hidden rounded-[1.75rem] bg-paper-deep px-7 py-12 text-left md:px-10;
     }
     .editorial-empty::before {
         content: '';
-        @apply absolute inset-y-0 left-0 w-1 bg-gold-400;
+        @apply absolute inset-y-0 left-0 w-1.5 bg-gold-500;
     }
     .editorial-empty-icon {
-        @apply flex h-11 w-11 shrink-0 items-center justify-center border border-navy-200 bg-white text-navy-800;
+        @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-navy-200 bg-white text-navy-800;
     }
     .filter-chip {
         @apply border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-600 transition-colors;
@@ -555,73 +560,47 @@
 
 
     /* ========================================================================
-       PIEL SUAVE — el lenguaje de las plantillas de Framer
+       PIEL SUAVE — ya es la piel de todo el sitio
        ------------------------------------------------------------------------
-       Esquinas redondeadas de verdad, botones de píldora, sombras largas y
-       bloques de color con las esquinas curvas. Es lo contrario de la piel
-       base, que es recta y plana.
-
-       Va DELIBERADAMENTE dentro de un ámbito —la clase «piel-suave» que el
-       layout pone en el <body> solo en la portada— porque el encargo fue
-       «primero la página principal; si me parece bien, replicamos». Mientras
-       esté aquí dentro, el resto del sitio conserva la piel recta y las dos se
-       pueden comparar en la misma sesión.
-
-       PARA PROMOVERLA A TODO EL SITIO: quitar el prefijo «.piel-suave » de las
-       reglas de este bloque, mover las variables al @theme de arriba y borrar
-       la condición del <body> en layouts/app.blade.php. No hay nada más.
+       Nació acotada a la portada con la clase «piel-suave», para poder
+       comparar las dos geometrías en dos pestañas. El cliente comparó y se
+       quedó con esta, así que el ámbito desaparece: las variables se han ido
+       al @theme de arriba y estas reglas valen en todas las páginas.
        ======================================================================== */
-    .piel-suave {
-        --radius: 0.75rem;
-        --radius-xs: 0.375rem;
-        --radius-sm: 0.5rem;
-        --radius-md: 0.75rem;
-        --radius-lg: 1rem;
-        --radius-xl: 1.25rem;
-        --radius-2xl: 1.75rem;
-        --radius-3xl: 2.25rem;
-
-        /* Sombras largas y muy abiertas, del tipo que usa Framer: apenas hay
-           oscurecimiento junto a la pieza y mucha caída por debajo. */
-        --shadow-card: 0 1px 2px rgba(15, 34, 64, 0.04), 0 10px 26px -14px rgba(15, 34, 64, 0.22);
-        --shadow-card-lg: 0 2px 4px rgba(15, 34, 64, 0.05), 0 18px 40px -18px rgba(15, 34, 64, 0.26);
-        --shadow-card-xl: 0 4px 10px rgba(15, 34, 64, 0.06), 0 34px 70px -28px rgba(15, 34, 64, 0.34);
-    }
-
     /* Botones de píldora. */
-    .piel-suave .btn {
+    .btn {
         @apply rounded-full px-7;
     }
-    .piel-suave .btn-sm {
+    .btn-sm {
         @apply rounded-full px-5;
     }
     /* El filete de oro interior era para un botón recto; en una píldora se
        curva y se lee como un reflejo sucio. Lo sustituye una sombra corta. */
-    .piel-suave .btn-primary {
+    .btn-primary {
         box-shadow: var(--shadow-card);
     }
-    .piel-suave .btn-primary:hover {
+    .btn-primary:hover {
         box-shadow: var(--shadow-card-lg);
     }
 
-    .piel-suave .chip {
+    .chip {
         @apply rounded-full;
     }
-    .piel-suave .marco-icono {
+    .marco-icono {
         @apply rounded-full;
     }
 
     /* La tarjeta pierde la barra superior de acento: con 28 px de radio, una
        barra recta de lado a lado asoma por fuera de la curva. En su lugar el
        borde entero se tiñe de acento, que es lo que hacen las plantillas. */
-    .piel-suave .tarjeta {
+    .tarjeta {
         border-radius: var(--radius-2xl);
     }
-    .piel-suave .tarjeta::before {
+    .tarjeta::before {
         display: none;
     }
     @media (hover: hover) and (pointer: fine) {
-        .piel-suave .tarjeta:hover {
+        .tarjeta:hover {
             border-color: color-mix(in srgb, var(--acento) 35%, transparent);
         }
     }
@@ -679,7 +658,7 @@
     }
 
     /* ---- Etiqueta de categoría ---- */
-    .piel-suave .pill,
+    .pill,
     .pill {
         @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide;
     }

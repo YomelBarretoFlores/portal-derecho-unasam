@@ -8,12 +8,14 @@
         title="Presentación"
         subtitle="Conoce el Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM." />
 
-    <section class="mx-auto max-w-7xl px-6 py-20">
+    <section class="relative mx-auto max-w-7xl px-6 py-20">
+        <div class="aurora -top-24 left-[-8rem] h-[30rem] w-[30rem] aurora-oro" aria-hidden="true"></div>
         <div class="grid gap-16 lg:grid-cols-[1fr_360px]">
             {{-- Texto --}}
             <div class="reveal max-w-2xl">
-                <div class="accent-line"></div>
-                <h2 class="mt-5 text-3xl font-semibold text-navy-900">{{ $titulo ?: 'Bienvenido al Programa de Estudio de Derecho y Ciencias Políticas' }}</h2>
+                <p class="chip">El programa</p>
+                <h2 class="mt-4 text-3xl md:text-4xl">{{ $titulo ?: 'Bienvenido al Programa de Estudio de Derecho y Ciencias Políticas' }}</h2>
+                <span class="mt-5 block w-20" aria-hidden="true"><span class="subrayado-vivo"></span></span>
                 <div class="mt-6 space-y-4 font-sans text-[17px] leading-relaxed text-stone-600">
                     @if (filled($cuerpo))
                         @foreach (preg_split('/\R{2,}/', trim($cuerpo)) as $parrafo)
@@ -29,11 +31,11 @@
 
             {{-- Sidebar datos --}}
             <aside class="reveal" data-reveal-delay="0.12">
-                <div class=" border border-stone-200 bg-paper-deep p-7">
+                <div class="baldosa baldosa-papel p-7 md:p-8">
                     <h3 class="text-lg font-semibold text-navy-900">Datos del programa</h3>
                     <dl class="mt-5 space-y-4 font-sans text-sm">
                         @foreach ($datos as [$k, $v])
-                            <div class="flex justify-between gap-4 border-b border-stone-200 pb-3">
+                            <div class="flex justify-between gap-4 border-b border-navy-900/10 pb-3">
                                 <dt class="text-stone-500">{{ $k }}</dt>
                                 <dd class="text-right font-medium text-navy-900">{{ $v }}</dd>
                             </div>

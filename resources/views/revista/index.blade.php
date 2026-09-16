@@ -153,7 +153,7 @@
                                 $portadaUrl = $numero->portada_url;
                             }
                         @endphp
-                        <article class="card-hover border border-stone-200 bg-white">
+                        <article class="tarjeta">
                             @if ($portadaUrl)<img src="{{ $portadaUrl }}" alt="Portada de {{ $numero->titulo }}" class="aspect-[4/5] w-full object-cover">@endif
                             <div class="p-6">
                                 <p class="text-xs font-semibold uppercase tracking-wider text-granate-700">Vol. {{ $numero->volumen }} · Núm. {{ $numero->numero }}</p>

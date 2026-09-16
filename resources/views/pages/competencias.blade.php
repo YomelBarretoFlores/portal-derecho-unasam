@@ -7,7 +7,7 @@
     <x-page-hero title="Competencias"
         subtitle="Capacidades generales y específicas que desarrolla el Programa de Estudios." />
 
-    <section class="mx-auto max-w-4xl px-6 py-20">
+    <section class="mx-auto max-w-6xl px-6 py-20">
         @if (collect($grupos)->isEmpty())
             <x-empty-state title="Competencias" description="Las competencias generales y específicas se publicarán conforme se aprueben." />
         @else
@@ -15,8 +15,9 @@
             @foreach ($grupos as $grupo)
                 <div>
                     <div class="reveal">
-                        <div class="accent-line"></div>
-                        <h2 class="mt-4 text-2xl font-semibold text-navy-900">{{ $grupo['grupo'] }}</h2>
+                        <p class="chip">Competencias</p>
+                        <h2 class="mt-4 text-2xl md:text-3xl">{{ $grupo['grupo'] }}</h2>
+                        <span class="mt-4 block w-16" aria-hidden="true"><span class="subrayado-vivo"></span></span>
                     </div>
 
                     <div class="mt-8 space-y-12">
@@ -25,14 +26,14 @@
                                 <div class="flex items-center gap-3">
                                     <h3 class="text-lg font-semibold text-navy-700">{{ $plan['titulo'] }}</h3>
                                     @if ($plan['destacado'])
-                                        <span class=" bg-navy-50 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-wide text-navy-700">Vigente</span>
+                                        <span class="pill bg-navy-50 text-navy-700">Vigente</span>
                                     @endif
                                 </div>
 
-                                <div class="mt-5 space-y-4">
+                                <div class="stagger-children mt-5 grid gap-4 lg:grid-cols-2">
                                     @foreach ($plan['items'] as $i => $item)
-                                        <div class="flex gap-5 border border-stone-200 bg-white p-6">
-                                            <span class="flex h-11 w-11 shrink-0 items-center justify-center bg-navy-900 font-sans text-xs font-semibold text-white">{{ $grupo['prefijo'] }}{{ $i + 1 }}</span>
+                                        <div class="reveal tarjeta flex gap-5 p-6">
+                                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-900 font-sans text-xs font-semibold text-white">{{ $grupo['prefijo'] }}{{ $i + 1 }}</span>
                                             <div class="pt-0.5">
                                                 @if (! empty($item['nombre']))
                                                     <p class="font-semibold text-navy-900">{{ $item['nombre'] }}</p>

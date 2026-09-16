@@ -7,7 +7,8 @@
     <x-page-hero title="Perfil de Egreso"
         subtitle="El profesional que forma el Programa de Estudios de Derecho y Ciencias Políticas." />
 
-    <section class="mx-auto max-w-4xl px-6 py-20">
+    <section class="relative mx-auto max-w-4xl px-6 py-20">
+        <div class="aurora -top-16 right-[-8rem] h-[28rem] w-[28rem] aurora-navy" aria-hidden="true"></div>
         @php
             $planes = [
                 ['titulo' => 'Perfil de Egreso 2023', 'destacado' => true, 'cuerpo' => $egreso2023],
@@ -18,14 +19,14 @@
         <div class="space-y-8">
             @foreach ($planes as $plan)
                 <x-reveal>
-                    <div class=" border border-stone-200 bg-white p-8 md:p-10">
-                        <div class="flex items-center gap-3">
-                            <div class="accent-line"></div>
-                            <h2 class="text-2xl font-semibold text-navy-900">{{ $plan['titulo'] }}</h2>
+                    <div class=" tarjeta p-8 md:p-10">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <h2 class="text-2xl md:text-3xl">{{ $plan['titulo'] }}</h2>
                             @if ($plan['destacado'])
-                                <span class=" bg-navy-50 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-wide text-navy-700">Vigente</span>
+                                <span class="pill bg-navy-50 text-navy-700">Vigente</span>
                             @endif
                         </div>
+                        <span class="mt-4 block w-16" aria-hidden="true"><span class="subrayado-vivo"></span></span>
                         <div class="mt-5 space-y-4 font-sans text-[17px] leading-relaxed text-stone-600">
                             @foreach (preg_split('/\R{2,}/', trim((string) $plan['cuerpo'])) as $parrafo)
                                 <p>{{ $parrafo }}</p>

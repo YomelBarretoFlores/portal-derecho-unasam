@@ -15,7 +15,7 @@
         @endif
 
         @if ($imagen)
-            <div class="reveal overflow-hidden border border-stone-200 bg-white p-4 shadow-card">
+            <div class="reveal overflow-hidden tarjeta p-4 shadow-card">
                 <img src="{{ $imagen }}" alt="Organigrama del Programa de Derecho y Ciencias Políticas"
                      class="mx-auto h-auto w-full">
             </div>

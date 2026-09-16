@@ -20,7 +20,7 @@
         <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($areas as $i => $area)
                 <x-reveal :delay="$i * 0.08">
-                    <div class="h-full border border-stone-200 bg-white p-7">
+                    <div class="h-full tarjeta p-7">
                         <div class="h-0.5 w-10 bg-navy-600"></div>
                         <h3 class="mt-4 text-xl font-semibold text-navy-900">{{ $area->titulo }}</h3>
                         <ul class="mt-4 space-y-3 font-sans text-sm text-stone-600">

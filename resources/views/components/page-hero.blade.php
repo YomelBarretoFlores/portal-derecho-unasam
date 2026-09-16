@@ -29,20 +29,35 @@
     </script>
 @endpush
 
+{{-- La cabecera habla el mismo idioma que la de la portada: esquinas
+     inferiores curvas, antetítulo en píldora, filete de oro bajo el titular y
+     una aurora de fondo. Antes era un rectángulo de papel con una miga de pan
+     encima, y era lo primero que veía el visitante en las veinte páginas
+     interiores del sitio. --}}
 <section @class([
-    'relative overflow-hidden',
-    'border-b border-stone-200 bg-paper-deep' => $variant !== 'publication',
+    'relative overflow-hidden rounded-b-[2.25rem]',
+    'bg-paper-deep' => $variant !== 'publication',
     'banda-revista' => $variant === 'publication',
 ])>
+    @if ($variant !== 'publication')
+        <div class="aurora -top-40 right-[-8rem] h-[34rem] w-[34rem] aurora-oro" aria-hidden="true"></div>
+        <div class="aurora -bottom-40 left-[-6rem] h-[28rem] w-[28rem] aurora-navy" aria-hidden="true"></div>
+    @endif
+
     @if ($variant === 'institutional')
-        <div class="absolute inset-y-0 right-0 hidden w-[38%] lg:block">
+        <div class="absolute inset-y-0 right-0 hidden w-[42%] lg:block">
             <picture>
                 {{-- Aquí va al 20 % de opacidad como textura de fondo, así que
                      basta con la versión pequeña en cualquier pantalla. --}}
                 <source srcset="{{ asset('img/campus-derecho-800.webp') }}" type="image/webp">
                 <img src="{{ asset('img/campus-derecho.jpg') }}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-20" aria-hidden="true">
             </picture>
-            <div class="absolute inset-0 bg-gradient-to-r from-paper via-paper/80 to-paper/20"></div>
+            {{-- El degradado tiene que fundirse con el color de la banda, no con el
+                     del lienzo. Cuando el body pasó de blanco a papel y la banda a
+                     papel hondo, este degradado siguió apuntando al papel: el lado
+                     derecho de todas las cabeceras interiores quedaba más claro que
+                     el izquierdo, con una costura vertical a media página. --}}
+                <div class="absolute inset-0 bg-gradient-to-r from-paper-deep via-paper-deep/80 to-paper-deep/20"></div>
         </div>
     @elseif ($variant === 'academic')
         <div class="paper-grid absolute inset-0 opacity-70" aria-hidden="true"></div>
@@ -66,10 +81,17 @@
             <span aria-hidden="true" @class(['text-white/25' => $variant === 'publication', 'text-stone-300' => $variant !== 'publication'])>/</span>
             <span class="truncate {{ $variant === 'publication' ? 'text-white/80' : 'text-navy-800' }}">{{ $title }}</span>
         </nav>
-        <div class="accent-line mt-6"></div>
-        <h1 class="hero-title mt-4 max-w-3xl text-4xl md:text-5xl {{ $variant === 'publication' ? 'text-white' : 'text-navy-900' }}">{{ $title }}</h1>
+
+        <p class="reveal mt-7">
+            <span @class(['chip', 'chip-claro' => $variant === 'publication'])>{{ $seccion }}</span>
+        </p>
+
+        <h1 class="reveal hero-title mt-5 max-w-3xl text-4xl md:text-6xl {{ $variant === 'publication' ? 'text-white' : 'text-navy-900' }}" data-reveal-delay="0.06">{{ $title }}</h1>
+
+        <span class="reveal mt-6 block w-20" data-reveal-delay="0.12" aria-hidden="true"><span class="subrayado-vivo"></span></span>
+
         @if ($subtitle)
-            <p class="mt-4 max-w-2xl text-lg leading-relaxed {{ $variant === 'publication' ? 'text-white/70' : 'text-stone-600' }}">{{ $subtitle }}</p>
+            <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed {{ $variant === 'publication' ? 'text-white/75' : 'text-stone-600' }}" data-reveal-delay="0.18">{{ $subtitle }}</p>
         @endif
     </div>
 </section>

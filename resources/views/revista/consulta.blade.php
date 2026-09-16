@@ -41,7 +41,7 @@
 
         <div>
             @if($resultado)
-                <article class="border border-stone-200 bg-white">
+                <article class="tarjeta">
                     <div class="border-b border-stone-200 bg-paper-deep px-7 py-6">
                         <p class="eyebrow">Envío {{ $resultado['codigo'] }}</p>
                         <h2 class="mt-3 text-3xl leading-tight">{{ $resultado['titulo'] }}</h2>

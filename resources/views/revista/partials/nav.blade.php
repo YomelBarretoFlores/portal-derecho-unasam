@@ -108,7 +108,7 @@
             </button>
 
             <div x-show="open" x-cloak
-                 class="absolute right-0 top-full z-40 mt-1 min-w-64 border border-stone-200 bg-white p-2 shadow-card-lg">
+                 class="absolute right-0 top-full z-40 mt-1 min-w-64 rounded-[1.25rem] border border-stone-200 bg-white p-2 shadow-card-lg">
                 <div role="menu" aria-label="Acerca de la revista">
                     @foreach ($acercaDe as [$routeName, $label])
                         <a class="block px-3 py-2 text-stone-600 hover:bg-paper-deep hover:text-granate-800"

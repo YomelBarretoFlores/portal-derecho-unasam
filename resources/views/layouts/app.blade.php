@@ -91,15 +91,12 @@
        donde se decide que la revista tiene color propio: los componentes leen
        var(--acento) y se adaptan solos.
 
-     · «piel-suave» activa el lenguaje de esquinas redondeadas, píldoras y
-       sombras largas. De momento SOLO en la portada, porque el encargo fue
-       verlo ahí antes de replicarlo. Para extenderlo al sitio entero basta con
-       quitar la condición y dejar la clase fija (y sacar del ámbito las reglas
-       de app.css, que están marcadas). --}}
+     La piel de esquinas redondeadas ya no es un interruptor: estuvo acotada a
+     la portada mientras se comparaba con la recta, se aprobó, y sus reglas
+     viven ahora sin ámbito en app.css. --}}
 <body @class([
     'flex min-h-screen flex-col bg-paper text-stone-600 antialiased',
     'tema-revista' => request()->routeIs('revista*'),
-    'piel-suave' => request()->routeIs('home'),
 ])>
 
     @if ($previewMode ?? false)
