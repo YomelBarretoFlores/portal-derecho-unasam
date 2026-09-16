@@ -85,12 +85,21 @@
     @livewireStyles
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-{{-- «tema-revista» reescribe el acento de navy a granate para todo lo que
-     cuelga del body. Es el único sitio donde se decide que la revista tiene
-     color propio: los componentes leen var(--acento) y se adaptan solos. --}}
+{{-- Dos interruptores de piel, los dos aquí y en ningún otro sitio:
+
+     · «tema-revista» reescribe el acento de navy a granate. Es el único sitio
+       donde se decide que la revista tiene color propio: los componentes leen
+       var(--acento) y se adaptan solos.
+
+     · «piel-suave» activa el lenguaje de esquinas redondeadas, píldoras y
+       sombras largas. De momento SOLO en la portada, porque el encargo fue
+       verlo ahí antes de replicarlo. Para extenderlo al sitio entero basta con
+       quitar la condición y dejar la clase fija (y sacar del ámbito las reglas
+       de app.css, que están marcadas). --}}
 <body @class([
     'flex min-h-screen flex-col bg-paper text-stone-600 antialiased',
     'tema-revista' => request()->routeIs('revista*'),
+    'piel-suave' => request()->routeIs('home'),
 ])>
 
     @if ($previewMode ?? false)

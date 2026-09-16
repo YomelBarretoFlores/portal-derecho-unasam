@@ -3,16 +3,19 @@
 {{-- La sección lleva el tema de la revista: dentro de ella el acento es
      granate, igual que en sus páginas. Es un anticipo de la publicación, no
      una sección más de la facultad. --}}
-<section class="tema-revista border-y border-stone-200 bg-paper-deep py-24">
-    <div class="mx-auto max-w-7xl px-6">
+<section class="tema-revista px-4 py-10 md:px-6">
+    <div class="bloque-color banda-revista mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
+        {{-- La greca del logo cierra el bloque por abajo, igual que en la
+             cabecera de la revista: es lo que lo identifica como suyo. --}}
+        <div class="greca greca-clara absolute inset-x-0 bottom-0" aria-hidden="true"></div>
         <div class="reveal flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="chip">{{ $home['home_revista_eyebrow'] }}</p>
-                <h2 class="mt-4 text-3xl md:text-[2.75rem]">{{ $home['home_revista_titulo'] }}</h2>
+                <p class="chip chip-claro">{{ $home['home_revista_eyebrow'] }}</p>
+                <h2 class="mt-4 text-3xl text-white md:text-[2.75rem]">{{ $home['home_revista_titulo'] }}</h2>
                 <span class="mt-4 block w-20" aria-hidden="true"><span class="subrayado-vivo"></span></span>
             </div>
             @if ($revistaNumero)
-                <a href="{{ route('revista.numero', $revistaNumero->slug) }}" wire:navigate.hover class="bg-granate-800 px-4 py-1.5 text-xs font-medium text-white">
+                <a href="{{ route('revista.numero', $revistaNumero->slug) }}" wire:navigate.hover class="pill border border-white/25 bg-white/10 text-white">
                     Vol. {{ $revistaNumero->volumen }} · Núm. {{ $revistaNumero->numero }} — {{ $revistaNumero->fecha_publicacion->translatedFormat('M Y') }}
                 </a>
             @endif
@@ -44,7 +47,7 @@
                         <p class="mt-1 text-xs text-stone-500">{{ implode(' · ', $art->autores) }}</p>
                     </article>
                 @endforeach
-                <a href="{{ route('revista') }}" wire:navigate.hover class="link-arrow group inline-flex items-center gap-1.5 text-sm font-medium text-granate-700">
+                <a href="{{ route('revista') }}" wire:navigate.hover class="link-arrow group inline-flex items-center gap-1.5 text-sm font-semibold text-white">
                     Ver todos los artículos
                     <svg class="h-4 w-4 transition group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
@@ -56,7 +59,7 @@
                     ? \Filament\Forms\Components\RichEditor\RichContentRenderer::make($revistaInstitucional->presentacion)->toText()
                     : null;
             @endphp
-            <div class="mt-12 grid overflow-hidden border border-stone-200 bg-white lg:grid-cols-[minmax(0,1.35fr)_minmax(19rem,0.65fr)]">
+            <div class="tarjeta mt-12 grid overflow-hidden lg:grid-cols-[minmax(0,1.35fr)_minmax(19rem,0.65fr)]">
                 <article class="reveal p-8 md:p-10 lg:p-12">
                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-granate-700">Revista científica institucional</p>
                     <h3 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight text-navy-900 md:text-4xl">
@@ -70,14 +73,16 @@
                     {{-- Periodicidad y modalidad se publicaban aquí como píldoras y
                          además en la banda de credenciales de abajo; se quedan solo
                          en la banda, que es donde el lector las busca junto al resto. --}}
-                    <a href="{{ route('revista') }}" wire:navigate.hover class="link-arrow group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-granate-800">
+                    <a href="{{ route('revista') }}" wire:navigate.hover class="group mt-8 inline-flex items-center gap-3 text-sm font-semibold text-granate-800">
                         Conocer la revista
-                        <x-ui-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
+                        <span class="boton-circular" aria-hidden="true">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </span>
                     </a>
                 </article>
 
-                <aside class="reveal border-t border-stone-200 bg-granate-900 p-8 text-white md:p-10 lg:border-l lg:border-t-0" aria-label="Creación oficial de la revista">
-                    <span class="inline-flex border border-white/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80">Información institucional</span>
+                <aside class="reveal bg-granate-900 p-8 text-white md:p-10" aria-label="Creación oficial de la revista">
+                    <span class="pill border border-white/25 bg-white/10 text-white/85">Información institucional</span>
                     <dl class="mt-8 space-y-6 text-sm">
                         <div>
                             <dt class="text-xs uppercase tracking-wider text-white/55">Resolución</dt>
@@ -99,11 +104,11 @@
                 </aside>
             </div>
         @else
-            <x-empty-state class="mt-10 bg-white" title="Derecho y Cultura" description="Revista científica de Derecho y Antropología Jurídica de la UNASAM." />
+            <x-empty-state class="mt-10 rounded-[1.75rem] bg-white" title="Derecho y Cultura" description="Revista científica de Derecho y Antropología Jurídica de la UNASAM." />
         @endif
 
         @if ($revistaInstitucional)
-            <x-revista-credenciales :revista="$revistaInstitucional" />
+            <x-revista-credenciales :revista="$revistaInstitucional" :claro="true" />
         @endif
     </div>
 </section>

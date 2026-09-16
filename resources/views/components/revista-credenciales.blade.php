@@ -1,4 +1,4 @@
-@props(['revista'])
+@props(['revista', 'claro' => false])
 
 @php
     /**
@@ -27,22 +27,31 @@
 @endphp
 
 @if ($credenciales->count() >= 3)
-    <div {{ $attributes->class(['reveal mt-12 border-t border-stone-300 pt-8']) }}>
-        <p class="eyebrow">Credenciales académicas</p>
-        <dl class="mt-6 grid gap-px border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-3">
+    {{-- «claro» es para cuando la ficha se pinta sobre un bloque de color: allí
+         el antetítulo granate y las reglas grises no se ven, y las celdas se
+         separan con hueco real en vez de con hairlines de 1px. --}}
+    <div {{ $attributes->class(['reveal mt-12 pt-8', 'border-t border-stone-300' => ! $claro, 'border-t border-white/20' => $claro]) }}>
+        <p @class(['eyebrow', 'text-white' => $claro])>Credenciales académicas</p>
+        <dl @class([
+            'mt-6 grid sm:grid-cols-2 lg:grid-cols-3',
+            'gap-px border border-stone-200 bg-stone-200' => ! $claro,
+            'gap-3' => $claro,
+        ])>
             @foreach ($credenciales as [$etiqueta, $valor])
-                <div class="bg-white p-5">
-                    <dt class="text-[11px] font-semibold uppercase tracking-[0.14em] text-granate-700">{{ $etiqueta }}</dt>
-                    <dd class="mt-2 text-sm leading-relaxed text-stone-600">{{ $valor }}</dd>
+                <div @class(['p-5', 'bg-white' => ! $claro, 'rounded-[1.25rem] border border-white/15 bg-white/10 backdrop-blur-sm' => $claro])>
+                    <dt @class(['text-[11px] font-semibold uppercase tracking-[0.14em]', 'text-granate-700' => ! $claro, 'text-gold-300' => $claro])>{{ $etiqueta }}</dt>
+                    <dd @class(['mt-2 text-sm leading-relaxed', 'text-stone-600' => ! $claro, 'text-white/85' => $claro])>{{ $valor }}</dd>
                 </div>
             @endforeach
 
             {{-- La rejilla usa gap-px sobre un fondo gris para dibujar las reglas
                  de 1px; sin este relleno, las celdas sobrantes de la última fila
                  mostrarían ese gris y parecerían casillas rotas. --}}
-            @for ($i = 0; $i < (3 - $credenciales->count() % 3) % 3; $i++)
-                <div class="hidden bg-white lg:block" aria-hidden="true"></div>
-            @endfor
+            @if (! $claro)
+                @for ($i = 0; $i < (3 - $credenciales->count() % 3) % 3; $i++)
+                    <div class="hidden bg-white lg:block" aria-hidden="true"></div>
+                @endfor
+            @endif
         </dl>
     </div>
 @endif

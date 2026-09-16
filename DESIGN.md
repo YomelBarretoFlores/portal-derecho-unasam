@@ -252,7 +252,28 @@ El movimiento existe para **explicar el orden de lectura**, no para adornar. Cad
 
 **La Regla de la Pantalla Quieta.** `prefers-reduced-motion: reduce` apaga todo lo de la tabla de arriba con `!important`, incluidos los gestos nuevos. Lo que quede sin apagar se nota justo en quien pidió no notarlo.
 
-## 7. Do's and Don'ts
+
+## 7. Las dos pieles
+
+El sistema tiene dos pieles y **solo una está aprobada**.
+
+- **Piel recta** (por defecto, todo el sitio): radios de 2-3 px, botones rectangulares, elevación corta. Es lo descrito en los apartados 4 y 5.
+- **Piel suave** (`.piel-suave`, **solo en la portada**): radios de 12 a 36 px, botones de píldora, sombras largas y bloques de color con las esquinas curvas. Es la lectura del lenguaje de las plantillas de Framer que trajo el cliente como referencia (Glooma, Eduon, Harbor).
+
+**Qué se tomó de las referencias y qué no.** Se tomó la **forma**: esquinas muy curvas, píldoras, baldosas de color pastel, botones circulares con flecha, bloques de color separados del borde de la ventana, fotografías redondeadas. No se tomó la **gama**: esas plantillas son de una guardería, una plataforma de cursos y una universidad estadounidense, y su verde menta o su amarillo no son los de una facultad de Derecho peruana. Los tintes pastel (`.baldosa-navy`, `-granate`, `-oro`, `-papel`) salen de diluir la propia paleta.
+
+### Named Rules
+
+**La Regla de las Dos Pieles.** `.piel-suave` la pone el `<body>` del layout y **solo en `home`**. Mientras la decisión esté pendiente, las dos pieles conviven para poder compararlas en dos pestañas. Cada regla del bloque «PIEL SUAVE» de `app.css` lleva el prefijo del ámbito; las piezas que solo existen en la portada (`.baldosa`, `.bloque-color`, `.boton-circular`, `.foto-suave`, `.pill`) van sin prefijo porque nadie más las usa. `PielSuaveSoloEnLaPortadaTest` vigila las dos cosas: que la portada la lleve y que ninguna otra página la herede.
+
+**Cómo promoverla a todo el sitio** (tres pasos, nada más):
+1. Quitar la condición `'piel-suave' => request()->routeIs('home')` del `<body>` y dejar la clase fija.
+2. Quitar el prefijo `.piel-suave ` de las reglas de ese bloque y mover sus variables al `@theme`.
+3. Borrar `PielSuaveSoloEnLaPortadaTest`, que existe solo mientras dure la comparación.
+
+**La Regla de la Tarjeta Curva.** Con radio de 28 px, la barra de acento de `.tarjeta::before` asoma por fuera de la curva. En la piel suave se desactiva y la señal de «esto es clicable» pasa al borde teñido más el levantamiento. No se arregla con `overflow: hidden`: eso deja un resto curvo de color que parece un error de pintado.
+
+## 8. Do's and Don'ts
 
 ### Do:
 - **Do** usar navy #17335c como color estructural y dorado solo en trazos de 1px, subrayados y cifras (la "Regla del Trazo Dorado").

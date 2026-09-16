@@ -1,9 +1,9 @@
 {{-- Estadísticas: bloque de tinta institucional con cifras y serie histórica. --}}
 @php $max = max(1, (int) $matriculados->max('total')); $matriculadoActual = $matriculados->last(); @endphp
-<section class="banda-tinta relative overflow-hidden py-20 md:py-28">
-    <div class="absolute inset-y-0 left-1/2 hidden w-px bg-white/10 lg:block" aria-hidden="true"></div>
-    <div class="absolute -right-16 -top-24 font-display text-[18rem] font-bold leading-none text-white/[0.025]" aria-hidden="true">§</div>
-    <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
+<section class="px-4 py-10 md:px-6">
+    <div class="bloque-color banda-tinta mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
+        <div class="absolute -right-16 -top-24 font-display text-[18rem] font-bold leading-none text-white/[0.03]" aria-hidden="true">§</div>
+        <div class="relative grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
 
         {{-- Narrativa --}}
         <div class="reveal reveal-izq">
@@ -16,22 +16,27 @@
                 {{ $home['home_stats_narrativa'] }}
             </p>
 
-            <div class="mt-9 grid max-w-lg grid-cols-2 divide-x divide-white/15 border-y border-white/10 py-6">
-                <x-stat class="pr-5 sm:pr-10" :value="$matriculadoActual?->total ?? 0" :label="'Matriculados ('.($matriculadoActual?->anio ?? 'sin datos').')'" />
-                <x-stat class="pl-5 sm:pl-10" :value="$tituladosActual?->total ?? 0" :label="'Titulados ('.($tituladosActual?->anio ?? 'sin datos').')'" />
+            <div class="mt-9 grid max-w-lg grid-cols-2 gap-3">
+                <x-stat class="rounded-[1.5rem] border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-sm" :value="$matriculadoActual?->total ?? 0" :label="'Matriculados ('.($matriculadoActual?->anio ?? 'sin datos').')'" />
+                <x-stat class="rounded-[1.5rem] border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-sm" :value="$tituladosActual?->total ?? 0" :label="'Titulados ('.($tituladosActual?->anio ?? 'sin datos').')'" />
             </div>
-            <a href="{{ route('estadisticas', 'matriculados') }}" wire:navigate.hover class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-gold-300 underline decoration-gold-300/35 underline-offset-4 hover:decoration-gold-300">Consultar todas las estadísticas <x-ui-icon name="arrow-right" /></a>
+            <a href="{{ route('estadisticas', 'matriculados') }}" wire:navigate.hover class="group mt-8 inline-flex items-center gap-3 text-sm font-semibold text-white">
+                Consultar todas las estadísticas
+                <span class="boton-circular boton-circular-claro" aria-hidden="true">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </a>
         </div>
 
         {{-- Bar chart matriculados --}}
-        <div class="reveal" data-reveal-delay="0.12">
-            <p class="mb-6 text-sm text-white/55">Estudiantes matriculados por año</p>
+        <div class="reveal rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-6 backdrop-blur-sm md:p-8" data-reveal-delay="0.12">
+            <p class="mb-6 text-sm text-white/60">Estudiantes matriculados por año</p>
             <div class="overflow-x-auto pb-2">
             <div class="flex min-w-[30rem] items-end justify-between gap-3" style="height:240px">
                 @foreach ($matriculados as $i => $punto)
                     <div class="group flex h-full flex-1 flex-col items-center justify-end gap-2">
                         <span class="font-display text-sm font-bold text-white tabular-nums" data-count="{{ $punto->total }}">{{ $punto->total }}</span>
-                        <div class="bar-grow w-full border-t-2 border-gold-200 transition-opacity duration-300 group-hover:opacity-100 lg:opacity-85"
+                        <div class="bar-grow w-full rounded-t-xl transition-opacity duration-300 group-hover:opacity-100 lg:opacity-85"
                              style="height: {{ round($punto->total / $max * 100) }}%; animation-delay: {{ $i * 0.08 }}s; background: linear-gradient(180deg, var(--color-gold-200), var(--color-gold-500))"></div>
                         <span class="text-xs text-white/60 tabular-nums">{{ $punto->anio }}</span>
                     </div>
@@ -39,5 +44,6 @@
             </div>
             </div>
         </div>
+    </div>
     </div>
 </section>

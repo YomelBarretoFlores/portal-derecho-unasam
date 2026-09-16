@@ -10,7 +10,7 @@
      debajo de lg se muestra una y se pasa con las flechas. Sin temporizadores:
      DESIGN.md prohíbe el movimiento gratuito, y un temporizador que sobrevive a
      wire:navigate es además una fuga. --}}
-<section class="relative isolate overflow-hidden bg-navy-950">
+<section class="relative isolate overflow-hidden rounded-b-[2.25rem] bg-navy-950">
 
     {{-- El contenedor sobra 6 rem por arriba porque el parallax lo desplaza hacia
          abajo hasta 96 px: sin ese margen, al bajar dejaría una franja vacía en
@@ -131,20 +131,28 @@
                  veían desparejos, y el más corto parecía menos importante que
                  el otro sin serlo. Desde sm vuelven a ir en fila, cada uno a su
                  ancho natural. --}}
-            <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-reveal-delay="0.24">
-                <x-button :href="route('presentacion')" variant="light" class="w-full sm:w-auto">{{ $home['home_hero_cta1'] }}</x-button>
-                <x-button :href="route('plan-2023')" variant="ghost-light" class="w-full sm:w-auto">{{ $home['home_hero_cta2'] }}</x-button>
+            <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-reveal-delay="0.24">
+                <x-button :href="route('presentacion')" variant="light" class="group w-full sm:w-auto">
+                    {{ $home['home_hero_cta1'] }}
+                    <svg class="flecha-avanza h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </x-button>
+                <x-button :href="route('plan-2023')" variant="ghost-light" class="group w-full sm:w-auto">
+                    {{ $home['home_hero_cta2'] }}
+                    <svg class="flecha-avanza h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </x-button>
             </div>
 
-            <div class="reveal mt-12 grid max-w-md grid-cols-2 divide-x divide-white/15 border-t border-white/15 pt-7" data-reveal-delay="0.34">
-                <div class="px-3 text-left first:pl-0 sm:px-6">
-                    <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300 sm:text-xs">{{ $home['home_hero_stat1_label'] }}</div>
-                    <div class="stat-outline mt-3 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl" data-count="{{ $home['home_hero_stat1_valor'] }}" data-count-suffix="{{ $home['home_hero_stat1_sufijo'] }}">{{ $home['home_hero_stat1_valor'] }}{{ $home['home_hero_stat1_sufijo'] }}</div>
-                </div>
-                <div class="px-3 text-left sm:px-6">
-                    <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300 sm:text-xs">{{ $home['home_hero_stat2_label'] }}</div>
-                    <div class="stat-outline mt-3 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl" data-count="{{ $home['home_hero_stat2_valor'] }}" data-count-suffix="{{ $home['home_hero_stat2_sufijo'] }}">{{ $home['home_hero_stat2_valor'] }}{{ $home['home_hero_stat2_sufijo'] }}</div>
-                </div>
+            {{-- Las cifras pasan de dos columnas separadas por una raya a dos
+                 baldosas de vidrio. Son los mismos dos campos del panel; lo
+                 único que cambia es cómo se pintan. --}}
+            <div class="reveal mt-11 grid max-w-md grid-cols-2 gap-3" data-reveal-delay="0.34">
+                @foreach ([['stat1', $home['home_hero_stat1_label'], $home['home_hero_stat1_valor'], $home['home_hero_stat1_sufijo']], ['stat2', $home['home_hero_stat2_label'], $home['home_hero_stat2_valor'], $home['home_hero_stat2_sufijo']]] as [$clave, $etiqueta, $valor, $sufijo])
+                    <div class="rounded-[1.5rem] border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-sm">
+                        <div class="stat-outline font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl"
+                             data-count="{{ $valor }}" data-count-suffix="{{ $sufijo }}">{{ $valor }}{{ $sufijo }}</div>
+                        <div class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300">{{ $etiqueta }}</div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>

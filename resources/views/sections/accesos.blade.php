@@ -12,7 +12,7 @@
      los administra el equipo desde el panel. --}}
 @if ($accesos->isNotEmpty())
     @php $totalAccesos = $accesos->count(); @endphp
-    <section class="border-b border-stone-200 bg-paper-deep py-16 md:py-20">
+    <section class="py-16 md:py-20">
         <div class="mx-auto max-w-7xl px-6">
             <div class="reveal flex flex-wrap items-end justify-between gap-5">
                 <div>
@@ -31,9 +31,11 @@
                 'md:grid-cols-2 lg:grid-cols-3' => $totalAccesos === 3,
                 'sm:grid-cols-2 lg:grid-cols-4' => $totalAccesos >= 4,
             ])>
+                @php $tintes = ['navy', 'oro', 'granate', 'papel']; @endphp
                 @foreach ($accesos as $i => $a)
                     <div class="reveal reveal-zoom">
-                        <x-acceso-card :titulo="$a->titulo" :descripcion="$a->descripcion" :href="$a->url" :orden="$i + 1" />
+                        <x-acceso-card :titulo="$a->titulo" :descripcion="$a->descripcion" :href="$a->url"
+                                       :orden="$i + 1" :tinte="$tintes[$i % count($tintes)]" />
                     </div>
                 @endforeach
             </div>

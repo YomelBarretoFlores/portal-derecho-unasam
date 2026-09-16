@@ -7,9 +7,11 @@
             <h2 class="mt-4 text-3xl md:text-[2.75rem]">{{ $home['home_blog_titulo'] }}</h2>
             <span class="mt-4 block w-20" aria-hidden="true"><span class="subrayado-vivo"></span></span>
         </div>
-        <a href="{{ route('blog') }}" wire:navigate.hover class="link-arrow group inline-flex items-center gap-1.5 text-sm font-semibold" style="color: var(--acento-suave)">
+        <a href="{{ route('blog') }}" wire:navigate.hover class="group inline-flex items-center gap-3 text-sm font-semibold" style="color: var(--acento-suave)">
             Ver todo el blog
-            <svg class="flecha-avanza h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="boton-circular" aria-hidden="true">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
         </a>
     </div>
 
