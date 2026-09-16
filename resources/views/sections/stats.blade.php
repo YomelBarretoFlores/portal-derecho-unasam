@@ -2,7 +2,7 @@
 @php $max = max(1, (int) $matriculados->max('total')); $matriculadoActual = $matriculados->last(); @endphp
 <section class="px-4 py-10 md:px-6">
     <div class="bloque-color banda-tinta mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
-        <div class="absolute -right-16 -top-24 font-display text-[18rem] font-bold leading-none text-white/[0.03]" aria-hidden="true">§</div>
+        <div class="deriva-scroll-lenta absolute -right-16 -top-24 font-display text-[18rem] font-bold leading-none text-white/[0.03]" aria-hidden="true">§</div>
         <div class="relative grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
 
         {{-- Narrativa --}}

@@ -11,7 +11,9 @@
      de sustancia académica. Los retratos ya estaban publicados y solo se llegaba
      a ellos entrando a una página interior. --}}
 @if ($docentesPortada->isNotEmpty())
-    <section class="border-y border-stone-200 bg-paper-deep py-20 md:py-24">
+    <section class="relative z-10 my-14 bg-paper-deep py-20 md:py-24">
+        <x-divisor-ondulado posicion="superior" color="text-paper-deep" />
+        <x-divisor-ondulado posicion="inferior" color="text-paper-deep" />
         <div class="mx-auto max-w-7xl px-6">
             <div class="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>

@@ -4,7 +4,13 @@
      cita: el ojo no tenía dónde agarrarse y los tres enlaces pesaban lo mismo
      que el párrafo. Ahora la cita es una pieza de tinta con su comilla grande y
      los enlaces son tarjetas numeradas con marco de icono. --}}
-<section class="mx-auto max-w-7xl px-6 py-20 md:py-24">
+<section class="relative z-10 mt-14 bg-paper-deep py-20 md:py-24">
+    <x-divisor-ondulado posicion="superior" color="text-paper-deep" />
+    <x-divisor-ondulado posicion="inferior" color="text-paper-deep" />
+
+    <div class="aurora -top-10 right-[8%] h-80 w-80 aurora-oro" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-6">
     <div class="grid gap-14 lg:grid-cols-[1fr_440px] lg:gap-20">
 
         {{-- Texto --}}
@@ -63,5 +69,6 @@
                 </a>
             @endforeach
         </div>
+    </div>
     </div>
 </section>

@@ -253,6 +253,34 @@ El movimiento existe para **explicar el orden de lectura**, no para adornar. Cad
 **La Regla de la Pantalla Quieta.** `prefers-reduced-motion: reduce` apaga todo lo de la tabla de arriba con `!important`, incluidos los gestos nuevos. Lo que quede sin apagar se nota justo en quien pidió no notarlo.
 
 
+### Costuras entre secciones
+
+Las plantillas de referencia casi nunca cortan dos secciones con una línea recta. Aquí hay tres costuras, y cada una resuelve un caso distinto:
+
+| Costura | Dónde | Cómo |
+|---|---|---|
+| **Esquinas curvas** | Final de la cabecera | `rounded-b-[2.25rem]` sobre la sección. La sección siguiente arranca recta y la curva hace de transición. |
+| **Onda** | Entrada y salida de las bandas tintadas | `<x-divisor-ondulado>`. El SVG se pinta FUERA de la sección (`bottom-full` / `top-full`) y se rellena con el color de **esa** sección, no con el de la vecina. |
+| **Bloque despegado** | Revista y cifras | El color no llega al borde de la ventana: es un rectángulo de esquinas curvas con papel alrededor. |
+
+**La onda es deliberadamente tendida:** 96 px de alto sobre 1440 de ancho, dos inflexiones. La onda marcada de las plantillas infantiles no encaja en una facultad de Derecho; esta se lee como que el borde no es recto, no como una decoración. La sección que la use debe ser `relative` y **no** llevar `overflow-hidden`, o el divisor queda recortado justo donde tiene que asomar.
+
+### Animación ligada al scroll
+
+`animation-timeline` cambia el reloj de la animación por la posición de la barra de desplazamiento: el gesto ya no dura 600 ms, dura lo que el lector tarde en bajar. Es lo que hace que una página de Framer se sienta pegada al scroll en vez de disparar animaciones sueltas.
+
+| Clase | Qué hace | Timeline |
+|---|---|---|
+| `.barra-progreso` | Barra de lectura de 3 px | `scroll(root block)` |
+| `.zoom-scroll` | La foto del hero crece un 12 % al bajar | `view()` |
+| `.hero-se-aparta` | El texto del hero sube y se apaga al salir | `view()`, rango `exit` |
+| `.deriva-scroll` | Cenefas que se desplazan en horizontal | `view()` |
+| `.deriva-scroll-lenta` | Marcas de agua que flotan en vertical | `view()` |
+
+**La Regla del Adorno Prescindible.** Todo lo ligado al scroll va detrás de `@supports (animation-timeline: view())` **y** de `prefers-reduced-motion: no-preference`, y **ninguno de esos elementos contiene información**. Donde el navegador no lo entiende no hay respaldo ni hace falta: la pieza se queda en su posición final. Por eso la barra de progreso lleva `transform: scaleX(0)` en la clase y no en la animación — sin soporte es invisible, que es exactamente lo correcto, y no una barra de oro completa mintiendo sobre el progreso.
+
+Esto **no sustituye** al scroll-reveal con IntersectionObserver del apartado anterior: aquel decide cuándo aparece contenido real y necesita su seguro. Este solo mueve adornos.
+
 ## 7. Las dos pieles
 
 El sistema tiene dos pieles y **solo una está aprobada**.

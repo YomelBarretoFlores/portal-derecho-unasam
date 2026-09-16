@@ -3,11 +3,11 @@
 {{-- La sección lleva el tema de la revista: dentro de ella el acento es
      granate, igual que en sus páginas. Es un anticipo de la publicación, no
      una sección más de la facultad. --}}
-<section class="tema-revista px-4 py-10 md:px-6">
+<section class="tema-revista px-4 pb-10 pt-16 md:px-6">
     <div class="bloque-color banda-revista mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
         {{-- La greca del logo cierra el bloque por abajo, igual que en la
              cabecera de la revista: es lo que lo identifica como suyo. --}}
-        <div class="greca greca-clara absolute inset-x-0 bottom-0" aria-hidden="true"></div>
+        <div class="greca greca-clara deriva-scroll absolute inset-x-[-6%] bottom-0" aria-hidden="true"></div>
         <div class="reveal flex flex-wrap items-end justify-between gap-4">
             <div>
                 <p class="chip chip-claro">{{ $home['home_revista_eyebrow'] }}</p>

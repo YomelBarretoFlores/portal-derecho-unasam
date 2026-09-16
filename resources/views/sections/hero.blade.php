@@ -37,7 +37,7 @@
             <img src="{{ asset('img/campus-derecho.jpg') }}"
                  alt="Patio de la Facultad de Derecho y Ciencias Políticas de la UNASAM: los tres niveles del claustro alrededor de la fuente, con la Cordillera Blanca al fondo"
                  fetchpriority="high" decoding="async"
-                 class="h-full w-full object-cover" style="object-position: 50% 42%">
+                 class="zoom-scroll h-full w-full object-cover" style="object-position: 50% 42%">
         </picture>
         @endif
     </div>
@@ -106,7 +106,10 @@
             </div>
         @endif
 
-        <div class="relative z-10 max-w-2xl">
+        {{-- «hero-se-aparta» solo actúa donde hay scroll-timeline: el bloque
+             sube y se apaga mientras la cabecera sale de pantalla, de modo que
+             la sección siguiente la releva en vez de empujarla. --}}
+        <div class="hero-se-aparta relative z-10 max-w-2xl">
             <p class="reveal">
                 <span class="chip chip-claro">UNASAM · Huaraz, Áncash</span>
             </p>

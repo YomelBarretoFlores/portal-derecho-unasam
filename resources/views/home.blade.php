@@ -1,6 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
+    {{-- Barra de progreso de lectura. Es CSS puro ligado al scroll: donde el
+         navegador no soporta scroll-timeline se queda en scaleX(0), o sea
+         invisible, y no hace falta ningún respaldo. --}}
+    <div class="barra-progreso" aria-hidden="true"></div>
+
     @include('sections.hero')
 
     {{-- Los accesos van inmediatamente después del hero: quien llega a un portal

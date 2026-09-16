@@ -12,7 +12,12 @@
      los administra el equipo desde el panel. --}}
 @if ($accesos->isNotEmpty())
     @php $totalAccesos = $accesos->count(); @endphp
-    <section class="py-16 md:py-20">
+    {{-- Nada de solape aquí: la cabecera termina en la tira de «lo último», y
+         subir esta sección por encima le comía la última línea de titular. La
+         costura la resuelven las esquinas curvas del hero. --}}
+    <section class="relative z-10 bg-paper py-16 md:py-20">
+        <div class="aurora -top-16 left-[6%] h-72 w-72 aurora-navy" aria-hidden="true"></div>
+        <div class="aurora bottom-0 right-[4%] h-64 w-64 aurora-oro" aria-hidden="true"></div>
         <div class="mx-auto max-w-7xl px-6">
             <div class="reveal flex flex-wrap items-end justify-between gap-5">
                 <div>

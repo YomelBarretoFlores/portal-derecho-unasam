@@ -681,6 +681,18 @@
         @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide;
     }
 
+
+    /* ---- Aurora ----
+       La mancha de color difusa que las plantillas ponen detrás de las
+       secciones claras para que no sean un rectángulo blanco. Va siempre por
+       debajo del contenido y con opacidad muy baja: si se nota, está mal. */
+    .aurora {
+        @apply pointer-events-none absolute -z-10 rounded-full blur-3xl;
+    }
+    .aurora-oro { background: radial-gradient(circle, rgba(174, 117, 31, 0.16), transparent 68%); }
+    .aurora-navy { background: radial-gradient(circle, rgba(23, 51, 92, 0.13), transparent 68%); }
+    .aurora-granate { background: radial-gradient(circle, rgba(98, 21, 39, 0.10), transparent 68%); }
+
     /* ---- Greca ----
        El logo de la revista lleva una greca escalonada en el hombro de la «C»:
        es la mitad «Cultura» del nombre, el guiño andino frente a la columna
@@ -863,6 +875,90 @@ html:not(.sin-js) .bar-grow.is-visible {
 }
 @keyframes vt-fade-in {
     from { opacity: 0; transform: translateY(4px); }
+}
+
+
+/* ============================================================================
+   ANIMACIONES LIGADAS AL SCROLL (CSS puro, sin JavaScript)
+   ----------------------------------------------------------------------------
+   «animation-timeline» sustituye el reloj de la animación por la posición de
+   la barra de desplazamiento: el gesto ya no dura 600 ms, dura lo que el
+   lector tarde en bajar. Es lo que hace que una página de Framer se sienta
+   pegada al scroll y no como una secuencia de animaciones disparadas.
+
+   Todo lo que hay aquí es DECORATIVO y va detrás de @supports. Donde el
+   navegador no lo entiende —Safari viejo, Firefox sin la bandera— no se
+   degrada: simplemente no ocurre, y la pieza se queda en su posición final.
+   Nada de lo que se anima aquí contiene información.
+   ============================================================================ */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+
+        /* Barra de progreso de lectura. Sin soporte se queda en scaleX(0), es
+           decir, invisible: por eso el ancho completo y el origen a la
+           izquierda están en la clase y no en la animación. */
+        .barra-progreso {
+            animation: progreso-lectura linear both;
+            animation-timeline: scroll(root block);
+        }
+
+        /* Deriva: el elemento se desplaza mientras cruza la pantalla. Se usa
+           en marcas de agua y cenefas, nunca en texto que haya que leer. */
+        .deriva-scroll {
+            animation: deriva-scroll linear both;
+            animation-timeline: view();
+            animation-range: entry 0% exit 100%;
+        }
+        .deriva-scroll-lenta {
+            animation: deriva-scroll-lenta linear both;
+            animation-timeline: view();
+            animation-range: entry 0% exit 100%;
+        }
+
+        /* El contenido del hero se aparta al salir: sube un poco y se apaga,
+           de modo que la sección siguiente no lo empuja, lo releva. */
+        .hero-se-aparta {
+            animation: hero-se-aparta linear both;
+            animation-timeline: view();
+            animation-range: exit -10% exit 90%;
+        }
+
+        /* La fotografía del hero se agranda despacio al bajar. Es el parallax
+           de escala, y aquí no hace falta el JavaScript de initParallax. */
+        .zoom-scroll {
+            animation: zoom-scroll linear both;
+            animation-timeline: view();
+            animation-range: entry 0% exit 100%;
+        }
+    }
+}
+
+@keyframes progreso-lectura {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+@keyframes deriva-scroll {
+    from { transform: translateX(-4%); }
+    to { transform: translateX(4%); }
+}
+@keyframes deriva-scroll-lenta {
+    from { transform: translate3d(0, 6%, 0); }
+    to { transform: translate3d(0, -6%, 0); }
+}
+@keyframes hero-se-aparta {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0.15; transform: translateY(-2.5rem); }
+}
+@keyframes zoom-scroll {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+/* La barra existe siempre; solo se mueve donde hay scroll-timeline. */
+.barra-progreso {
+    @apply pointer-events-none fixed inset-x-0 top-0 z-[90] h-[3px] origin-left;
+    background: linear-gradient(90deg, var(--color-gold-500), var(--color-gold-300));
+    transform: scaleX(0);
 }
 
 /* ---- Respeto a usuarios que prefieren menos movimiento ---- */
