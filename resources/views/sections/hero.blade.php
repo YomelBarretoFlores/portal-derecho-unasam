@@ -15,7 +15,7 @@
     {{-- El contenedor sobra 6 rem por arriba porque el parallax lo desplaza hacia
          abajo hasta 96 px: sin ese margen, al bajar dejaría una franja vacía en
          la cabecera. La sección recorta, así que el sobrante no se ve. --}}
-    <div class="absolute inset-x-0 -top-24 -z-10 h-[calc(100%_+_6rem)]" data-parallax style="will-change: transform">
+    <div class="absolute inset-x-0 -top-24 -z-10 h-[calc(100%_+_6rem)]" data-parallax>
         @if (filled($home['home_hero_foto_url'] ?? ''))
             {{-- Fotografía puesta desde el panel. Se sirve tal cual: de una
                  imagen que no controlamos no podemos generar las versiones
