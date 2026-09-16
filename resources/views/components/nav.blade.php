@@ -11,16 +11,20 @@
     :class="scrolled ? 'bg-white/80 shadow-card backdrop-blur-md' : 'bg-white'"
     class="sticky top-0 z-50 border-b border-stone-200 transition-all duration-300"
 >
-    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 transition-all duration-300"
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 transition-all duration-300 sm:gap-6"
          :class="scrolled ? 'py-1.5' : 'py-3'">
 
         {{-- Branding --}}
-        <a href="{{ route('home') }}" wire:navigate.hover class="flex shrink-0 items-center gap-3">
+        {{-- «shrink-0» en la marca hacía que a 320 px la cabecera fuera más ancha
+             que la pantalla: el escudo, el nombre completo y el botón de menú no
+             caben, y como la marca se negaba a encogerse, el botón se salía siete
+             píxeles por la derecha. Desde sm vuelve a no encogerse. --}}
+        <a href="{{ route('home') }}" wire:navigate.hover class="flex min-w-0 items-center gap-3 sm:shrink-0">
             <picture>
                 <source srcset="{{ asset('img/escudo-unasam.webp') }}" type="image/webp">
                 <img src="{{ asset('img/escudo-unasam.png') }}" alt="Escudo UNASAM" width="44" height="54" class="h-10 w-auto">
             </picture>
-            <span class="text-sm font-semibold leading-tight text-navy-900">
+            <span class="min-w-0 text-sm font-semibold leading-tight text-navy-900">
                 Derecho y Ciencias Políticas
                 <span class="block font-sans text-xs font-normal text-navy-500">UNASAM · Huaraz</span>
             </span>

@@ -357,6 +357,17 @@
     .link-arrow {
         position: relative;
     }
+    /* En pantalla táctil estos enlaces medían 20 px de alto, que es la altura
+       de su texto y nada más. El relleno los lleva a 44 px y el margen
+       negativo lo compensa, así que el diseño no se mueve ni un píxel. Va solo
+       bajo «pointer: coarse» porque en ratón no hace falta y porque ahí el
+       subrayado animado sí se dibuja pegado al texto. */
+    @media (pointer: coarse) {
+        .link-arrow {
+            padding-block: 0.6rem;
+            margin-block: -0.6rem;
+        }
+    }
     .link-arrow::after {
         content: '';
         position: absolute;
@@ -681,8 +692,14 @@
        La mancha de color difusa que las plantillas ponen detrás de las
        secciones claras para que no sean un rectángulo blanco. Va siempre por
        debajo del contenido y con opacidad muy baja: si se nota, está mal. */
+    /* «max-w/max-h» al 85 % del ancho de ventana: sin eso, una aurora de 30 rem
+       —480 px— sobre una pantalla de 390 px teñía la pantalla entera y además
+       empujaba el ancho del documento. No llegaba a haber barra horizontal
+       porque el body la recorta, pero el tinte sí se notaba. */
     .aurora {
         @apply pointer-events-none absolute -z-10 rounded-full blur-2xl;
+        max-width: 85vw;
+        max-height: 85vw;
     }
     /* Tres intentos hasta dar con el punto. Con 64 px de desenfoque sobre un
        degradado que ya se apaga solo, no se veía nada. Subiendo la opacidad

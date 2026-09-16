@@ -8,7 +8,7 @@
         title="Presentación"
         subtitle="Conoce el Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM." />
 
-    <section class="relative mx-auto max-w-7xl px-6 py-20">
+    <section class="relative mx-auto max-w-7xl overflow-hidden px-6 py-20">
         <div class="aurora -top-24 left-[-8rem] h-[30rem] w-[30rem] aurora-oro" aria-hidden="true"></div>
         <div class="grid gap-16 lg:grid-cols-[1fr_360px]">
             {{-- Texto --}}

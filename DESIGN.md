@@ -311,7 +311,26 @@ Tres secciones de la portada existen **solo para decidir si se quedan**. Ninguna
 
 **La Regla del Relleno Declarado.** Un texto de relleno que no se distingue del definitivo acaba publicado. Por eso los testimonios llevan nombres que son marcadores explícitos («Nombre de la egresada») en vez de nombres verosímiles —atribuir declaraciones inventadas a personas con nombre y apellido no es un marcador de posición, es una invención— y las dos secciones muestran una etiqueta visible de «Maqueta». La etiqueta es una línea; se quita el día que el contenido sea real.
 
-## 9. Do's and Don'ts
+## 9. Móvil
+
+Auditado a **320 px y 390 px** en las 22 rutas públicas. Ninguna desborda en horizontal: `document.scrollWidth` es igual al ancho de la ventana en las 44 combinaciones.
+
+**Cómo se audita.** El sitio manda `X-Frame-Options: DENY` y `frame-ancestors 'none'`, así que no se puede meter en un iframe para medirlo, y eso está bien: no se debilita la seguridad para poder probar. El procedimiento es capturar el HTML de cada ruta con `curl`, inyectarle un `<base href>` que apunte al servidor real —para que estilos, fuentes e imágenes se sigan sirviendo desde ahí— y servir esas capturas desde un puerto aparte sin cabeceras de enmarcado. Dentro de un iframe de 320 o 390 px las *media queries* evalúan de verdad a ese ancho.
+
+Es medición, no impresión: un desbordamiento de 7 px no se ve en una captura y sí aparece en `scrollWidth`.
+
+### Named Rules
+
+**La Regla del Desbordamiento Silencioso.** `body` lleva `overflow-x: hidden`, así que un elemento que se sale **no produce barra horizontal**: se recorta y no se nota. Eso no lo convierte en inocuo —sigue tiñendo, sigue empujando— y hace que el fallo solo se descubra midiendo. Por eso la auditoría compara `scrollWidth` contra `innerWidth` y no se conforma con «no puedo arrastrar la página».
+
+**La Regla de la Marca que Cede.** La marca de la cabecera no puede llevar `shrink-0` por debajo de `sm`. A 320 px el escudo, el nombre completo y el botón de menú no caben, y si la marca se niega a encogerse, el que se sale es el botón —siete píxeles, en **todas** las páginas del sitio—.
+
+**La Regla del Adorno Acotado.** Una aurora es decorativa y puede medir 30 rem, pero a 320 px eso es más ancho que la pantalla. Llevan `max-width: 85vw` y su sección recorta, salvo que esa sección tenga divisor ondulado: la onda necesita asomar y `overflow-x` no se puede recortar sin recortar también el eje vertical.
+
+**Objetivos táctiles.** Los enlaces sueltos con flecha medían 20 px de alto —la altura de su texto—. Bajo `pointer: coarse` crecen a 44 px con relleno compensado por margen negativo, así que el diseño no se mueve. Las flechas de la tira de novedades pasaron de 34 a 44 px: eran el control más pequeño del sitio y el único modo de pasar de novedad en móvil.
+
+
+## 10. Do's and Don'ts
 
 ### Do:
 - **Do** usar navy #17335c como color estructural y dorado solo en trazos de 1px, subrayados y cifras (la "Regla del Trazo Dorado").

@@ -15,7 +15,7 @@
     {{-- Nada de solape aquí: la cabecera termina en la tira de «lo último», y
          subir esta sección por encima le comía la última línea de titular. La
          costura la resuelven las esquinas curvas del hero. --}}
-    <section class="relative z-10 bg-paper py-16 md:py-20">
+    <section class="relative z-10 overflow-hidden bg-paper py-16 md:py-20">
         <div class="aurora -top-24 left-[2%] h-[30rem] w-[30rem] aurora-navy" aria-hidden="true"></div>
         <div class="aurora -bottom-20 right-[0%] h-[26rem] w-[26rem] aurora-oro" aria-hidden="true"></div>
         <div class="mx-auto max-w-7xl px-6">

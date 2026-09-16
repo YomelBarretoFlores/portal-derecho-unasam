@@ -36,7 +36,8 @@
     ];
 @endphp
 
-<section class="relative mx-auto max-w-4xl px-6 py-20 md:py-24">
+<section class="relative overflow-hidden px-6 py-20 md:py-24">
+    <div class="mx-auto max-w-4xl">
     <div class="aurora -top-10 right-[-6rem] h-[24rem] w-[24rem] aurora-navy" aria-hidden="true"></div>
 
     <div class="reveal text-center">
@@ -58,5 +59,6 @@
                 <div class="acordeon-cuerpo">{{ $respuesta }}</div>
             </details>
         @endforeach
+    </div>
     </div>
 </section>

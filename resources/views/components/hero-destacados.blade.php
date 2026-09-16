@@ -46,13 +46,15 @@
             </ul>
 
             @if ($items->count() > 1)
-                <div class="flex shrink-0 items-center gap-1 lg:hidden">
+                {{-- 44 px de lado: a 34 estas dos flechas eran el control más pequeño
+                     del sitio, y son el único modo de pasar de novedad en móvil. --}}
+                <div class="flex shrink-0 items-center gap-2 lg:hidden">
                     <button type="button" @click="i = (i - 1 + n) % n" aria-label="Anterior"
-                            class="border border-white/20 p-2 text-white/70 transition-colors hover:border-white/50 hover:text-white">
+                            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-white/50 hover:text-white">
                         <x-ui-icon name="chevron-down" class="h-4 w-4 rotate-90" />
                     </button>
                     <button type="button" @click="i = (i + 1) % n" aria-label="Siguiente"
-                            class="border border-white/20 p-2 text-white/70 transition-colors hover:border-white/50 hover:text-white">
+                            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-white/50 hover:text-white">
                         <x-ui-icon name="chevron-down" class="h-4 w-4 -rotate-90" />
                     </button>
                 </div>

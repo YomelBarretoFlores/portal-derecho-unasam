@@ -7,7 +7,7 @@
     <x-page-hero title="Perfil de Egreso"
         subtitle="El profesional que forma el Programa de Estudios de Derecho y Ciencias Políticas." />
 
-    <section class="relative mx-auto max-w-4xl px-6 py-20">
+    <section class="relative mx-auto max-w-4xl overflow-hidden px-6 py-20">
         <div class="aurora -top-16 right-[-8rem] h-[28rem] w-[28rem] aurora-navy" aria-hidden="true"></div>
         @php
             $planes = [
