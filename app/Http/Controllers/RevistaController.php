@@ -7,6 +7,7 @@ use App\Models\Revista;
 use App\Models\RevistaAviso;
 use App\Models\RevistaDocumento;
 use App\Models\RevistaNumero;
+use App\Models\RevistaPolitica;
 use App\Services\PublicContentCache;
 use App\Services\RevistaService;
 use App\Services\RevistaSubmissionService;
@@ -73,9 +74,45 @@ class RevistaController extends Controller
         return view('revista.archivos', compact('ficha', 'numeros'));
     }
 
+    /**
+     * Índice de políticas editoriales.
+     *
+     * Era una página de texto de 219 caracteres. Pasa a ser el directorio de
+     * todas las políticas, agrupadas, con su resumen: es el patrón de Llalliq y
+     * de cualquier revista en OJS, y existe porque dieciséis políticas no caben
+     * en un menú.
+     */
     public function politicas(RevistaService $revista): View
     {
-        return $this->contentPage($revista, 'Políticas editoriales', 'contenido_politicas', 'Derecho y Cultura recibe trabajos originales vinculados al Derecho y la Antropología Jurídica. Los manuscritos se someten a verificación editorial y revisión por pares doble ciego de acuerdo con las normas para autores.');
+        $ficha = $this->ficha($revista);
+
+        return view('revista.politicas', [
+            'revista' => $ficha,
+            'intro' => $ficha->contenido_politicas,
+            'grupos' => RevistaPolitica::query()->publicadas()
+                ->where('revista_id', $ficha->id)
+                ->orderBy('orden')->orderBy('titulo')->get()
+                ->groupBy('grupo')
+                // Se recorren los grupos en el orden declarado en el modelo, no
+                // en el que devuelva la base: el lector espera el proceso antes
+                // que la ética, y la ética antes que la letra pequeña.
+                ->sortBy(fn ($_, string $grupo): int => array_search($grupo, array_keys(RevistaPolitica::GRUPOS), true)),
+        ]);
+    }
+
+    public function politica(RevistaPolitica $politica, RevistaService $revista): View
+    {
+        abort_unless($politica->estado_editorial === 'published', 404);
+
+        return view('revista.politica', [
+            'revista' => $this->ficha($revista),
+            'politica' => $politica,
+            'hermanas' => RevistaPolitica::query()->publicadas()
+                ->where('revista_id', $politica->revista_id)
+                ->where('grupo', $politica->grupo)
+                ->whereKeyNot($politica->getKey())
+                ->orderBy('orden')->orderBy('titulo')->get(),
+        ]);
     }
 
     public function sobre(RevistaService $revista): View

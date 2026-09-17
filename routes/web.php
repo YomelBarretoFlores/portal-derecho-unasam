@@ -45,6 +45,9 @@ Route::get('/revista', [RevistaController::class, 'index'])->name('revista');
 Route::get('/revista/actual', [RevistaController::class, 'actual'])->name('revista.actual');
 Route::get('/revista/archivos', [RevistaController::class, 'archivos'])->name('revista.archivos');
 Route::get('/revista/politicas-editoriales', [RevistaController::class, 'politicas'])->name('revista.politicas');
+// Cada política tiene página propia, colgando del índice. No van al menú: son
+// dieciséis y crecerán, y un desplegable con dieciséis entradas no lo lee nadie.
+Route::get('/revista/politicas-editoriales/{politica:slug}', [RevistaController::class, 'politica'])->name('revista.politica');
 Route::get('/revista/comite-editorial', [RevistaController::class, 'comiteEditorial'])->name('revista.comite-editorial');
 Route::get('/revista/comite-cientifico', [RevistaController::class, 'comiteCientifico'])->name('revista.comite-cientifico');
 Route::get('/revista/avisos', [RevistaController::class, 'avisos'])->name('revista.avisos');

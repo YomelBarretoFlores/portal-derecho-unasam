@@ -26,6 +26,7 @@ use App\Models\RevistaEnvioVersion;
 use App\Models\RevistaLineaInvestigacion;
 use App\Models\RevistaMiembro;
 use App\Models\RevistaNumero;
+use App\Models\RevistaPolitica;
 use App\Models\Setting;
 use App\Models\User;
 use App\Policies\ContentAuditPolicy;
@@ -71,6 +72,7 @@ class AppServiceProvider extends ServiceProvider
         RevistaLineaInvestigacion::class,
         RevistaMiembro::class,
         RevistaNumero::class,
+        RevistaPolitica::class,
     ];
 
     public function register(): void

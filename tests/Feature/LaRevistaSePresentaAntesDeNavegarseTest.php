@@ -89,18 +89,48 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
             'La convocatoria de la columna derecha no sale del recurso Avisos.');
     }
 
-    public function test_the_editorial_policies_page_no_longer_repeats_the_menu(): void
+    public function test_the_editorial_policies_page_is_now_an_index_not_a_stub(): void
     {
-        $this->revistaPublicada();
+        $revista = $this->revistaPublicada();
 
+        \App\Models\RevistaPolitica::query()->create([
+            'revista_id' => $revista->id, 'grupo' => 'acceso',
+            'titulo' => 'Política de acceso abierto', 'slug' => 'politica-de-acceso-abierto',
+            'resumen' => 'Condiciones de lectura y reutilización.',
+            'contenido' => '<p>Texto de la política.</p>',
+            'estado_editorial' => EditorialStatus::Published->value,
+        ]);
+
+        // La página era un texto de 219 caracteres que remitía a otra página.
+        // Ahora es el directorio de las políticas, agrupadas, con su resumen: es
+        // lo que hace Llalliq y existe porque dieciséis políticas no caben en un
+        // menú.
         $html = $this->get(route('revista.politicas'))->assertOk()->getContent();
 
-        // «Comité editorial» sigue estando en la barra de secciones —ahí es donde
-        // toca—, pero ya no se repite como tarjeta al pie de la página.
-        $despuesDeLaBarra = substr($html, strpos($html, 'Continuar en la revista') ?: 0);
+        $this->assertStringContainsString('Acceso y derechos', $html, 'No se pinta el grupo.');
+        $this->assertStringContainsString('Política de acceso abierto', $html);
+        $this->assertStringContainsString('Condiciones de lectura y reutilización.', $html);
+        $this->assertStringContainsString(
+            'href="'.route('revista.politica', 'politica-de-acceso-abierto').'"', $html);
+    }
 
-        $this->assertStringNotContainsString('Comité editorial', $despuesDeLaBarra,
-            'El cierre de la página vuelve a repetir una entrada que ya está en el menú.');
+    public function test_an_unpublished_policy_is_neither_listed_nor_reachable(): void
+    {
+        $revista = $this->revistaPublicada();
+
+        // El comando deja las dieciséis en borrador para que el comité las
+        // redacte. Mientras no tengan texto no pueden asomar por el sitio: una
+        // política vacía publicada cuenta como sección incumplida ante un
+        // evaluador de indexación.
+        \App\Models\RevistaPolitica::query()->create([
+            'revista_id' => $revista->id, 'grupo' => 'etica',
+            'titulo' => 'Directrices éticas', 'slug' => 'directrices-eticas',
+            'resumen' => 'Pendiente de redacción.', 'contenido' => null,
+            'estado_editorial' => 'draft',
+        ]);
+
+        $this->get(route('revista.politicas'))->assertOk()->assertDontSee('Directrices éticas');
+        $this->get(route('revista.politica', 'directrices-eticas'))->assertNotFound();
     }
 
     private function revistaPublicada(): Revista

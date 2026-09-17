@@ -28,12 +28,15 @@
         'Envíos' => [
             ['revista.normas', 'Normas para autores'],
             ['revista.formatos', 'Formatos y plantillas'],
-            ['revista.politicas', 'Políticas editoriales'],
             ['revista.envios', 'Enviar un artículo'],
             ['revista.envios.consulta', 'Consultar mi envío'],
         ],
         'Acerca de' => [
             ['revista.sobre', 'Sobre la revista'],
+            // El índice de políticas vive aquí, no en «Envíos»: habla de cómo se
+            // comporta la revista, no de cómo mandar un manuscrito. Y sus
+            // dieciséis páginas cuelgan de él, no del menú.
+            ['revista.politicas', 'Políticas editoriales'],
             ['revista.comite-editorial', 'Comité editorial'],
             ['revista.comite-cientifico', 'Comité científico'],
             ['revista.indexacion', 'Indexación'],
