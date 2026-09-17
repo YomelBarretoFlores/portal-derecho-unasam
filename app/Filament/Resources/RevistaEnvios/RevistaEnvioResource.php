@@ -4,12 +4,12 @@ namespace App\Filament\Resources\RevistaEnvios;
 
 use App\Filament\Resources\RevistaEnvios\Pages\EditRevistaEnvio;
 use App\Filament\Resources\RevistaEnvios\Pages\ListRevistaEnvios;
+use App\Filament\Resources\RevistaEnvios\RelationManagers\EventosRelationManager;
 use App\Filament\Resources\RevistaEnvios\RelationManagers\VersionesRelationManager;
 use App\Models\RevistaEnvio;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
@@ -60,10 +60,43 @@ class RevistaEnvioResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
+            /*
+             * El estado ya no se edita aquí.
+             *
+             * Era un desplegable con los nueve estados: se movía sin dejar
+             * rastro de quién lo movió ni por qué, permitía saltos imposibles
+             * —publicar un manuscrito rechazado— y no le decía nada al autor.
+             * Ahora se mueve con las decisiones explícitas de la cabecera
+             * («Observar», «Aceptar», «Rechazar»…), que piden la nota para el
+             * autor y escriben el historial en la misma operación.
+             *
+             * Se queda a la vista, apagado, porque el editor necesita saber en
+             * qué estado está antes de decidir.
+             */
             Section::make('Seguimiento editorial')->columns(2)->schema([
                 TextInput::make('codigo_seguimiento')->disabled()->dehydrated(false),
-                Select::make('estado')->options(RevistaEnvio::ESTADOS)->required(),
-                Textarea::make('observaciones_internas')->label('Observaciones internas')->columnSpanFull(),
+                TextInput::make('estado')->label('Estado actual')->disabled()->dehydrated(false)
+                    ->formatStateUsing(fn (?string $state): string => RevistaEnvio::ESTADOS[$state] ?? (string) $state)
+                    ->helperText('Se cambia con los botones de decisión de arriba, que dejan constancia en el historial.'),
+                Textarea::make('observaciones_internas')->label('Observaciones internas')->columnSpanFull()
+                    ->helperText('Notas de trabajo del equipo. No se le muestran al autor en ningún momento.'),
+            ]),
+            /*
+             * La cuenta desde la que se envió, separada de lo declarado.
+             *
+             * Son dos cosas distintas y conviene que se vean así: abajo está lo
+             * que el autor declaró el día del envío —congelado, es la
+             * evidencia— y aquí la cuenta que lo mandó, que puede haber
+             * cambiado de datos desde entonces. Sin esta sección el panel no
+             * sabía responder «¿quién mandó esto?»: la relación existía en la
+             * base y no se veía en ninguna pantalla.
+             */
+            Section::make('Cuenta que lo envió')->columns(2)->schema([
+                TextInput::make('autor.nombres')->label('Cuenta')->disabled()->dehydrated(false)
+                    ->placeholder('Envío anterior a las cuentas'),
+                TextInput::make('autor.email')->label('Correo de la cuenta')->disabled()->dehydrated(false)
+                    ->placeholder('—')
+                    ->helperText('Si no coincide con el correo declarado, el autor cambió el de su cuenta después de enviar.'),
             ]),
             Section::make('Autor y contacto')->columns(2)->schema([
                 TextInput::make('nombres')->disabled()->dehydrated(false),
@@ -89,6 +122,9 @@ class RevistaEnvioResource extends Resource
         return $table->columns([
             TextColumn::make('codigo_seguimiento')->label('Código')->searchable()->copyable(),
             TextColumn::make('nombres')->searchable(),
+            TextColumn::make('autor.nombres')->label('Cuenta')->searchable()
+                ->placeholder('Sin cuenta')
+                ->description(fn (RevistaEnvio $record): ?string => $record->autor?->email),
             TextColumn::make('email_institucional')->label('Correo')->searchable(),
             TextColumn::make('documento_enmascarado')->label('Documento'),
             TextColumn::make('whatsapp_enmascarado')->label('WhatsApp'),
@@ -106,7 +142,7 @@ class RevistaEnvioResource extends Resource
 
     public static function getRelations(): array
     {
-        return [VersionesRelationManager::class];
+        return [EventosRelationManager::class, VersionesRelationManager::class];
     }
 
     public static function getPages(): array

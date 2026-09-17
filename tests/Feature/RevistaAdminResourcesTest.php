@@ -36,8 +36,22 @@ class RevistaAdminResourcesTest extends TestCase
 
         $envio = RevistaEnvio::query()->create(['revista_id' => $revista->id, 'codigo_seguimiento' => 'DYC-ABCDEFGHIJKL', 'nombres' => 'Autora QA', 'documento_identidad' => '12345678', 'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú', 'email_institucional' => 'autora@unasam.edu.pe', 'whatsapp' => '+51999999999', 'tipo_contribucion' => 'ensayo', 'titulo' => 'Ensayo QA', 'resumen' => 'Resumen', 'manuscrito_path' => 'a.docx', 'carta_path' => 'b.docx', 'declaracion_path' => 'c.docx', 'constancia_estilo_path' => 'd.pdf', 'estado' => 'recibido', 'consentimiento_at' => now()]);
         $this->assertSame('1', RevistaEnvioResource::getNavigationBadge());
-        Livewire::test(EditRevistaEnvio::class, ['record' => $envio->getRouteKey()])->fillForm(['estado' => 'revision_editorial', 'observaciones_internas' => 'Revisión iniciada.'])->call('save')->assertHasNoFormErrors();
-        $this->assertSame('revision_editorial', $envio->refresh()->estado);
+        // Las observaciones internas siguen guardándose con el formulario.
+        Livewire::test(EditRevistaEnvio::class, ['record' => $envio->getRouteKey()])
+            ->fillForm(['observaciones_internas' => 'Revisión iniciada.'])
+            ->call('save')->assertHasNoFormErrors();
+        $this->assertSame('Revisión iniciada.', $envio->refresh()->observaciones_internas);
+
+        /*
+         * El estado, en cambio, ya no se edita desde el formulario: se mueve
+         * con las decisiones editoriales, que piden la nota para el autor y
+         * escriben el historial. El desplegable de antes dejaba cambiarlo sin
+         * que constara quién lo hizo ni por qué.
+         */
+        Livewire::test(EditRevistaEnvio::class, ['record' => $envio->getRouteKey()])
+            ->callAction('verificacion_iniciada', ['nota_publica' => 'Empezamos la revisión de tus documentos.'])
+            ->assertHasNoActionErrors();
+        $this->assertSame('verificacion_documental', $envio->refresh()->estado);
 
         $version = $envio->versiones()->create(['numero' => 1, 'archivo_path' => 'correccion.docx', 'nota_autor' => 'Nota inicial', 'recibida_at' => now()]);
         Livewire::test(EditRevistaEnvioVersion::class, ['record' => $version->getRouteKey()])->fillForm(['nota_autor' => 'Nota revisada'])->call('save')->assertHasNoFormErrors();

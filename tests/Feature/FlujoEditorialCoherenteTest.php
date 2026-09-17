@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Revista;
 use App\Models\RevistaEnvio;
+use App\Models\RevistaEnvioEvento;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -52,6 +53,69 @@ class FlujoEditorialCoherenteTest extends TestCase
 
         $this->assertSame(count($cubiertos), count(array_unique($cubiertos)),
             'Un estado está repetido en dos fases: el autor no sabría en cuál está.');
+    }
+
+    /**
+     * Las decisiones editoriales tienen que cuadrar con los estados reales.
+     *
+     * Ahora el estado se mueve con botones declarados en ACCIONES_EDITORIALES,
+     * no con un desplegable libre. La ventaja es que ya no caben saltos
+     * imposibles; el riesgo nuevo es el contrario: que alguien añada un estado y
+     * se olvide de darle forma de llegar, y el manuscrito quede en un sitio al
+     * que nadie puede llevarlo. Eso lo vigila esto.
+     */
+    public function test_every_editorial_action_points_at_real_states(): void
+    {
+        foreach (RevistaEnvio::ACCIONES_EDITORIALES as $clave => $accion) {
+            if ($accion['a_estado'] !== null) {
+                $this->assertArrayHasKey($accion['a_estado'], RevistaEnvio::ESTADOS,
+                    "La acción «{$clave}» lleva a un estado que no existe.");
+            }
+
+            foreach ($accion['desde'] as $origen) {
+                $this->assertArrayHasKey($origen, RevistaEnvio::ESTADOS,
+                    "La acción «{$clave}» dice salir de un estado que no existe.");
+            }
+
+            $this->assertArrayHasKey($clave, RevistaEnvioEvento::TIPOS,
+                "La acción «{$clave}» no tiene rótulo para el autor en la bitácora.");
+        }
+    }
+
+    public function test_no_state_is_a_dead_end_nobody_can_reach(): void
+    {
+        $alcanzables = collect(RevistaEnvio::ACCIONES_EDITORIALES)
+            ->pluck('a_estado')->filter()
+            ->merge(RevistaEnvio::ESTADOS_DEL_SISTEMA)
+            ->unique()->values()->all();
+
+        $inalcanzables = array_values(array_diff(array_keys(RevistaEnvio::ESTADOS), $alcanzables));
+
+        $this->assertSame([], $inalcanzables,
+            'Hay estados a los que no lleva ninguna acción ni el sistema: '.implode(', ', $inalcanzables)
+            .'. Un manuscrito no podría llegar ahí salvo corrigiendo el estado a mano.');
+    }
+
+    public function test_a_closed_file_is_not_reopened_by_an_ordinary_button(): void
+    {
+        // Publicado y rechazado cierran el expediente. Volver atrás desde ahí
+        // debe costar una corrección manual —que pide motivo, la firma un
+        // superadministrador y queda anotada—, no un clic como otro cualquiera.
+        foreach (['publicado', 'rechazado'] as $terminal) {
+            $this->assertSame([], RevistaEnvio::accionesDesde($terminal),
+                "Desde «{$terminal}» hay decisiones ordinarias disponibles: un expediente cerrado se reabriría sin dejar constancia del porqué.");
+        }
+    }
+
+    public function test_the_decisions_that_affect_the_author_demand_an_explanation(): void
+    {
+        $obligan = collect(RevistaEnvio::ACCIONES_EDITORIALES)
+            ->filter(fn (array $a): bool => $a['nota_publica'] === 'obligatoria')
+            ->keys()->sort()->values()->all();
+
+        // Que te observen o te rechacen sin que nadie te diga por qué es
+        // exactamente la queja que este trabajo viene a resolver.
+        $this->assertSame(['observado', 'rechazado'], $obligan);
     }
 
     public function test_the_public_page_draws_the_real_phases(): void
