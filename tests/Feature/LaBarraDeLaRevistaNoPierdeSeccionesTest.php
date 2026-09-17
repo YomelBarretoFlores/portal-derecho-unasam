@@ -81,6 +81,29 @@ class LaBarraDeLaRevistaNoPierdeSeccionesTest extends TestCase
             'cinco precisamente porque cuatro de ellas contestaban la misma pregunta.');
     }
 
+    public function test_the_groups_open_on_hover_like_the_site_menu(): void
+    {
+        $this->revistaPublicada();
+
+        $barra = $this->barraDe($this->get(route('revista.actual'))->assertOk()->getContent());
+
+        $this->assertStringContainsString('@mouseenter="open = true"', $barra,
+            'Los grupos de la revista ya no se abren al acercar el ratón: en el menú del '.
+            'sitio sí, y dos barras pegadas una encima de otra no pueden comportarse distinto.');
+
+        // El botón tiene que seguir abriendo por su cuenta: con clic, con toque y
+        // con Enter o Espacio. El ratón es un añadido, no el único camino.
+        $this->assertStringContainsString('@click="open = ! open"', $barra);
+
+        // Y el hueco entre el botón y el panel va como relleno del contenedor,
+        // no como margen: con margen es zona muerta, el ratón la cruza, dispara
+        // mouseleave y el menú se cierra en la cara del que iba a pulsarlo.
+        $this->assertDoesNotMatchRegularExpression(
+            '/x-show="open"[^>]*class="[^"]*\bmt-\d/', $barra,
+            'El panel del grupo vuelve a separarse con margen: eso deja una zona muerta '.
+            'entre el botón y el menú y lo cierra al cruzarla.');
+    }
+
     public function test_every_section_of_the_bar_answers(): void
     {
         $this->revistaPublicada();

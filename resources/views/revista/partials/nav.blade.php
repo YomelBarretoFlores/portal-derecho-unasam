@@ -118,12 +118,17 @@
         @foreach ($grupos as $titulo => $items)
             @php $grupoActivo = collect($items)->contains(fn (array $i): bool => request()->routeIs($i[0])); @endphp
 
-            {{-- Desplegable accesible: mismo patrón que x-nav-dropdown (foco y Escape).
-                 El botón es el único que abre y cierra. Abrir también con @focusin
-                 lo dejaba inservible con ratón: el foco lo abría y el clic siguiente
-                 lo cerraba en el mismo gesto. Con Enter o Espacio se dispara igual
-                 el evento de clic, así que el teclado no pierde nada. --}}
+            {{-- Mismo desplegable que el del menú del sitio, y con el mismo trato:
+                 se abre al acercar el ratón y también con el botón, para quien
+                 navega con clic, toque o teclado.
+
+                 Abrir además con @focusin lo dejaba inservible al tocarlo: en un
+                 dispositivo táctil el toque enfoca el botón —lo abre— y el clic
+                 del mismo gesto lo vuelve a cerrar. Con ratón no se notaba
+                 porque @mouseenter ya lo había abierto antes. El cierre por foco
+                 sí se conserva, pero solo cuando el foco sale del bloque. --}}
             <div x-data="{ open: false }"
+                 @mouseenter="open = true" @mouseleave="open = false"
                  @keydown.escape.stop="open = false; $refs.trigger{{ $loop->index }}.focus()"
                  @click.outside="open = false"
                  @focusout="if (! $el.contains($event.relatedTarget)) open = false"
@@ -140,7 +145,11 @@
                     <x-ui-icon name="chevron-down" class="h-3.5 w-3.5 transition" ::class="open && 'rotate-180'" />
                 </button>
 
-                <div x-show="open" x-cloak class="absolute left-0 top-full z-40 mt-1 min-w-64">
+                {{-- El hueco entre el botón y el panel va como relleno del
+                     contenedor, no como margen: con margen es zona muerta, el
+                     ratón la cruza, dispara @mouseleave y el menú se cierra en
+                     la cara del que iba a pulsarlo. --}}
+                <div x-show="open" x-cloak class="absolute left-0 top-full z-40 min-w-64 pt-1">
                     <div role="menu" aria-label="{{ $titulo }}" class="panel-menu overflow-hidden py-2">
                         @foreach ($items as [$routeName, $label])
                             <a href="{{ route($routeName) }}" wire:navigate.hover role="menuitem" @click="open = false"
