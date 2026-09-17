@@ -60,8 +60,13 @@
                class="hidden p-2 text-navy-800 transition-colors hover:text-navy-950 xl:inline-flex">
                 <x-ui-icon name="buscar" class="h-5 w-5" />
             </a>
+            {{-- Fantasma, no relleno. Desde que el activo es una pastilla llena,
+                 dos piezas llenas en la misma barra se leen como hermanas y
+                 llenarse deja de significar «estás aquí». Además este enlace
+                 lleva fuera del portal: no debe pesar más que las secciones
+                 propias. --}}
             <a href="https://unasam.edu.pe" target="_blank" rel="noopener"
-               class="btn btn-sm btn-primary hidden sm:inline-flex">
+               class="btn btn-sm btn-ghost hidden sm:inline-flex">
                 Portal UNASAM
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
@@ -93,7 +98,7 @@
                 <div x-data="{ open: {{ $grupoActivo ? 'true' : 'false' }} }" class="border-t border-stone-100 pt-1">
                     <button @click="open = !open" :aria-expanded="open"
                             @if ($grupoActivo) aria-current="true" @endif
-                            @class(['enlace-movil flex w-full items-center justify-between', 'esta-activo' => $grupoActivo])>
+                            @class(['grupo-movil flex items-center justify-between', 'esta-activo' => $grupoActivo])>
                         {{ $label }}
                         <svg class="h-4 w-4 transition" :class="open && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
                     </button>
@@ -107,14 +112,23 @@
                 </div>
             @endforeach
 
-            <a href="{{ route('revista') }}" wire:navigate.hover @click="mobile = false"
-               @if (request()->routeIs('revista*')) aria-current="page" @endif
-               @class(['enlace-movil border-t border-stone-100', 'esta-activo' => request()->routeIs('revista*')])>Revista</a>
-            <a href="{{ route('buscar') }}" wire:navigate.hover @click="mobile = false" class="flex items-center gap-2 border-t border-stone-100 py-2 font-medium text-navy-900">
-                <x-ui-icon name="buscar" class="h-4 w-4" /> Buscar
-            </a>
+            {{-- La raya separadora va en el envoltorio, no en el propio enlace:
+                 ahora el activo es una pastilla llena y un borde superior sobre
+                 ella la cortaría por la mitad. --}}
+            <div class="border-t border-stone-100 pt-1">
+                <a href="{{ route('revista') }}" wire:navigate.hover @click="mobile = false"
+                   @if (request()->routeIs('revista*')) aria-current="page" @endif
+                   @class(['enlace-movil', 'esta-activo' => request()->routeIs('revista*')])>Revista</a>
+            </div>
+            <div class="border-t border-stone-100 pt-1">
+                <a href="{{ route('buscar') }}" wire:navigate.hover @click="mobile = false"
+                   @if (request()->routeIs('buscar')) aria-current="page" @endif
+                   @class(['enlace-movil flex items-center gap-2', 'esta-activo' => request()->routeIs('buscar')])>
+                    <x-ui-icon name="buscar" class="h-4 w-4" /> Buscar
+                </a>
+            </div>
 
-            <a href="https://unasam.edu.pe" target="_blank" rel="noopener" @click="mobile = false" class="btn btn-sm btn-primary mt-3 w-full">Portal UNASAM <x-ui-icon name="external-link" class="h-3.5 w-3.5" /></a>
+            <a href="https://unasam.edu.pe" target="_blank" rel="noopener" @click="mobile = false" class="btn btn-sm btn-ghost mt-3 w-full">Portal UNASAM <x-ui-icon name="external-link" class="h-3.5 w-3.5" /></a>
         </div>
     </div>
 

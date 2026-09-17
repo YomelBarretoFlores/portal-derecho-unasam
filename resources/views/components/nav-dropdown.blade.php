@@ -40,9 +40,14 @@
          x-transition:leave-end="opacity-0 -translate-y-1"
          @class(['absolute left-0 top-full z-50 pt-2', 'min-w-56' => ! $dosColumnas, 'min-w-[30rem]' => $dosColumnas])>
         <div role="menu" aria-label="{{ $label }}"
+             @if ($dosColumnas) style="grid-template-rows: repeat({{ (int) ceil(count($items) / 2) }}, auto)" @endif
              @class([
                  'overflow-hidden rounded-[1.25rem] border border-stone-200 bg-white py-2 shadow-card-lg',
-                 'grid grid-cols-2 gap-x-2' => $dosColumnas,
+                 // «grid-flow-col» con filas fijas, no «grid-cols-2»: con el flujo
+                 // por filas la lista se leía en zigzag —Presentación, Resumen /
+                 // Misión, Objetivos— y se perdía el orden. Así la primera mitad
+                 // baja por la columna izquierda y la segunda por la derecha.
+                 'grid grid-flow-col gap-x-2' => $dosColumnas,
              ])>
             @foreach ($items as [$texto, $url])
                 <a href="{{ $url }}" wire:navigate.hover role="menuitem" @click="open = false"

@@ -218,22 +218,24 @@ Carácter general: **refinado y discreto**. Geometría recta, micro-transiciones
 
 #### Estado activo y hover
 
-El estado se dice con **color**, no con un lavado gris. Cuatro clases, todas en `app.css`: `.enlace-nav` (enlace suelto), `.grupo-nav` (disparador de grupo), `.opcion-menu` (entrada del panel) y `.enlace-movil` / `.opcion-movil` (plegable). El modificador es `.esta-activo`.
+El estado es una **pastilla**, no un subrayado. Primero fue un filete dorado bajo el enlace; el cliente lo rechazó —«que no sea una simple línea, sino que se coloree o contornee todo»— señalando la barra de secciones de la revista. Cinco clases, todas en `app.css`: `.enlace-nav`, `.grupo-nav`, `.opcion-menu`, y en móvil `.grupo-movil` / `.enlace-movil` / `.opcion-movil`. El modificador es `.esta-activo`.
 
-| Estado | Color | Peso | Marca |
+| Estado | Fondo | Texto | Peso |
 |---|---|---|---|
-| Reposo | navy-800 | 500 | — |
-| Hover / foco | `var(--acento)` | 500 | filete dorado de 2 px que crece desde el centro |
-| Activo | `var(--acento)` | **600** | filete dorado fijo |
-| Entrada activa del panel | `var(--acento)` sobre `var(--acento-tenue)` | 600 | barra dorada de 3 px al margen |
+| Reposo | — | navy-800 | 500 |
+| Hover / foco / grupo abierto | `var(--acento-tenue)` | `var(--acento)` | 500 |
+| **Activo** | `var(--acento)` | blanco | 600 |
+| Grupo que contiene al activo (solo móvil) | `var(--acento-tenue)` | `var(--acento)` | 600 |
 
-**La Regla del Peso Delator.** Activo y hover comparten color a propósito —el cliente pidió que ambos se tiñan—, pero el **peso** los separa. Sin esa diferencia, pasar el ratón por la barra deja dos secciones aparentemente activas y el lector pierde la referencia de dónde está.
+**La Regla de la Pastilla Única.** En la barra solo puede haber **una** pieza rellena de acento, y es la sección en curso. Por eso el enlace «Portal UNASAM» pasó de `btn-primary` a `btn-ghost`: dos pastillas llenas se leen como hermanas y rellenarse deja de significar «estás aquí». Cualquier CTA que se añada a la cabecera va en fantasma.
 
-**El acento manda, no el navy.** El color sale de `var(--acento)`, así que dentro de la revista la barra se marca en **granate** y en el resto del sitio en **navy**, sin duplicar una sola regla. Es la Regla de las Dos Casas aplicada a la navegación.
+**El grupo no se rellena en móvil.** Relleno el grupo y relleno la entrada de dentro quedaban dos bloques sólidos apilados y el segundo no añadía nada: que el grupo contiene a la página activa ya se ve porque llega abierto. El grupo se tiñe; la página se rellena.
 
-**El dorado no tiñe texto.** Sigue la Regla del Filete Dorado: vive en la regla de 2 px y en la barra de 3 px, nunca en la letra ni en el fondo.
+**El acento manda, no el navy.** El color sale de `var(--acento)`, así que dentro de la revista la pastilla es **granate** —y encaja con la propia barra de la revista, que queda justo debajo— y en el resto del sitio es **navy**. Es la Regla de las Dos Casas aplicada a la navegación.
 
-**Ojo con la Capa que Gana.** Nada de este estado puede escribirse como utilidad en la plantilla: en Tailwind v4 `utilities` se emite después de `components`, así que un `hover:bg-stone-100` suelto ganaría por orden de cascada —no por especificidad— y devolvería el activo al gris. `LaRutaActivaSeMarcaTest` lo vigila.
+**El dorado desaparece de la navegación.** Al pasar a pastilla llena ya no hay filete ni barra lateral. El dorado sigue vivo en la cabecera de la revista y en el resto del sitio; aquí estorbaba.
+
+**Ojo con la Capa que Gana.** Nada de este estado puede escribirse como utilidad en la plantilla: en Tailwind v4 `utilities` se emite después de `components`, así que un `hover:bg-stone-100` suelto ganaría por orden de cascada —no por especificidad— y devolvería el activo al gris. Por la misma razón se quitó `w-full` del disparador de grupo en móvil: fijaba el ancho y anulaba el margen negativo, dejando la pastilla del grupo más corta que la de su propia entrada.
 
 ### Hero fotográfico
 La portada abre con la fotografía institucional a sangre completa (el patio de la facultad, con el escudo en mosaico y la Cordillera Blanca al fondo), no encajonada a media pantalla. Sobre ella, **dos velos navy**: uno parejo (`navy-950/55`) que garantiza el contraste en cualquier zona de la imagen, y otro direccional (`from-navy-950 via-navy-950/75 to-navy-950/25`) que oscurece el lado del titular sin apagar la imagen entera. Al pie, una banda **opaca** —nunca translúcida— con las últimas publicaciones: su texto baja a 11px y su contraste no puede depender de qué haya detrás.

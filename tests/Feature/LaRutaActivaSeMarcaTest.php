@@ -79,25 +79,48 @@ class LaRutaActivaSeMarcaTest extends TestCase
             'La revista deja de marcarse al entrar en una de sus secciones.');
     }
 
-    public function test_the_active_state_is_said_with_colour_not_with_a_grey_wash(): void
+    public function test_the_active_state_fills_the_whole_item_and_is_not_just_a_line(): void
     {
         $css = file_get_contents(resource_path('css/app.css'));
 
-        foreach (['enlace-nav', 'grupo-nav', 'opcion-menu'] as $clase) {
+        // El cliente rechazó el subrayado: «que no sea una simple línea, sino que
+        // se coloree o contornee todo». El activo pinta FONDO, no un filete.
+        foreach (['enlace-nav', 'grupo-nav', 'opcion-menu', 'enlace-movil'] as $clase) {
             $this->assertMatchesRegularExpression(
-                '/\.'.$clase.'[^{}]*\.esta-activo[^{}]*\{[^}]*color:\s*var\(--acento\)/s',
+                '/\.'.$clase.'[^{}]*\.esta-activo[^{}]*\{[^}]*background-color:\s*var\(--acento\)/s',
                 $css,
-                "«{$clase}» no tiñe el estado activo con var(--acento): el acento es lo que ".
-                'hace que la revista se marque en granate y el resto del sitio en navy.');
+                "«{$clase}» no rellena el elemento activo con var(--acento): el acento es lo ".
+                'que hace que la revista se marque en granate y el resto del sitio en navy.');
         }
 
-        // Y el hover tiene que teñir igual: es lo que pidió el cliente.
+        // Y el hover también colorea la pieza entera, no solo la letra.
         foreach (['enlace-nav', 'grupo-nav', 'opcion-menu'] as $clase) {
             $this->assertMatchesRegularExpression(
-                '/\.'.$clase.':hover[^{}]*\{[^}]*color:\s*var\(--acento\)/s',
+                '/\.'.$clase.':hover[^{}]*\{[^}]*background-color:\s*var\(--acento-tenue\)/s',
                 $css,
-                "«{$clase}» no tiñe al pasar el ratón.");
+                "«{$clase}» no colorea la pieza al pasar el ratón.");
         }
+
+        // Y no vuelve el subrayado: el estado ya no se dice con un ::after.
+        $this->assertDoesNotMatchRegularExpression(
+            '/\.(enlace-nav|grupo-nav)[^{}]*::after\s*\{/s', $css,
+            'Vuelve el filete bajo el enlace: el activo tiene que colorear la pieza entera.');
+
+        // En móvil el grupo se TIÑE, no se rellena: relleno el grupo y relleno la
+        // entrada de dentro quedaban dos bloques sólidos apilados.
+        $this->assertMatchesRegularExpression(
+            '/\.grupo-movil\.esta-activo[^{}]*\{[^}]*background-color:\s*var\(--acento-tenue\)/s',
+            $css, 'El grupo del menú móvil se rellena en vez de teñirse.');
+    }
+
+    public function test_only_one_piece_in_the_bar_is_filled_with_the_accent(): void
+    {
+        // La Regla de la Pastilla Única: si el CTA al portal de la universidad
+        // también se rellena, rellenarse deja de significar «estás aquí».
+        $nav = file_get_contents(resource_path('views/components/nav.blade.php'));
+
+        $this->assertStringNotContainsString('btn-primary', $nav,
+            'Hay un botón relleno en la cabecera: compite con la pastilla de la sección activa.');
     }
 
     public function test_the_markup_does_not_re_introduce_utilities_that_would_beat_the_state(): void
