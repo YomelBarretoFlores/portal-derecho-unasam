@@ -42,7 +42,7 @@
         <div role="menu" aria-label="{{ $label }}"
              @if ($dosColumnas) style="grid-template-rows: repeat({{ (int) ceil(count($items) / 2) }}, auto)" @endif
              @class([
-                 'overflow-hidden rounded-[1.25rem] border border-stone-200 bg-white py-2 shadow-card-lg',
+                 'panel-menu overflow-hidden py-2',
                  // «grid-flow-col» con filas fijas, no «grid-cols-2»: con el flujo
                  // por filas la lista se leía en zigzag —Presentación, Resumen /
                  // Misión, Objetivos— y se perdía el orden. Así la primera mitad

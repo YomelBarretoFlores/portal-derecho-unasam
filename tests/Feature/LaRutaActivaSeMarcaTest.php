@@ -113,6 +113,35 @@ class LaRutaActivaSeMarcaTest extends TestCase
             $css, 'El grupo del menú móvil se rellena en vez de teñirse.');
     }
 
+    public function test_the_frosted_panel_never_bets_the_contrast_on_what_is_behind(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        // El panel se abre sobre lo que toque: la fotografía del patio en la
+        // portada, la banda navy, la banda granate de la revista. Medido sobre
+        // el hero —lo más oscuro que puede quedar detrás— el texto del panel da
+        // 6,26:1 al 90 % de blanco, pero solo 3,45:1 al 65 %, que es el cristal
+        // líquido de verdad. Por debajo de 0,85 se incumple la AA.
+        preg_match('/\.panel-menu\s*\{[^}]*\}|\.panel-menu\s*\{[^}]*background-color:\s*rgba\([^)]*\)/s', $css, $_);
+        preg_match_all('/\.panel-menu\s*\{[^}]*background-color:\s*rgba\(255,\s*255,\s*255,\s*([\d.]+)\)/s', $css, $m);
+
+        $this->assertNotEmpty($m[1], 'El panel del desplegable ya no declara su opacidad.');
+
+        foreach ($m[1] as $alpha) {
+            $this->assertGreaterThanOrEqual(0.85, (float) $alpha,
+                'El panel del menú baja del 85 % de blanco: sobre el hero el texto cae por '.
+                'debajo del 4,5:1 que exige la AA. La legibilidad no puede depender del scroll.');
+        }
+
+        // Y la escarcha solo se enciende si el navegador puede desenfocar y el
+        // sistema no ha pedido menos transparencia: sin esto, «escarcha» se
+        // convierte en «gris sucio» donde no hay backdrop-filter.
+        $this->assertStringContainsString('prefers-reduced-transparency', $css,
+            'La escarcha no respeta la preferencia de transparencia reducida del sistema.');
+        $this->assertMatchesRegularExpression('/@supports\s*\(\(backdrop-filter/', $css,
+            'La escarcha no está condicionada a que exista backdrop-filter.');
+    }
+
     public function test_only_one_piece_in_the_bar_is_filled_with_the_accent(): void
     {
         // La Regla de la Pastilla Única: si el CTA al portal de la universidad

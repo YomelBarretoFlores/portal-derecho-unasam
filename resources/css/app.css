@@ -506,6 +506,48 @@
         border-color: var(--acento-fuerte);
     }
 
+    /* ---- Panel del desplegable: escarcha, no cristal líquido ----
+
+       La idea original era el «liquid glass» de iOS. Se queda a medio camino a
+       propósito, y por una razón que ya está escrita en este documento para la
+       banda del hero: el contraste de un texto no puede depender de qué haya
+       detrás. Este panel se abre sobre lo que toque —la fotografía del patio en
+       la portada, la banda navy, la banda granate de la revista—, y un panel
+       muy translúcido dejaría su legibilidad a merced del scroll.
+
+       Así que la translucidez es la justa para que se note la refracción y no
+       para que el fondo mande: el blanco domina, el desenfoque y la saturación
+       hacen el resto. Y hay tres salidas de emergencia:
+
+         · sin soporte de backdrop-filter  -> blanco opaco
+         · prefers-reduced-transparency    -> blanco opaco
+         · Windows en alto contraste       -> blanco opaco
+
+       Sin ellas, «escarcha» se convierte en «gris sucio» en cuanto el navegador
+       no puede desenfocar. */
+    .panel-menu {
+        background-color: #fff;
+        border: 1px solid var(--color-stone-200);
+        border-radius: 1.25rem;
+        box-shadow: var(--shadow-card-lg);
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+            .panel-menu {
+                background-color: rgba(255, 255, 255, 0.9);
+                -webkit-backdrop-filter: blur(22px) saturate(180%);
+                backdrop-filter: blur(22px) saturate(180%);
+                border-color: rgba(255, 255, 255, 0.85);
+                /* El filo claro del borde superior es lo que da la sensación de
+                   canto de vidrio; sin él la escarcha parece un panel sucio. */
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                    0 1px 0 rgba(15, 34, 64, 0.06),
+                    var(--shadow-card-lg);
+            }
+        }
+    }
+
     /* Entrada dentro del panel desplegable. Antes no tenía estado activo
        ninguno: se abría el grupo y las diez entradas se veían iguales, aunque
        una de ellas fuera la página que se estaba leyendo.

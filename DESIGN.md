@@ -235,6 +235,25 @@ El estado es una **pastilla**, no un subrayado. Primero fue un filete dorado baj
 
 **El dorado desaparece de la navegación.** Al pasar a pastilla llena ya no hay filete ni barra lateral. El dorado sigue vivo en la cabecera de la revista y en el resto del sitio; aquí estorbaba.
 
+#### El panel: escarcha, no cristal líquido
+
+El panel del desplegable lleva `.panel-menu`: blanco al **90 %** con `backdrop-filter: blur(22px) saturate(180%)` y un filo claro en el borde superior. Se queda deliberadamente a medio camino del *liquid glass* de iOS.
+
+La razón está medida, no es una opinión. El panel se abre sobre lo que toque —la fotografía del patio, la banda navy, la banda granate—, y el contraste del texto sobre el fondo más oscuro depende de cuánto blanco quede:
+
+| Opacidad | Contraste sobre el hero | AA (4,5:1) |
+|---|---|---|
+| 55 % (cristal líquido real) | 2,61:1 | ✗ |
+| 65 % | 3,45:1 | ✗ |
+| 75 % | 4,44:1 | ✗ por poco |
+| 85 % | 5,59:1 | ✓ |
+| **90 %** | **6,26:1** | ✓ |
+| 100 % (opaco) | 7,67:1 | ✓ |
+
+**La Regla del Cristal Honesto.** La translucidez es la justa para que se note la refracción, nunca la que deja la legibilidad a merced del scroll. Es la misma razón por la que la banda del hero es opaca. El suelo es **85 %**, y `LaRutaActivaSeMarcaTest` lo vigila.
+
+Tres salidas de emergencia, o la escarcha se vuelve gris sucio: sin `backdrop-filter`, con `prefers-reduced-transparency` y en alto contraste forzado, el panel es blanco opaco.
+
 **Ojo con la Capa que Gana.** Nada de este estado puede escribirse como utilidad en la plantilla: en Tailwind v4 `utilities` se emite después de `components`, así que un `hover:bg-stone-100` suelto ganaría por orden de cascada —no por especificidad— y devolvería el activo al gris. Por la misma razón se quitó `w-full` del disparador de grupo en móvil: fijaba el ancho y anulaba el margen negativo, dejando la pastilla del grupo más corta que la de su propia entrada.
 
 ### Hero fotográfico
