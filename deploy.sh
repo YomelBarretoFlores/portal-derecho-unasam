@@ -126,6 +126,18 @@ php artisan route:cache >>"$REGISTRO" 2>&1
 php artisan view:cache >>"$REGISTRO" 2>&1
 php artisan content:cache:warm >>"$REGISTRO" 2>&1
 
+# Los trabajos en cola —los avisos por correo a los autores— corren en un
+# proceso aparte que arrancó con el código de la versión ANTERIOR y no se entera
+# de este despliegue. Sin esto seguiría ejecutando código viejo indefinidamente,
+# que es el fallo más desconcertante de todos: el sitio actualizado y los
+# correos comportándose como la semana pasada.
+#
+# «queue:restart» solo deja una señal para que el worker termine su trabajo
+# actual y salga; quien lo vuelve a levantar es systemd. Es inofensivo si no hay
+# ningún worker corriendo, así que no hace falta comprobarlo antes.
+decir "Reiniciando la cola de trabajos…"
+php artisan queue:restart >>"$REGISTRO" 2>&1 || true
+
 # ---------------------------------------------------------------------------
 # 4. Recargar PHP-FPM
 # ---------------------------------------------------------------------------

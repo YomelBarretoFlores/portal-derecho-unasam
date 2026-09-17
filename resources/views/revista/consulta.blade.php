@@ -24,7 +24,7 @@
 
             @if($errors->getBag('consulta')->any())
                 <div id="consulta-errores" class="aviso aviso-error mt-5" role="alert" tabindex="-1" x-data x-init="$el.focus()">
-                    <ul class="list-disc pl-5 text-sm text-red-900">
+                    <ul class="list-disc pl-5 text-sm">
                         @foreach($errors->getBag('consulta')->all() as $error)<li>{{ $error }}</li>@endforeach
                     </ul>
                 </div>
@@ -44,7 +44,25 @@
                 <article class="tarjeta">
                     <div class="border-b border-stone-200 bg-paper-deep px-7 py-6">
                         <p class="eyebrow">Envío {{ $resultado['codigo'] }}</p>
-                        <h2 class="mt-3 text-3xl leading-tight">{{ $resultado['titulo'] }}</h2>
+                        {{-- Con cuentas, el título no sale aquí: un código de
+                             seguimiento se comparte por correo o por WhatsApp, y
+                             quien lo tenga en la mano no tiene por qué saber
+                             sobre qué escribe su autor. El expediente completo
+                             está en «Mis envíos», detrás de la sesión. --}}
+                        <h2 class="mt-3 text-3xl leading-tight">{{ $resultado['titulo'] ?? 'Seguimiento del manuscrito' }}</h2>
+                    </div>
+
+                    {{-- La misma línea de avance que la página de Envíos, pero
+                         con la fase del manuscrito marcada: el autor ve lo
+                         recorrido y lo que falta, no solo el nombre suelto de
+                         una fase. Sale de FASES_PUBLICAS igual que el mapa, así
+                         que los dos no pueden contradecirse. --}}
+                    <div class="border-b border-stone-200 px-7 py-7">
+                        <x-linea-pasos
+                            class="linea-pasos-apilada"
+                            :pasos="array_keys(\App\Models\RevistaEnvio::FASES_PUBLICAS)"
+                            :actual="$resultado['fase'] ?? null"
+                            aria-label="Avance editorial de tu manuscrito" />
                     </div>
 
                     <dl class="stagger-children grid gap-3 sm:grid-cols-2">
@@ -53,19 +71,23 @@
                             <dd class="mt-2 text-lg font-semibold text-navy-900">{{ $resultado['estado'] }}</dd>
                         </div>
                         <div class="dato reveal baldosa baldosa-papel p-5">
-                            <dt>Tipo de contribución</dt>
-                            <dd class="mt-2">{{ $resultado['tipo'] }}</dd>
-                        </div>
-                        <div class="dato reveal baldosa baldosa-papel p-5">
                             <dt>Recibido el</dt>
                             <dd class="mt-2">{{ \Illuminate\Support\Carbon::parse($resultado['recibido_en'])->translatedFormat('d \d\e F \d\e Y, H:i') }}</dd>
                         </div>
-                        <div class="dato reveal baldosa baldosa-papel p-5">
-                            <dt>Correcciones recibidas</dt>
-                            <dd class="mt-2">{{ $resultado['versiones'] }}</dd>
-                        </div>
-                        @if($resultado['linea'])
-                            <div class="bg-white px-7 py-5 sm:col-span-2">
+                        @isset($resultado['tipo'])
+                            <div class="dato reveal baldosa baldosa-papel p-5">
+                                <dt>Tipo de contribución</dt>
+                                <dd class="mt-2">{{ $resultado['tipo'] }}</dd>
+                            </div>
+                        @endisset
+                        @isset($resultado['versiones'])
+                            <div class="dato reveal baldosa baldosa-papel p-5">
+                                <dt>Correcciones recibidas</dt>
+                                <dd class="mt-2">{{ $resultado['versiones'] }}</dd>
+                            </div>
+                        @endisset
+                        @if($resultado['linea'] ?? null)
+                            <div class="dato reveal baldosa baldosa-papel p-5 sm:col-span-2">
                                 <dt>Línea de investigación</dt>
                                 <dd class="mt-2">{{ $resultado['linea'] }}</dd>
                             </div>
@@ -73,7 +95,24 @@
                     </dl>
 
                     <div class="border-t border-stone-200 px-7 py-6">
-                        @if($resultado['admite_correccion'])
+                        @if($resultado['con_cuentas'] ?? false)
+                            @if($resultado['admite_correccion'] ?? false)
+                                <p class="leading-relaxed">
+                                    El equipo editorial ha observado tu manuscrito: <strong>hay una corrección
+                                    pendiente</strong>. Entra con tu cuenta para leer las observaciones y enviar tu
+                                    versión corregida.
+                                </p>
+                            @else
+                                <p class="leading-relaxed">
+                                    Con una cuenta ves el expediente completo: el historial fechado, las observaciones que
+                                    hayas recibido y quién tomó cada decisión. Y envías tus correcciones sin este código.
+                                </p>
+                            @endif
+                            <div class="mt-5 flex flex-wrap gap-3">
+                                <a class="btn btn-primary" href="{{ route('revista.autor.registro') }}" wire:navigate.hover>Crear una cuenta</a>
+                                <a class="btn btn-ghost" href="{{ route('revista.autor.acceso') }}" wire:navigate.hover>Ya tengo cuenta</a>
+                            </div>
+                        @elseif($resultado['admite_correccion'] ?? false)
                             <p class="leading-relaxed">El equipo editorial ha observado tu manuscrito: <strong>puedes enviar tu versión corregida ahora</strong>.</p>
                             <a class="btn btn-primary mt-5" href="{{ route('revista.envios') }}#correccion">Enviar corrección</a>
                         @else
@@ -85,7 +124,19 @@
                 <div class="editorial-empty">
                     <p class="eyebrow">Seguimiento editorial</p>
                     <h2 class="mt-3 text-3xl">Consulta el estado de tu manuscrito</h2>
-                    <p class="mt-4 max-w-xl leading-relaxed">Completa el formulario con tu código de seguimiento y tu correo institucional. Verás la fase editorial en la que se encuentra tu envío y si puedes presentar una versión corregida.</p>
+                    @if($conCuentas)
+                        <p class="mt-4 max-w-xl leading-relaxed">Completa el formulario con tu código de seguimiento y tu correo institucional para ver en qué fase está tu envío.</p>
+                        <p class="mt-4 max-w-xl leading-relaxed text-stone-600">
+                            El expediente completo —el historial fechado, las observaciones y quién tomó cada
+                            decisión— está en tu cuenta.
+                        </p>
+                        <div class="mt-7 flex flex-wrap gap-3">
+                            <a class="btn btn-primary" href="{{ route('revista.autor.acceso') }}" wire:navigate.hover>Entrar en mi cuenta</a>
+                            <a class="btn btn-ghost" href="{{ route('revista.autor.registro') }}" wire:navigate.hover>Crear una cuenta</a>
+                        </div>
+                    @else
+                        <p class="mt-4 max-w-xl leading-relaxed">Completa el formulario con tu código de seguimiento y tu correo institucional. Verás la fase editorial en la que se encuentra tu envío y si puedes presentar una versión corregida.</p>
+                    @endif
                 </div>
             @endif
         </div>
