@@ -137,7 +137,34 @@ function initParallax() {
     window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+// ---- Alto real de la cabecera ----
+// La barra de secciones de la revista se pega justo debajo del menú del sitio.
+// Ese menú encoge al hacer scroll (de py-3 a py-1.5), así que un «top» fijo
+// dejaría un hueco mientras está alto o taparía la barra cuando ya encogió.
+// Aquí se publica su alto real en --alto-barra y la hoja de estilos lo usa.
+function initAltoBarra() {
+    const cabecera = document.querySelector('header.sticky');
+    if (!cabecera) return;
+
+    const publicar = () => {
+        const alto = Math.round(cabecera.getBoundingClientRect().height);
+        if (alto > 0) document.documentElement.style.setProperty('--alto-barra', `${alto}px`);
+    };
+
+    publicar();
+
+    // ResizeObserver y no un listener de scroll: el alto cambia por una
+    // transición de CSS, y el observador avisa cuando de verdad ha cambiado en
+    // vez de en cada píxel de desplazamiento.
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(publicar).observe(cabecera);
+    } else {
+        window.addEventListener('resize', publicar, { passive: true });
+    }
+}
+
 function initAnimations() {
+    initAltoBarra();
     initReveal();
     initCounters();
     initBars();

@@ -12,12 +12,14 @@
      *
      * Se ofrecen las tres secciones siguientes, saltando la que se está leyendo.
      */
+    // Son los pasos siguientes de quien quiere publicar, no un índice de la
+    // revista: el índice ya es la barra de secciones que hay arriba. De ahí se
+    // cayeron «Comité editorial» —que es un directorio de personas, no un paso—
+    // e «Indexación»: repetían la barra sin añadir nada.
     $siguientes = collect([
         ['revista.normas', 'Normas para autores', 'Requisitos de presentación y evaluación.'],
         ['revista.politicas', 'Políticas editoriales', 'Criterios de aceptación y proceso editorial.'],
         ['revista.formatos', 'Formatos y plantillas', 'Documentos editables para presentar un manuscrito.'],
-        ['revista.comite-editorial', 'Comité editorial', 'Quién decide sobre los manuscritos.'],
-        ['revista.indexacion', 'Indexación', 'Bases y catálogos donde figura la revista.'],
         ['revista.envios', 'Envíos', 'Presentar un manuscrito sin crear una cuenta.'],
     ])->reject(fn (array $s): bool => request()->routeIs($s[0]))->take(3);
 @endphp

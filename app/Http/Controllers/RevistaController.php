@@ -47,7 +47,21 @@ class RevistaController extends Controller
         $ficha = $this->ficha($revista);
         $numero = RevistaNumero::query()->publicados()->where('revista_id', $ficha->id)->where('es_actual', true)->with(['media', 'articulos'])->first();
 
-        return view('revista.actual', ['revista' => $ficha, 'numero' => $numero]);
+        // La columna de la derecha de «Actual»: presentación, formatos y
+        // convocatoria. Todo sale del panel —la presentación de la ficha de la
+        // revista, los formatos del recurso Documentos y la convocatoria del
+        // recurso Avisos—, así que se administra desde donde ya se administraba
+        // y no hay un solo texto escrito en la plantilla.
+        return view('revista.actual', [
+            'revista' => $ficha,
+            'numero' => $numero,
+            'formatos' => RevistaDocumento::query()->publicos()
+                ->where('revista_id', $ficha->id)->where('categoria', 'formato')
+                ->orderBy('orden')->take(3)->get(),
+            'convocatoria' => RevistaAviso::query()->publicados()
+                ->where('revista_id', $ficha->id)
+                ->latest('fecha_publicacion')->first(),
+        ]);
     }
 
     public function archivos(Request $request, RevistaService $revista): View

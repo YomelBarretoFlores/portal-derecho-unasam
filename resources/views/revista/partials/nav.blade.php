@@ -1,5 +1,10 @@
 @php
+    // «Presentación» es la portada de la publicación —enfoque y alcance, ficha
+    // institucional, credenciales, archivo—. Faltaba en la tira: se llegaba a
+    // ella solo desde el menú del sitio, y desde dentro de la revista no había
+    // forma de volver. De ahí la confusión entre «Revista» y «Actual».
     $links = [
+        ['revista', 'Presentación'],
         ['revista.actual', 'Actual'], ['revista.archivos', 'Archivos'], ['revista.politicas', 'Políticas editoriales'],
         ['revista.comite-editorial', 'Comité editorial'], ['revista.comite-cientifico', 'Comité científico'],
         ['revista.avisos', 'Avisos'], ['revista.envios', 'Envíos'],
@@ -23,8 +28,11 @@
      de que se ha entrado en una publicación con identidad propia y no en otra
      página más de la facultad. El filete de oro superior la separa del menú
      del sitio, que queda justo encima y es blanco. --}}
-<nav class="border-b border-granate-100 bg-granate-50" aria-label="Navegación de la revista">
-    <div class="h-0.5 w-full bg-gold-500" aria-hidden="true"></div>
+{{-- Pegajosa y enganchada al menú del sitio: «--alto-barra» lo publica el
+     JavaScript midiendo la cabecera de verdad, porque esa cabecera encoge al
+     hacer scroll (de py-3 a py-1.5) y un valor fijo dejaría un hueco o un
+     solape. El valor por defecto cubre el caso de que el script no llegue. --}}
+<nav class="barra-secciones border-b border-granate-100 bg-granate-50/95" aria-label="Navegación de la revista">
 
     {{-- Móvil: lista plegable.
 

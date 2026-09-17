@@ -26,6 +26,13 @@
 @endpush
 
 @section('content')
+    {{-- Estas dos páginas no llevan la banda granate —su titular es el del
+         número o el del artículo, no el de la revista—, así que la barra de
+         secciones va directamente bajo el menú del sitio. Sigue siendo
+         pegajosa: el lector llega aquí desde dentro de la publicación y tiene
+         que poder volver a cualquier sección sin subir del todo. --}}
+    @include('revista.partials.nav')
+
     <article class="mx-auto max-w-3xl px-6 py-16 lg:py-24">
         <a href="{{ route('revista.numero', $numero) }}" wire:navigate.hover class="inline-flex items-center gap-2 text-sm font-semibold text-granate-700"><x-ui-icon name="arrow-left" /> Volver al número</a>
         <p class="mt-8 text-xs font-semibold uppercase tracking-wider text-granate-700">{{ $articulo->categoria }}</p>

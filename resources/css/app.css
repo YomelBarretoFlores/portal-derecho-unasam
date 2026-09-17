@@ -506,6 +506,29 @@
         border-color: var(--acento-fuerte);
     }
 
+    /* ---- Barra de secciones de la revista ----
+       Va debajo de la cabecera de la publicación, no encima: primero se dice en
+       qué revista se está y luego por dónde moverse. Al bajar queda enganchada
+       justo bajo el menú del sitio, los dos juntos como una sola barra.
+
+       El desplazamiento lo marca --alto-barra, que publica el JavaScript
+       midiendo la cabecera real: encoge al hacer scroll, así que un valor fijo
+       dejaría un hueco o la taparía. El respaldo de 4rem es el alto de la
+       cabecera ya encogida. */
+    .barra-secciones {
+        position: sticky;
+        top: var(--alto-barra, 4rem);
+        z-index: 40;
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+            .barra-secciones {
+                -webkit-backdrop-filter: blur(14px) saturate(160%);
+                backdrop-filter: blur(14px) saturate(160%);
+            }
+        }
+    }
+
     /* ---- Panel del desplegable: escarcha, no cristal líquido ----
 
        La idea original era el «liquid glass» de iOS. Se queda a medio camino a

@@ -37,7 +37,7 @@
 @endif
 
 @section('content')
-    <x-page-hero
+    <x-revista-hero
         :title="$nombre"
         :subtitle="$revista?->nombre ?: 'Revista Científica de Derecho y Antropología Jurídica'"
     />
