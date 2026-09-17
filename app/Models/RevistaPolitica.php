@@ -35,9 +35,20 @@ class RevistaPolitica extends Model
         return $this->belongsTo(Revista::class);
     }
 
+    /**
+     * Publicada Y con texto.
+     *
+     * Lo segundo no es redundante: una política publicada sin cuerpo cuenta
+     * como sección incumplida ante un evaluador de indexación —entra, no
+     * encuentra nada y lo apunta—, así que es peor que no tenerla. El
+     * formulario ya exige el texto para poder publicar; esto es el cinturón por
+     * si alguien publica desde otro sitio.
+     */
     public function scopePublicadas(Builder $query): Builder
     {
-        return $query->where('estado_editorial', 'published');
+        return $query->where('estado_editorial', 'published')
+            ->whereNotNull('contenido')
+            ->where('contenido', '!=', '');
     }
 
     public function getNombreGrupoAttribute(): string
@@ -45,12 +56,19 @@ class RevistaPolitica extends Model
         return self::GRUPOS[$this->grupo] ?? 'Otras políticas';
     }
 
+    /**
+     * Vacío, y esto importa: lo que devuelve este método NO son campos
+     * obligatorios, son columnas BOOLEANAS que el flujo editorial pone a
+     * true/false para reflejar el estado (el «publicado» de los modelos
+     * antiguos). Devolver aquí 'contenido' hacía que cada guardado de una
+     * política publicada machacara su texto con un 1.
+     *
+     * La exigencia de tener texto para publicar vive donde corresponde: en la
+     * validación del formulario y en el scope publicadas().
+     */
     protected function editorialPublicationAttributes(): array
     {
-        // Para publicar hace falta el cuerpo. Una política vacía publicada es
-        // peor que ninguna: el evaluador entra, no encuentra nada y cuenta la
-        // sección como incumplida.
-        return ['contenido'];
+        return [];
     }
 
     protected static function booted(): void

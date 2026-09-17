@@ -114,6 +114,55 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
             'href="'.route('revista.politica', 'politica-de-acceso-abierto').'"', $html);
     }
 
+    public function test_saving_a_published_policy_does_not_destroy_its_text(): void
+    {
+        $revista = $this->revistaPublicada();
+
+        // El flujo editorial pone a true/false las columnas que devuelve
+        // editorialPublicationAttributes(). Devolver ahí «contenido» —un campo
+        // de texto, no una bandera— hacía que cada guardado de una política
+        // publicada machacara su cuerpo con un 1. La política se veía en el
+        // índice, con su título y su resumen, y al abrirla no había nada.
+        $politica = \App\Models\RevistaPolitica::query()->create([
+            'revista_id' => $revista->id, 'grupo' => 'etica',
+            'titulo' => 'Directrices éticas', 'slug' => 'directrices-eticas',
+            'resumen' => 'Normas de conducta.',
+            'contenido' => '<p>Texto aprobado por el comité editorial.</p>',
+            'estado_editorial' => EditorialStatus::Published->value,
+        ]);
+
+        $this->assertStringContainsString('Texto aprobado por el comité editorial.',
+            (string) $politica->fresh()->contenido,
+            'Al guardar se ha perdido el texto de la política.');
+
+        // Y se guarda otra vez, que es cuando de verdad muerde: el comité edita
+        // el título y el cuerpo desaparece.
+        $politica->update(['titulo' => 'Directrices éticas de la revista']);
+
+        $this->assertStringContainsString('Texto aprobado por el comité editorial.',
+            (string) $politica->fresh()->contenido);
+
+        $this->get(route('revista.politica', 'directrices-eticas'))->assertOk()
+            ->assertSee('Texto aprobado por el comité editorial.');
+    }
+
+    public function test_a_policy_published_without_text_is_never_shown(): void
+    {
+        $revista = $this->revistaPublicada();
+
+        // Cinturón además de la validación del formulario: publicada pero sin
+        // cuerpo no aparece ni se puede abrir. Una sección vacía cuenta como
+        // incumplida ante un evaluador de indexación.
+        \App\Models\RevistaPolitica::query()->create([
+            'revista_id' => $revista->id, 'grupo' => 'acceso',
+            'titulo' => 'Política de acceso abierto', 'slug' => 'acceso-abierto',
+            'resumen' => 'Pendiente.', 'contenido' => null,
+            'estado_editorial' => EditorialStatus::Published->value,
+        ]);
+
+        $this->get(route('revista.politicas'))->assertOk()->assertDontSee('Política de acceso abierto');
+    }
+
     public function test_an_unpublished_policy_is_neither_listed_nor_reachable(): void
     {
         $revista = $this->revistaPublicada();

@@ -15,6 +15,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\RichEditor;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -56,7 +57,11 @@ class RevistaPoliticaResource extends Resource
                 ->helperText('Forma parte de la dirección pública. Cambiarlo rompe los enlaces ya compartidos.'),
             Textarea::make('resumen')->columnSpanFull()
                 ->helperText('Una línea. Es lo que se lee en la página índice, debajo del título.'),
-            RichEditor::make('contenido')->label('Texto de la política')->columnSpanFull(),
+            // Exigido solo al publicar: el comando deja las dieciséis en
+            // borrador sin texto, y esos borradores tienen que poder guardarse.
+            RichEditor::make('contenido')->label('Texto de la política')->columnSpanFull()
+                ->required(fn (Get $get): bool => $get('estado_editorial') === 'published')
+                ->helperText('Hace falta para publicar. Una política publicada sin texto cuenta como sección incumplida ante un evaluador de indexación.'),
             TextInput::make('orden')->numeric()->default(0),
             EditorialStatusSelect::make(),
         ]);
