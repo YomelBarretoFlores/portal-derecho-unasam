@@ -70,10 +70,13 @@
                             {{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($revista->presentacion) }}
                         </div>
                     @endif
+                    {{-- Sin «Formatos y plantillas»: la columna de la derecha ya
+                         lo lleva, y además con los documentos listados uno por
+                         uno. Dos botones iguales a la misma altura de pantalla
+                         obligan al lector a comprobar si van al mismo sitio. --}}
                     <div class="mt-8 flex flex-wrap gap-3">
                         <a href="{{ route('revista.normas') }}" wire:navigate.hover class="btn btn-primary">Normas para autores</a>
                         <a href="{{ route('revista.comite-editorial') }}" wire:navigate.hover class="btn btn-ghost">Comité editorial</a>
-                        <a href="{{ route('revista.formatos') }}" wire:navigate.hover class="btn btn-ghost">Formatos y plantillas</a>
                     </div>
                 </div>
 
