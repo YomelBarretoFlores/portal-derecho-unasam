@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Filament\Resources\RevistaEnvios\RevistaEnvioResource;
+use App\Models\Autor;
 use App\Models\Revista;
 use App\Models\RevistaEnvio;
 use App\Models\RevistaEnvioVersion;
@@ -18,6 +19,8 @@ use RuntimeException;
 
 class RevistaSubmissionService
 {
+    public function __construct(private readonly BitacoraDeEnvios $bitacora) {}
+
     public function available(): bool
     {
         return $this->unavailableReasons() === [];
@@ -152,8 +155,11 @@ class RevistaSubmissionService
         return true;
     }
 
-    /** @param array<string, mixed> $data @param array<string, UploadedFile> $files */
-    public function create(Revista $revista, array $data, array $files, ?string $ip): RevistaEnvio
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  array<string, UploadedFile>  $files
+     */
+    public function create(Revista $revista, array $data, array $files, ?string $ip, ?Autor $autor = null): RevistaEnvio
     {
         $disk = (string) config('submissions.disk');
         $codigo = $this->trackingCode();
@@ -170,18 +176,41 @@ class RevistaSubmissionService
                 );
             }
 
-            $envio = DB::transaction(fn (): RevistaEnvio => RevistaEnvio::query()->create([
-                ...$data,
-                'revista_id' => $revista->id,
-                'codigo_seguimiento' => $codigo,
-                'manuscrito_path' => $stored['manuscrito'],
-                'carta_path' => $stored['carta'],
-                'declaracion_path' => $stored['declaracion'],
-                'constancia_estilo_path' => $stored['constancia_estilo'],
-                'estado' => 'recibido',
-                'consentimiento_at' => now(),
-                'ip_hash' => $ip ? hash_hmac('sha256', $ip, (string) config('app.key')) : null,
-            ]));
+            $envio = DB::transaction(function () use ($data, $revista, $codigo, $stored, $ip, $autor): RevistaEnvio {
+                $envio = new RevistaEnvio([
+                    ...$data,
+                    'revista_id' => $revista->id,
+                    'codigo_seguimiento' => $codigo,
+                    'manuscrito_path' => $stored['manuscrito'],
+                    'carta_path' => $stored['carta'],
+                    'declaracion_path' => $stored['declaracion'],
+                    'constancia_estilo_path' => $stored['constancia_estilo'],
+                    'consentimiento_at' => now(),
+                    'ip_hash' => $ip ? hash_hmac('sha256', $ip, (string) config('app.key')) : null,
+                ]);
+
+                /*
+                 * El dueño se asigna aquí, por atributo, nunca dentro del array.
+                 *
+                 * «autor_id» está fuera del $fillable a propósito: $data viene
+                 * de la petición, y si fuera asignable en masa bastaría con
+                 * añadir un campo al formulario para meter un manuscrito en la
+                 * cuenta de otra persona. Asignarlo como propiedad salta esa
+                 * protección de forma explícita y deliberada, que es justo lo
+                 * que se quiere: el valor sale de la sesión, no del navegador.
+                 */
+                $envio->autor_id = $autor?->getKey();
+                $envio->estado = 'recibido';
+                $envio->save();
+
+                // La primera línea del expediente, dentro de la misma
+                // transacción: si el evento no se pudiera escribir, tampoco
+                // debería quedar el envío. Un manuscrito cuya bitácora no
+                // empieza por «recibido» tiene un agujero en el origen.
+                $this->bitacora->registrarRecepcion($envio);
+
+                return $envio;
+            });
 
             $this->notifyEditorialTeam($envio, false);
 
@@ -209,7 +238,15 @@ class RevistaSubmissionService
                 $locked = RevistaEnvio::query()->lockForUpdate()->findOrFail($envio->id);
                 $numero = ((int) $locked->versiones()->max('numero')) + 1;
                 $version = $locked->versiones()->create(['numero' => $numero, 'archivo_path' => $path, 'nota_autor' => $note, 'recibida_at' => now()]);
-                $locked->update(['estado' => 'correccion_recibida']);
+                $estadoAnterior = $locked->estado;
+                $locked->moverEstadoA('correccion_recibida');
+                $locked->save();
+
+                // Queda en la bitácora que la corrección llegó, con qué número
+                // de versión y qué dijo el autor al mandarla. Sin esto, el
+                // expediente daría un salto de «observado» a «aceptado» sin
+                // rastro de que el autor hizo su parte.
+                $this->bitacora->registrarCorreccionDelAutor($locked, $note, $numero, $estadoAnterior);
 
                 return $version;
             });

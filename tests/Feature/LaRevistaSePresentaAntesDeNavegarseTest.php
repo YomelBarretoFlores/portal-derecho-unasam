@@ -6,6 +6,7 @@ use App\Enums\EditorialStatus;
 use App\Models\Revista;
 use App\Models\RevistaAviso;
 use App\Models\RevistaDocumento;
+use App\Models\RevistaPolitica;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -93,7 +94,7 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
     {
         $revista = $this->revistaPublicada();
 
-        \App\Models\RevistaPolitica::query()->create([
+        RevistaPolitica::query()->create([
             'revista_id' => $revista->id, 'grupo' => 'acceso',
             'titulo' => 'Política de acceso abierto', 'slug' => 'politica-de-acceso-abierto',
             'resumen' => 'Condiciones de lectura y reutilización.',
@@ -123,7 +124,7 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
         // de texto, no una bandera— hacía que cada guardado de una política
         // publicada machacara su cuerpo con un 1. La política se veía en el
         // índice, con su título y su resumen, y al abrirla no había nada.
-        $politica = \App\Models\RevistaPolitica::query()->create([
+        $politica = RevistaPolitica::query()->create([
             'revista_id' => $revista->id, 'grupo' => 'etica',
             'titulo' => 'Directrices éticas', 'slug' => 'directrices-eticas',
             'resumen' => 'Normas de conducta.',
@@ -153,7 +154,7 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
         // Cinturón además de la validación del formulario: publicada pero sin
         // cuerpo no aparece ni se puede abrir. Una sección vacía cuenta como
         // incumplida ante un evaluador de indexación.
-        \App\Models\RevistaPolitica::query()->create([
+        RevistaPolitica::query()->create([
             'revista_id' => $revista->id, 'grupo' => 'acceso',
             'titulo' => 'Política de acceso abierto', 'slug' => 'acceso-abierto',
             'resumen' => 'Pendiente.', 'contenido' => null,
@@ -171,7 +172,7 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
         // redacte. Mientras no tengan texto no pueden asomar por el sitio: una
         // política vacía publicada cuenta como sección incumplida ante un
         // evaluador de indexación.
-        \App\Models\RevistaPolitica::query()->create([
+        RevistaPolitica::query()->create([
             'revista_id' => $revista->id, 'grupo' => 'etica',
             'titulo' => 'Directrices éticas', 'slug' => 'directrices-eticas',
             'resumen' => 'Pendiente de redacción.', 'contenido' => null,

@@ -8,6 +8,8 @@ use App\Models\RevistaAviso;
 use App\Models\RevistaDocumento;
 use App\Models\RevistaNumero;
 use App\Models\RevistaPolitica;
+use App\Services\AvisosAlAutorService;
+use App\Services\CuentasDeAutorService;
 use App\Services\PublicContentCache;
 use App\Services\RevistaService;
 use App\Services\RevistaSubmissionService;
@@ -125,9 +127,25 @@ class RevistaController extends Controller
         return $this->contentPage($revista, 'Indexación', 'contenido_indexacion', 'Derecho y Cultura es una revista científica digital de periodicidad semestral de la Universidad Nacional Santiago Antúnez de Mayolo.');
     }
 
+    /**
+     * Texto de respaldo de la declaración de privacidad.
+     *
+     * El anterior decía «no se recopilan datos personales mediante formularios
+     * públicos», y era falso desde antes de las cuentas: el formulario de envío
+     * pide documento de identidad, teléfono y afiliación. Con cuentas es
+     * indefendible, porque el registro enlaza a esta misma página como base
+     * legal del consentimiento que pide marcar.
+     *
+     * Este texto describe lo que el portal hace de verdad, pero NO es una
+     * declaración jurídica: la redacta y firma la Facultad. Por eso lo dice en
+     * voz alta, para que nadie lo dé por bueno sin revisarlo. Es además un
+     * respaldo: en cuanto el campo del panel tenga contenido, manda ese.
+     */
+    private const PRIVACIDAD_POR_DEFECTO = 'Derecho y Cultura protege la información de autores y colaboradores durante la gestión editorial. Los datos que se piden en el formulario de envío y, en su caso, al crear una cuenta de autor —nombre, documento de identidad, correo institucional, teléfono y afiliación— se tratan únicamente para gestionar el proceso editorial del manuscrito y no se ceden a terceros. Esta declaración debe ser revisada y aprobada por la Facultad antes de abrir el registro de autores.';
+
     public function privacidad(RevistaService $revista): View
     {
-        return $this->contentPage($revista, 'Declaración de privacidad', 'contenido_privacidad', 'Derecho y Cultura protege la información de autores y colaboradores durante la gestión editorial. Actualmente no se recopilan datos personales mediante formularios públicos.');
+        return $this->contentPage($revista, 'Declaración de privacidad', 'contenido_privacidad', self::PRIVACIDAD_POR_DEFECTO);
     }
 
     public function preservacion(RevistaService $revista): View
@@ -173,11 +191,39 @@ class RevistaController extends Controller
         return view('revista.contacto', ['revista' => $ficha, 'contactos' => $ficha->contactos()->publicos()->get()]);
     }
 
-    public function envios(RevistaService $revista, RevistaSubmissionService $submissions): View
+    public function envios(RevistaService $revista, RevistaSubmissionService $submissions, CuentasDeAutorService $cuentas, AvisosAlAutorService $avisos): View
     {
         $ficha = $this->ficha($revista);
 
-        return view('revista.envios', ['revista' => $ficha, 'lineas' => $ficha->lineasInvestigacion()->activas()->get(), 'submissionsEnabled' => $submissions->available()]);
+        /*
+         * La página sigue siendo pública aunque haga falta cuenta para enviar.
+         *
+         * Cerrar el GET detrás de la sesión dejaría a cualquiera que quiera
+         * saber cómo se publica en esta revista —y a los evaluadores de
+         * indexación, que miran justo esto— con una pantalla de acceso. Lo que
+         * cambia con la sesión es el formulario, no el acceso a la página.
+         */
+        /*
+         * «$autor» solo cuenta si las cuentas están disponibles, igual que en
+         * el POST.
+         *
+         * Antes esta línea no lo condicionaba y el POST sí, y esa asimetría
+         * dejaba un callejón sin salida: si se apagaban las cuentas —o el
+         * correo pasaba a «log», que también las cierra— con una sesión abierta,
+         * la página dibujaba la variante con sesión (sin los campos del autor)
+         * y el servidor seguía exigiéndolos. Siete errores imposibles de
+         * corregir, en cada intento, sin ninguna pista de qué hacer.
+         */
+        $conCuentas = $cuentas->available();
+
+        return view('revista.envios', [
+            'revista' => $ficha,
+            'lineas' => $ficha->lineasInvestigacion()->activas()->get(),
+            'submissionsEnabled' => $submissions->available(),
+            'conCuentas' => $conCuentas,
+            'autor' => $conCuentas ? auth('autor')->user() : null,
+            'avisaPorCorreo' => $avisos->avisaAlAutor(),
+        ]);
     }
 
     public function normas(RevistaService $revista): View

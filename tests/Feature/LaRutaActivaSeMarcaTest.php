@@ -2,7 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Enums\EditorialStatus;
+use App\Models\Revista;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -32,7 +35,7 @@ class LaRutaActivaSeMarcaTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('paginasConGrupo')]
+    #[DataProvider('paginasConGrupo')]
     public function test_the_current_page_is_marked_in_its_group_and_in_its_menu_entry(string $ruta, string $entrada): void
     {
         $html = $this->get(route($ruta))->assertOk()->getContent();
@@ -55,7 +58,7 @@ class LaRutaActivaSeMarcaTest extends TestCase
     {
         // La revista son quince páginas. Comparando solo la URL exacta, el
         // enlace se apagaba en cuanto se entraba en cualquiera de sus secciones.
-        \App\Models\Revista::query()->create([
+        Revista::query()->create([
             'nombre' => 'Derecho y Cultura',
             'nombre_corto' => 'Derecho y Cultura',
             'presentacion' => '<p>Presentación.</p>',
@@ -70,7 +73,7 @@ class LaRutaActivaSeMarcaTest extends TestCase
             'periodicidad' => 'Semestral',
             'contacto_email' => 'revista@unasam.edu.pe',
             'contenido_sobre' => '<p>Sobre la revista.</p>',
-            'estado_editorial' => \App\Enums\EditorialStatus::Published->value,
+            'estado_editorial' => EditorialStatus::Published->value,
         ]);
 
         $html = $this->get(route('revista.sobre'))->assertOk()->getContent();

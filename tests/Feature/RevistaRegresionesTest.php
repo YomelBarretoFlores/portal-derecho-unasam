@@ -50,7 +50,8 @@ class RevistaRegresionesTest extends TestCase
     {
         $envio = $this->submission();
 
-        $envio->update(['estado' => 'observado']);
+        $envio->moverEstadoA('observado');
+        $envio->save();
         $this->postCorrection($envio)->assertRedirect(route('revista.envios'));
         $this->assertSame('correccion_recibida', $envio->refresh()->estado);
         $this->assertCount(1, $envio->versiones);
@@ -61,7 +62,8 @@ class RevistaRegresionesTest extends TestCase
         $envio = $this->submission();
 
         foreach (['rechazado', 'aceptado', 'publicado', 'recibido'] as $estado) {
-            $envio->update(['estado' => $estado]);
+            $envio->moverEstadoA($estado);
+            $envio->save();
 
             $this->postCorrection($envio)
                 ->assertRedirect()
@@ -75,7 +77,8 @@ class RevistaRegresionesTest extends TestCase
     public function test_correction_errors_use_their_own_error_bag(): void
     {
         $envio = $this->submission();
-        $envio->update(['estado' => 'observado']);
+        $envio->moverEstadoA('observado');
+        $envio->save();
 
         // Correo que no coincide: el error pertenece al formulario de corrección,
         // no al de envío de manuscritos.

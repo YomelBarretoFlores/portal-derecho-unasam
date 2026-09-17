@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\Navegacion;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route as RutaLaravel;
 use Illuminate\Support\Facades\Route;
@@ -67,7 +68,7 @@ class NavegacionTest extends TestCase
      */
     public function test_the_footer_map_lists_every_navigable_page(): void
     {
-        $pie = \App\Support\Navegacion::enlaces();
+        $pie = Navegacion::enlaces();
         $urls = collect($pie)->flatten(1)->pluck(1)->all();
 
         $fuera = collect($this->paginasNavegables())

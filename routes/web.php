@@ -8,6 +8,12 @@ use App\Http\Controllers\EstadisticaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PreviewController;
+use App\Http\Controllers\Revista\Autor\AccesoController;
+use App\Http\Controllers\Revista\Autor\MisEnviosController;
+use App\Http\Controllers\Revista\Autor\PerfilController;
+use App\Http\Controllers\Revista\Autor\RecuperacionController;
+use App\Http\Controllers\Revista\Autor\RegistroController;
+use App\Http\Controllers\Revista\Autor\VerificacionController;
 use App\Http\Controllers\RevistaController;
 use App\Http\Controllers\RevistaSubmissionController;
 use App\Http\Controllers\SitemapController;
@@ -64,6 +70,69 @@ Route::get('/revista/declaracion-privacidad', [RevistaController::class, 'privac
 Route::get('/revista/preservacion-digital', [RevistaController::class, 'preservacion'])->name('revista.preservacion');
 Route::get('/revista/formatos-y-plantillas', [RevistaController::class, 'formatos'])->name('revista.formatos');
 Route::get('/revista/normas-para-autores', [RevistaController::class, 'normas'])->name('revista.normas');
+
+/*
+ * Cuentas de autor.
+ *
+ * Van bajo /revista y con nombres «revista.autor.*» por dos motivos concretos:
+ * el tema granate del micrositio se activa con routeIs('revista*'), y la barra
+ * de la revista deja fuera lo que lleva «.autor.» igual que lo que lleva
+ * «.admin.» —son accesos, no secciones—.
+ *
+ * Y tienen que declararse ANTES que revista/{numero:slug}, que está más abajo:
+ * si no, /revista/acceso se interpretaría como el slug de un número.
+ *
+ * El «throttle» por IP es una red gruesa. La fina —por correo y por IP, que es
+ * la que frena el rociado de contraseñas— la ponen los propios controladores.
+ */
+Route::prefix('revista')->name('revista.autor.')->group(function (): void {
+    Route::get('/acceso', [AccesoController::class, 'create'])->name('acceso');
+    Route::post('/acceso', [AccesoController::class, 'store'])->middleware('throttle:20,10')->name('acceso.entrar');
+    Route::post('/salir', [AccesoController::class, 'destroy'])->name('salir');
+
+    Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
+    Route::post('/registro', [RegistroController::class, 'store'])->middleware('throttle:10,60')->name('registro.crear');
+    Route::get('/registro/confirmacion', [RegistroController::class, 'hecho'])->name('registro.hecho');
+
+    Route::get('/verificar-correo/{id}/{hash}', [VerificacionController::class, 'verificar'])
+        ->middleware('signed')->name('verificar');
+    Route::get('/reenviar-verificacion', [VerificacionController::class, 'crearReenvio'])->name('reenviar');
+    Route::post('/reenviar-verificacion', [VerificacionController::class, 'reenviar'])->middleware('throttle:10,60')->name('reenviar.enviar');
+
+    Route::get('/recuperar', [RecuperacionController::class, 'crear'])->name('recuperar');
+    Route::post('/recuperar', [RecuperacionController::class, 'enviar'])->middleware('throttle:10,60')->name('recuperar.enviar');
+    Route::get('/restablecer/{token}', [RecuperacionController::class, 'editar'])->name('restablecer');
+    Route::post('/restablecer', [RecuperacionController::class, 'guardar'])->middleware('throttle:10,60')->name('restablecer.guardar');
+
+    /*
+     * Con sesión de autor. El orden importa: «auth:autor» llama a
+     * shouldUse('autor'), y solo a partir de ahí «verified» —que pregunta por
+     * el usuario del guard por defecto— mira al autor y no al panel.
+     *
+     * «auth.session» va DESPUÉS de «auth:autor» por el mismo motivo: guarda el
+     * hash de la contraseña en la sesión y lo compara en cada petición, bajo
+     * una clave que depende del guard por defecto. Es lo que hace que cambiar o
+     * restablecer la contraseña eche a las demás sesiones —sin él, la víctima
+     * de un robo de sesión restablece su contraseña y el intruso sigue dentro—.
+     *
+     * A «verified» se le nombra la ruta de destino: sin argumento busca una
+     * llamada «verification.notice», que este proyecto no define, y un autor sin
+     * confirmar se llevaría una excepción de ruta inexistente en vez de una
+     * pantalla que le explique qué hacer.
+     */
+    Route::middleware(['auth:autor', 'auth.session', 'verified:revista.autor.reenviar'])->group(function (): void {
+        Route::get('/mi-perfil', [PerfilController::class, 'edit'])->name('perfil');
+        Route::post('/mi-perfil', [PerfilController::class, 'update'])->name('perfil.guardar');
+        Route::post('/mi-perfil/contrasena', [PerfilController::class, 'contrasena'])->name('perfil.contrasena');
+
+        Route::get('/mis-envios', [MisEnviosController::class, 'index'])->name('mis-envios');
+        Route::get('/mis-envios/{codigo}', [MisEnviosController::class, 'show'])->name('envio');
+        Route::get('/mis-envios/{codigo}/archivo/{tipo}', [MisEnviosController::class, 'archivo'])->name('envio.archivo');
+        Route::post('/mis-envios/{codigo}/correccion', [MisEnviosController::class, 'correccion'])
+            ->middleware('throttle:5,60')->name('envio.correccion');
+    });
+});
+
 Route::middleware('auth')->prefix('admin/revista-envios')->name('revista.envios.admin.')->group(function (): void {
     Route::get('/{envio}/archivos/{type}', [RevistaSubmissionController::class, 'download'])->name('download');
     Route::get('/{envio}/versiones/{version}', [RevistaSubmissionController::class, 'downloadVersion'])->name('version');

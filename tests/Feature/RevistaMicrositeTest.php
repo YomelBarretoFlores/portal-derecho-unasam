@@ -33,7 +33,19 @@ class RevistaMicrositeTest extends TestCase
         $this->get(route('revista.politicas'))->assertOk()->assertSee('revisión por pares doble ciego');
         $this->get(route('revista.avisos'))->assertOk()->assertSee('Sin avisos vigentes');
         $this->get(route('revista.indexacion'))->assertOk()->assertSee('revista científica digital de periodicidad semestral')->assertDontSee('ISSN en línea en proceso');
-        $this->get(route('revista.privacidad'))->assertOk()->assertSee('no se recopilan datos personales mediante formularios públicos');
+        /*
+         * La página de privacidad ya no puede afirmar que no se recogen datos
+         * personales: el formulario de envío pide documento de identidad,
+         * teléfono y afiliación, y el registro de autores crea una cuenta con
+         * todo eso. Era falso desde antes de las cuentas; con ellas, además, el
+         * registro enlaza a esta página como base legal de un consentimiento
+         * que el visitante tiene que marcar.
+         *
+         * Lo que se comprueba ahora es lo contrario: que la página siga en pie
+         * y NO contenga la frase falsa.
+         */
+        $this->get(route('revista.privacidad'))->assertOk()
+            ->assertDontSee('no se recopilan datos personales mediante formularios públicos');
         $this->get(route('revista.normas'))->assertOk()->assertSee('Garamond 12')->assertSee('normas-publicacion-v1.pdf');
         $this->get(route('revista.envios'))->assertOk()->assertSee('Actual')->assertSee('Acerca de')->assertSee('Recepción en línea cerrada');
     }
@@ -100,7 +112,8 @@ class RevistaMicrositeTest extends TestCase
 
         // Las correcciones solo proceden cuando el equipo editorial ha observado
         // el manuscrito; antes de eso el envío no está en fase de corrección.
-        $envio->update(['estado' => 'observado']);
+        $envio->moverEstadoA('observado');
+        $envio->save();
 
         $this->post(route('revista.envios.correction'), [
             'codigo_seguimiento' => strtolower($envio->codigo_seguimiento),
@@ -238,7 +251,7 @@ class RevistaMicrositeTest extends TestCase
             // pasó al panel, así que ahora es dato del caso, no del código.
             'normas_ficha' => ['Formato' => 'A4 · Garamond 12 · interlineado 1.5'],
             'contenido_politicas' => '<p>Derecho y Cultura recibe trabajos originales vinculados al Derecho y la Antropología Jurídica. Los manuscritos se someten a verificación editorial y revisión por pares doble ciego de acuerdo con las normas para autores.</p>',
-            'contenido_indexacion' => '<p>Derecho y Cultura es una revista científica digital de periodicidad semestral de la Universidad Nacional Santiago Antúnez de Mayolo.</p>', 'contenido_privacidad' => '<p>Derecho y Cultura protege la información de autores y colaboradores durante la gestión editorial. Actualmente no se recopilan datos personales mediante formularios públicos.</p>',
+            'contenido_indexacion' => '<p>Derecho y Cultura es una revista científica digital de periodicidad semestral de la Universidad Nacional Santiago Antúnez de Mayolo.</p>', 'contenido_privacidad' => '<p>Derecho y Cultura protege la información de autores y colaboradores durante la gestión editorial. Los datos que se piden se tratan únicamente para gestionar el proceso editorial.</p>',
             'estado_editorial' => EditorialStatus::Published->value,
         ]);
     }

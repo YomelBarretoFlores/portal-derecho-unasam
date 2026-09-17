@@ -46,11 +46,48 @@
         ],
     ];
 
+    /*
+     * La cuenta entra en «Envíos», que es el racimo del «cómo publico», y
+     * cambia de rótulo según haya sesión o no. Solo aparece si las cuentas
+     * están disponibles: mientras el servidor no mande correos, ofrecer
+     * «Entrar» llevaría a un 503.
+     *
+     * No es una sección de la revista sino un acceso, igual que las descargas
+     * del panel: por eso LaBarraDeLaRevistaNoPierdeSeccionesTest deja fuera las
+     * rutas «.autor.» y el recuento de cinco entradas de la barra no cambia.
+     */
+    if (app(\App\Services\CuentasDeAutorService::class)->available()) {
+        $grupos['Envíos'][] = auth('autor')->check()
+            ? ['revista.autor.mis-envios', 'Mis envíos']
+            : ['revista.autor.acceso', 'Entrar o crear cuenta'];
+    }
+
     $todos = collect($sueltos)->merge(collect($grupos)->flatten(1));
 
-    // Rótulo de la sección en curso: en móvil el disparador tiene que decir
-    // dónde está el lector, porque la lista completa va plegada.
-    $seccionActual = $todos->first(fn (array $i): bool => request()->routeIs($i[0]))[1] ?? 'Presentación';
+    /*
+     * Rótulo de la sección en curso: en móvil el disparador tiene que decir
+     * dónde está el lector, porque la lista completa va plegada.
+     *
+     * Las pantallas de cuenta necesitan su propio mapa. No están en la lista de
+     * secciones —son accesos, no secciones— así que ninguna coincidía y la
+     * barra decía «Presentación» en casi todas ellas: el lector estaba en
+     * «Recuperar contraseña» y el menú le aseguraba que estaba en otra página.
+     */
+    $rotulosDeCuenta = [
+        'revista.autor.acceso' => 'Entrar',
+        'revista.autor.registro' => 'Crear cuenta',
+        'revista.autor.registro.hecho' => 'Confirma tu correo',
+        'revista.autor.reenviar' => 'Reenviar confirmación',
+        'revista.autor.recuperar' => 'Recuperar contraseña',
+        'revista.autor.restablecer' => 'Contraseña nueva',
+        'revista.autor.perfil' => 'Mi perfil',
+        'revista.autor.mis-envios' => 'Mis envíos',
+        'revista.autor.envio' => 'Mis envíos',
+    ];
+
+    $seccionActual = $todos->first(fn (array $i): bool => request()->routeIs($i[0]))[1]
+        ?? collect($rotulosDeCuenta)->first(fn (string $rotulo, string $ruta): bool => request()->routeIs($ruta))
+        ?? 'Presentación';
 @endphp
 
 {{-- Pegajosa y enganchada al menú del sitio: «--alto-barra» lo publica el
@@ -71,36 +108,28 @@
                 :aria-expanded="abierto" aria-controls="revista-secciones"
                 class="flex w-full items-center justify-between gap-3 px-6 py-3 text-left text-sm font-medium text-granate-800">
             <span class="min-w-0">
-                <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-500">Secciones de la revista</span>
+                <span class="eyebrow block text-stone-600">Secciones de la revista</span>
                 <span class="block truncate">{{ $seccionActual }}</span>
             </span>
-            <x-ui-icon name="chevron-down" class="h-4 w-4 shrink-0 text-stone-500 transition" ::class="abierto && 'rotate-180'" />
+            <x-ui-icon name="chevron-down" class="h-4 w-4 shrink-0 text-stone-600 transition" ::class="abierto && 'rotate-180'" />
         </button>
 
         <div id="revista-secciones" x-show="abierto" x-cloak
-             class="border-t border-stone-200 bg-paper-deep px-6 py-3">
+             class="space-y-0.5 border-t border-stone-200 bg-paper-deep px-6 py-3">
             @foreach ($sueltos as [$routeName, $label])
                 <a href="{{ route($routeName) }}" wire:navigate.hover @click="abierto = false"
                    @if (request()->routeIs($routeName)) aria-current="page" @endif
-                   @class([
-                       'block border-l-2 py-2 pl-3 text-sm transition-colors',
-                       'border-granate-800 font-medium text-granate-800' => request()->routeIs($routeName),
-                       'border-transparent text-stone-600 hover:text-granate-800' => ! request()->routeIs($routeName),
-                   ])>{{ $label }}</a>
+                   @class(['enlace-movil', 'esta-activo' => request()->routeIs($routeName)])>{{ $label }}</a>
             @endforeach
 
             @foreach ($grupos as $titulo => $items)
-                <p class="mt-3 border-t border-stone-200 pt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-500">
+                <p class="eyebrow mt-3 border-t border-stone-200 pt-3 text-stone-600">
                     {{ $titulo }}
                 </p>
                 @foreach ($items as [$routeName, $label])
                     <a href="{{ route($routeName) }}" wire:navigate.hover @click="abierto = false"
                        @if (request()->routeIs($routeName)) aria-current="page" @endif
-                       @class([
-                           'block border-l-2 py-2 pl-3 text-sm transition-colors',
-                           'border-granate-800 font-medium text-granate-800' => request()->routeIs($routeName),
-                           'border-transparent text-stone-600 hover:text-granate-800' => ! request()->routeIs($routeName),
-                       ])>{{ $label }}</a>
+                       @class(['opcion-movil', 'esta-activo' => request()->routeIs($routeName)])>{{ $label }}</a>
                 @endforeach
             @endforeach
         </div>
