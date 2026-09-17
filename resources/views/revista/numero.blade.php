@@ -20,11 +20,12 @@
          que poder volver a cualquier sección sin subir del todo. --}}
     @include('revista.partials.nav')
 
-    <section class="border-b border-stone-200 bg-paper-deep">
-        <div class="mx-auto max-w-7xl px-6 py-16">
-            <a href="{{ route('revista') }}" wire:navigate.hover class="inline-flex items-center gap-2 text-sm font-semibold text-granate-700"><x-ui-icon name="arrow-left" /> Todos los números</a>
-            <p class="mt-8 text-xs font-semibold uppercase tracking-widest text-granate-700">Vol. {{ $numero->volumen }} · Núm. {{ $numero->numero }}</p>
-            <h1 class="mt-3 max-w-4xl text-4xl leading-tight md:text-6xl">{{ $numero->titulo }}</h1>
+    <section class="relative overflow-hidden border-b border-stone-200 bg-paper-deep">
+        <div class="aurora -top-28 right-[-5rem] h-[24rem] w-[24rem] aurora-granate" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-7xl px-6 py-16">
+            <a href="{{ route('revista') }}" wire:navigate.hover class="link-arrow inline-flex items-center gap-2 text-sm font-semibold" style="color: var(--acento)"><x-ui-icon name="arrow-left" /> Todos los números</a>
+            <p class="eyebrow mt-8">Vol. {{ $numero->volumen }} · Núm. {{ $numero->numero }}</p>
+            <h1 class="reveal mt-3 max-w-4xl text-4xl leading-tight md:text-6xl">{{ $numero->titulo }}</h1>
             @if ($numero->descripcion)<p class="mt-5 max-w-2xl text-lg leading-relaxed text-stone-600">{{ $numero->descripcion }}</p>@endif
             <div class="mt-6 flex flex-wrap gap-4 text-sm text-stone-500">
                 @if($numero->fecha_publicacion)<time>{{ $numero->fecha_publicacion->translatedFormat('F Y') }}</time>@endif
@@ -35,8 +36,8 @@
 
     <section class="mx-auto max-w-7xl px-6 py-16">
         <form method="get" class="grid gap-3 md:grid-cols-[1fr_16rem_auto]" role="search">
-            <input name="q" value="{{ $q }}" type="search" aria-label="Buscar artículo" placeholder="Título o resumen…" class="border border-stone-300 px-4 py-3 text-sm">
-            <select name="categoria" aria-label="Categoría" class="border border-stone-300 px-4 py-3 text-sm">
+            <input name="q" value="{{ $q }}" type="search" aria-label="Buscar artículo" placeholder="Título o resumen…" class="campo text-sm">
+            <select name="categoria" aria-label="Categoría" class="campo text-sm">
                 <option value="">Todas las categorías</option>
                 @foreach ($categorias as $item)<option value="{{ $item }}" @selected($categoria === $item)>{{ $item }}</option>@endforeach
             </select>

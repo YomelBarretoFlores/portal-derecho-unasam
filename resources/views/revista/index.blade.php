@@ -48,7 +48,7 @@
         @if ($revista)
             <div class="grid gap-12 border-b border-stone-200 pb-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20">
                 <div>
-                    <div class="flex items-center gap-4">
+                    <div class="reveal flex items-center gap-4">
                         {{-- El logo sale del panel. Antes era un archivo fijo del
                              repositorio, así que el campo «Logo» de la ficha de la
                              revista existía y no servía para nada: se podía subir
@@ -80,7 +80,7 @@
                     </div>
                 </div>
 
-                <aside class="border-t-2 border-granate-800 bg-paper-deep p-6" aria-label="Ficha institucional de la revista">
+                <aside class="reveal baldosa baldosa-papel p-7" aria-label="Ficha institucional de la revista">
                     <p class="eyebrow">Ficha institucional</p>
                     <dl class="mt-5 space-y-5 text-sm">
                         <div>
@@ -94,7 +94,7 @@
                         </div>
                         <div>
                             <dt class="font-semibold text-navy-900">Contacto editorial</dt>
-                            <dd class="mt-1"><a class="text-granate-700 underline underline-offset-4" href="mailto:{{ $revista->contacto_email }}">{{ $revista->contacto_email }}</a></dd>
+                            <dd class="mt-1"><a class="enlace-acento" href="mailto:{{ $revista->contacto_email }}">{{ $revista->contacto_email }}</a></dd>
                         </div>
                         @if($revista->issn)<div>
                             <dt class="font-semibold text-navy-900">ISSN en línea</dt>
@@ -144,7 +144,7 @@
                 </div>
                 <form method="get" class="flex w-full max-w-xl gap-3" role="search">
                     <label class="sr-only" for="q-revista">Buscar número</label>
-                    <input id="q-revista" name="q" value="{{ $q }}" type="search" placeholder="Buscar por título…" class="min-w-0 flex-1 border border-stone-300 px-4 py-3 text-sm focus:border-granate-700">
+                    <input id="q-revista" name="q" value="{{ $q }}" type="search" placeholder="Buscar por título…" class="campo min-w-0 flex-1 text-sm">
                     <button class="btn btn-primary" type="submit">Buscar</button>
                 </form>
             </div>

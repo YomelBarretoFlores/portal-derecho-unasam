@@ -9,13 +9,13 @@
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
         <div>
             <a href="{{ route('revista.politicas') }}" wire:navigate.hover
-               class="link-arrow inline-flex items-center gap-2 text-sm font-semibold text-granate-700">
+               class="link-arrow inline-flex items-center gap-2 text-sm font-semibold" style="color: var(--acento)">
                 <x-ui-icon name="arrow-left" /> Todas las políticas
             </a>
 
-            <p class="eyebrow mt-8">{{ $politica->nombre_grupo }}</p>
+            <p class="eyebrow reveal mt-8">{{ $politica->nombre_grupo }}</p>
 
-            <div class="prose-editorial mt-6 max-w-3xl">
+            <div class="prose-editorial reveal mt-6 max-w-3xl" data-reveal-delay="0.06">
                 {{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($politica->contenido) }}
             </div>
         </div>
@@ -25,7 +25,7 @@
         @if ($hermanas->isNotEmpty())
             <aside class="lg:sticky lg:top-[calc(var(--alto-barra,4rem)_+_5rem)] lg:self-start"
                    aria-label="Otras políticas de {{ $politica->nombre_grupo }}">
-                <div class="tarjeta p-7">
+                <div class="reveal tarjeta p-7">
                     <p class="chip">{{ $politica->nombre_grupo }}</p>
                     <ul class="mt-5 space-y-px">
                         @foreach ($hermanas as $hermana)
