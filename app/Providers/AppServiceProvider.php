@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Acceso;
 use App\Models\AreaLaboral;
 use App\Models\Articulo;
+use App\Models\Autor;
 use App\Models\BlogPost;
 use App\Models\Competencia;
 use App\Models\Comunicado;
@@ -22,6 +23,7 @@ use App\Models\RevistaAviso;
 use App\Models\RevistaContacto;
 use App\Models\RevistaDocumento;
 use App\Models\RevistaEnvio;
+use App\Models\RevistaEnvioEvento;
 use App\Models\RevistaEnvioVersion;
 use App\Models\RevistaLineaInvestigacion;
 use App\Models\RevistaMiembro;
@@ -29,8 +31,10 @@ use App\Models\RevistaNumero;
 use App\Models\RevistaPolitica;
 use App\Models\Setting;
 use App\Models\User;
+use App\Policies\AutorPolicy;
 use App\Policies\ContentAuditPolicy;
 use App\Policies\ContentPolicy;
+use App\Policies\RevistaEnvioEventoPolicy;
 use App\Policies\UserPolicy;
 use App\Support\LimiteDeCargaTemporal;
 use App\Support\ProxiesDeConfianza;
@@ -94,6 +98,8 @@ class AppServiceProvider extends ServiceProvider
             Gate::policy($model, ContentPolicy::class);
         }
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Autor::class, AutorPolicy::class);
+        Gate::policy(RevistaEnvioEvento::class, RevistaEnvioEventoPolicy::class);
         Gate::policy(ContentAudit::class, ContentAuditPolicy::class);
 
         // Comparte los ajustes globales (footer, SEO, contacto, lema) con el layout,
@@ -121,6 +127,20 @@ class AppServiceProvider extends ServiceProvider
         Setting::deleted($invalidar);
         $this->registrarAuditoria(Setting::class);
         $this->registrarAuditoria(User::class);
+        /*
+         * Las cuentas de autor también.
+         *
+         * Lo que de verdad importa aquí es el BORRADO: una cuenta guarda
+         * documento de identidad y teléfono, y la Ley 29733 reconoce el derecho
+         * a que se supriman. Atender esa solicitud sin dejar constancia de
+         * quién la atendió y cuándo es justo al revés de como debe ser. La
+         * contraseña y el token de recuerdo ya están en la lista de exclusión,
+         * y el documento y el teléfono también.
+         *
+         * En los cambios que hace el propio autor desde el portal, «user_id»
+         * queda nulo: no hay ningún usuario del panel detrás, y eso es correcto.
+         */
+        $this->registrarAuditoria(Autor::class);
         // Los metadatos y nombres de archivos no se copian al historial de auditoría.
         $this->registrarAuditoria(RevistaEnvio::class);
         $this->registrarAuditoria(RevistaEnvioVersion::class);
@@ -160,7 +180,23 @@ class AppServiceProvider extends ServiceProvider
             $oldValues = array_diff_key($oldValues, array_flip($excluded));
 
             ContentAudit::query()->create([
-                'user_id' => auth()->id(),
+                /*
+                 * El guard, explícito. Nunca auth()->id() a secas.
+                 *
+                 * content_audits.user_id apunta con clave foránea a «users».
+                 * El middleware auth:autor llama a shouldUse('autor'), así que
+                 * a partir de ahí auth()->id() devuelve el id del AUTOR: en
+                 * cuanto un autor suba una corrección, este INSERT intentaría
+                 * meter un id de «autores» en una columna que exige «users».
+                 * O revienta con error de clave foránea —un 500 en una acción
+                 * legítima— o, si por casualidad ese id existe en «users»,
+                 * escribe una entrada de auditoría falsa a nombre de un editor
+                 * real. Lo segundo es peor, porque no se nota.
+                 *
+                 * Las acciones del autor se registran en su propia bitácora
+                 * (revista_envio_eventos), que sí sabe distinguir quién actúa.
+                 */
+                'user_id' => auth('web')->id(),
                 'auditable_type' => $record::class,
                 'auditable_id' => $record->getKey(),
                 'event' => $event,

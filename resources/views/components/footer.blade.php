@@ -32,7 +32,14 @@
                      de más. El PNG que hacía de respaldo dejó de referenciarse hace
                      tiempo y se retira del repositorio (pesaba 1 MB). --}}
                 <img src="{{ asset('img/logo-derecho.webp') }}" alt="FDCCPP" loading="lazy" decoding="async" class="h-12 w-auto">
-                <h3 class="mt-5 text-lg font-semibold text-white">{{ $ajustes['footer_marca'] }}</h3>
+                {{-- h2 y no h3: el pie es una sección hermana del contenido, no
+                     una subsección suya. Con h3 dejaba un salto de h1 a h3 en toda
+                     página cuyo contenido no llegara a poner ningún h2 —las
+                     pantallas de cuenta, por ejemplo—, y quien navega con lector
+                     de pantalla pierde la estructura. Bajarlo no crea saltos
+                     nuevos en ninguna página: volver a un nivel anterior sí es
+                     válido. El tamaño lo dan las clases, no la etiqueta. --}}
+                <h2 class="mt-5 text-lg font-semibold text-white">{{ $ajustes['footer_marca'] }}</h2>
                 <p class="mt-2 max-w-xs text-sm leading-relaxed text-white/55">
                     {{ $ajustes['footer_descripcion'] }}
                 </p>
@@ -65,7 +72,7 @@
             @foreach ($mapa as $titulo => $enlaces)
                 <nav aria-label="{{ $titulo }}">
                     <div class="accent-line mb-3"></div>
-                    <h4 class="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{{ $titulo }}</h4>
+                    <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{{ $titulo }}</h3>
                     <ul class="mt-4 space-y-2.5 text-sm text-white/60">
                         @foreach ($enlaces as [$texto, $url])
                             <li><a href="{{ $url }}" wire:navigate.hover class="transition hover:text-white">{{ $texto }}</a></li>

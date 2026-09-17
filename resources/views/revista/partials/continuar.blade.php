@@ -20,7 +20,12 @@
         ['revista.normas', 'Normas para autores', 'Requisitos de presentación y evaluación.'],
         ['revista.politicas', 'Políticas editoriales', 'Criterios de aceptación y proceso editorial.'],
         ['revista.formatos', 'Formatos y plantillas', 'Documentos editables para presentar un manuscrito.'],
-        ['revista.envios', 'Envíos', 'Presentar un manuscrito sin crear una cuenta.'],
+        // La misma frase que se corrigió en la cabecera de Envíos, que aquí se
+        // había quedado atrás: con las cuentas activadas, prometer «sin crear
+        // una cuenta» es exactamente lo contrario de lo que ocurre.
+        ['revista.envios', 'Envíos', app(\App\Services\CuentasDeAutorService::class)->available()
+            ? 'Presentar un manuscrito con tu cuenta de autor.'
+            : 'Presentar un manuscrito sin crear una cuenta.'],
     ])->reject(fn (array $s): bool => request()->routeIs($s[0]))->take(3);
 @endphp
 
