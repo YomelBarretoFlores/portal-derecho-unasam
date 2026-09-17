@@ -15,7 +15,12 @@
      * Todo lo que se pinta aquí sale del panel. Si no hay logo, no se inventa
      * uno; si no hay ISSN, no se escribe «en trámite».
      */
-    $revista ??= once(fn () => app(\App\Services\RevistaService::class)->revistaPublica());
+        /* Se resuelve en cada pintado, sin once(): once() memoriza para toda la
+       vida del proceso, no para la petición. En producción cada petición es un
+       proceso nuevo y no se nota, pero en la suite —y en cualquier servidor
+       persistente— la cabecera acababa enseñando la ficha de una petición
+       anterior. Es una consulta, y esta cabecera se pinta una vez por página. */
+    $revista ??= app(\App\Services\RevistaService::class)->revistaPublica();
 
     $breadcrumbSchema = [
         '@context' => 'https://schema.org',

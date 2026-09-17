@@ -20,7 +20,12 @@
        Para PINTAR da igual —ambos responden a nombre_corto y presentacion—,
        pero para CONSULTAR hace falta el modelo: un stdClass no tiene id ni
        relaciones. De ahí las dos variables. */
-    $ficha = once(fn () => app(\App\Services\RevistaService::class)->revistaPublica());
+        /* Se resuelve en cada pintado, sin once(): once() memoriza para toda la
+       vida del proceso, no para la petición. En producción cada petición es un
+       proceso nuevo y no se nota, pero en la suite —y en cualquier servidor
+       persistente— la cabecera acababa enseñando la ficha de una petición
+       anterior. Es una consulta, y esta cabecera se pinta una vez por página. */
+    $ficha = app(\App\Services\RevistaService::class)->revistaPublica();
     $revista ??= $ficha;
 
     $resumen = $revista?->presentacion

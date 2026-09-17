@@ -234,6 +234,9 @@ class RevistaMicrositeTest extends TestCase
             'presentacion' => '<p>Presentación.</p>', 'unidad_responsable' => 'Unidad de Investigación', 'resolucion_numero' => '063-2026',
             'resolucion_fecha' => '2026-07-06', 'resolucion_resumen' => 'Creación aprobada.', 'periodicidad' => 'Semestral',
             'contacto_email' => 'revista@unasam.edu.pe', 'normas_publicacion' => '<p>Normas oficiales.</p>',
+            // La ficha rápida de normas dejó de estar escrita en la plantilla y
+            // pasó al panel, así que ahora es dato del caso, no del código.
+            'normas_ficha' => ['Formato' => 'A4 · Garamond 12 · interlineado 1.5'],
             'contenido_politicas' => '<p>Derecho y Cultura recibe trabajos originales vinculados al Derecho y la Antropología Jurídica. Los manuscritos se someten a verificación editorial y revisión por pares doble ciego de acuerdo con las normas para autores.</p>',
             'contenido_indexacion' => '<p>Derecho y Cultura es una revista científica digital de periodicidad semestral de la Universidad Nacional Santiago Antúnez de Mayolo.</p>', 'contenido_privacidad' => '<p>Derecho y Cultura protege la información de autores y colaboradores durante la gestión editorial. Actualmente no se recopilan datos personales mediante formularios públicos.</p>',
             'estado_editorial' => EditorialStatus::Published->value,

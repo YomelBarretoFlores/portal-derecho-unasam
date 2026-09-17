@@ -37,7 +37,7 @@ class Revista extends Model implements HasMedia
         'nombre', 'nombre_corto', 'presentacion', 'enfoque_alcance', 'unidad_responsable',
         'resolucion_numero', 'resolucion_fecha', 'resolucion_resumen',
         'periodicidad', 'modalidad', 'idiomas', 'tipos_contribucion',
-        'sistema_arbitraje', 'norma_citacion', 'normas_publicacion',
+        'sistema_arbitraje', 'norma_citacion', 'normas_publicacion', 'normas_ficha',
         'issn', 'contacto_email', 'activo', 'publicado',
         'contenido_politicas', 'contenido_sobre', 'contenido_indexacion',
         'contenido_privacidad', 'contenido_preservacion', 'introduccion_envios',
@@ -49,6 +49,7 @@ class Revista extends Model implements HasMedia
     protected $casts = [
         'resolucion_fecha' => 'date',
         'idiomas' => 'array',
+        'normas_ficha' => 'array',
         'tipos_contribucion' => 'array',
         'activo' => 'boolean',
         'publicado' => 'boolean',

@@ -14,6 +14,7 @@ use App\Services\RevistaSubmissionService;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
@@ -74,6 +75,22 @@ class RevistaResource extends Resource
                     TextInput::make('sistema_arbitraje')->label('Sistema de arbitraje'),
                     TextInput::make('norma_citacion')->label('Norma de citación'),
                     RichEditor::make('normas_publicacion')->label('Normas para autores')->columnSpanFull(),
+
+                    // La ficha rápida que encabeza la página de normas. Estaba
+                    // escrita en la plantilla, así que el equipo editorial no
+                    // podía cambiar ni el tamaño de página ni el límite del
+                    // resumen. El arbitraje, la norma de citación y la
+                    // periodicidad NO se escriben aquí: se leen de sus propios
+                    // campos y se añaden solas al final de la ficha, para que no
+                    // puedan volver a decir una cosa distinta de la cabecera.
+                    KeyValue::make('normas_ficha')
+                        ->label('Ficha rápida de normas')
+                        ->helperText('Aparece como cuadro al inicio de «Normas para autores». El arbitraje, la citación y la periodicidad se añaden automáticamente desde sus campos.')
+                        ->keyLabel('Dato')
+                        ->valueLabel('Detalle')
+                        ->reorderable()
+                        ->addActionLabel('Añadir dato')
+                        ->columnSpanFull(),
                 ]),
 
             Section::make('Páginas del micrositio')

@@ -6,11 +6,39 @@
 <section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
     <div class="grid gap-10 lg:grid-cols-[1fr_20rem]">
         <div>
-            <div class="grid gap-5 sm:grid-cols-2">
-                @foreach([['Formato','A4 · Garamond 12 · interlineado 1.5'],['Títulos','Garamond 13 · máximo 15 palabras'],['Márgenes','Izquierdo 3 cm · restantes 2.5 cm'],['Resumen','Máximo 200 palabras · 3 a 5 palabras clave'],['Autoría','Máximo cuatro autores'],['Evaluación','Revisión por pares doble ciego'],['Citación','APA, 7.ª edición'],['Periodicidad','Semestral']] as [$label,$value])
-                    <div class="border-t border-stone-300 pt-4"><p class="eyebrow">{{ $label }}</p><p class="mt-2 font-semibold text-navy-900">{{ $value }}</p></div>
-                @endforeach
-            </div>
+            @php
+                /**
+                 * Ficha rápida de normas.
+                 *
+                 * Estaba escrita a mano en esta plantilla, con ocho datos fijos.
+                 * Tres de ellos —arbitraje, norma de citación y periodicidad—
+                 * son campos del panel desde siempre, así que la página que lee
+                 * un autor antes de enviar podía contradecir a la cabecera y a
+                 * las credenciales sin que nadie se enterara. Ahora esos tres se
+                 * leen de su campo y no se pueden teclear aquí.
+                 *
+                 * El resto lo administra el equipo editorial en «Ficha rápida de
+                 * normas». Si lo deja vacío, no se inventa nada: la ficha se
+                 * queda con los tres datos derivados.
+                 */
+                $ficha = collect($revista->normas_ficha ?? [])
+                    ->map(fn ($valor, $dato): array => [$dato, $valor])
+                    ->concat([
+                        ['Evaluación', $revista->sistema_arbitraje],
+                        ['Citación', $revista->norma_citacion],
+                        ['Periodicidad', $revista->periodicidad],
+                    ])
+                    ->filter(fn (array $par): bool => filled($par[0]) && filled($par[1]))
+                    ->values();
+            @endphp
+
+            @if ($ficha->isNotEmpty())
+                <div class="grid gap-5 sm:grid-cols-2">
+                    @foreach ($ficha as [$label, $value])
+                        <div class="border-t border-stone-300 pt-4"><p class="eyebrow">{{ $label }}</p><p class="mt-2 font-semibold text-navy-900">{{ $value }}</p></div>
+                    @endforeach
+                </div>
+            @endif
             <div class="prose-editorial mt-12">
                 <h2>Extensión por tipo de contribución</h2>
                 <ul><li>Artículo original: 5,000 a 6,000 palabras.</li><li>Artículo de revisión: 4,000 a 5,000 palabras y al menos 30 referencias.</li><li>Reseña: 1,000 a 1,500 palabras.</li></ul>
