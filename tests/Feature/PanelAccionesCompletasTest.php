@@ -35,6 +35,20 @@ class PanelAccionesCompletasTest extends TestCase
         'RevistaEnvioVersiones' => 'Versiones de esos manuscritos, por la misma razón.',
     ];
 
+    /**
+     * Recursos que NO deben permitir editar, y por qué.
+     *
+     * Estaba escrito a mano dentro del test —«if ($recurso === 'ContentAudits')»—,
+     * así que la segunda excepción se habría añadido como otro «if» sin motivo
+     * al lado. Aquí, como en la lista de arriba, cada una tiene que decir por qué.
+     *
+     * @var array<string, string>
+     */
+    private const SIN_EDICION_A_PROPOSITO = [
+        'ContentAudits' => 'Registro de cambios: solo lectura.',
+        'Autores' => 'Los datos de una cuenta los declara su dueño y se copian a cada envío; si un editor pudiera reescribirlos, estaría cambiando una declaración ajena.',
+    ];
+
     /** @return array<int, string> */
     private function recursos(): array
     {
@@ -75,8 +89,8 @@ class PanelAccionesCompletasTest extends TestCase
         $sinEdicion = [];
 
         foreach ($this->recursos() as $recurso) {
-            if ($recurso === 'ContentAudits') {
-                continue;   // registro de solo lectura
+            if (array_key_exists($recurso, self::SIN_EDICION_A_PROPOSITO)) {
+                continue;
             }
 
             $codigo = $this->codigoDe($recurso);
@@ -94,7 +108,12 @@ class PanelAccionesCompletasTest extends TestCase
         // Una excepción que nombra un recurso borrado o renombrado deja de
         // proteger nada y encima tapa el hueco de otro: el test seguiría en
         // verde por la razón equivocada.
-        foreach (array_keys(self::SIN_BORRADO_A_PROPOSITO) as $recurso) {
+        $declaradas = array_unique(array_merge(
+            array_keys(self::SIN_BORRADO_A_PROPOSITO),
+            array_keys(self::SIN_EDICION_A_PROPOSITO),
+        ));
+
+        foreach ($declaradas as $recurso) {
             $this->assertDirectoryExists(
                 app_path("Filament/Resources/{$recurso}"),
                 "La excepción «{$recurso}» apunta a un recurso que ya no existe.",

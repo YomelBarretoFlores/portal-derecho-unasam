@@ -41,6 +41,8 @@ class PanelCompletoTest extends TestCase
         'ContentAudit',         // registro de cambios, solo lectura
         'RevistaEnvio',         // manuscritos recibidos, no se publican
         'RevistaEnvioVersion',
+        'Autor',                // quien envía manuscritos: es una cuenta, no contenido
+        'RevistaEnvioEvento',   // bitácora de un envío: constancia, no contenido publicable
     ];
 
     /** @return array<int, string> */

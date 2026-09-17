@@ -9,7 +9,6 @@ use App\Models\RevistaContacto;
 use App\Models\RevistaDocumento;
 use App\Models\RevistaMiembro;
 use App\Models\RevistaNumero;
-use App\Models\Setting;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Filament\Pages\Dashboard;
@@ -39,6 +38,21 @@ class PanelAdministrableTest extends TestCase
         Filament::bootCurrentPanel();
     }
 
+    /**
+     * Modelos que sí se administran, pero no desde un recurso propio.
+     *
+     * No es una lista para escaparse del test: cada entrada tiene que decir
+     * desde dónde se administra. Un modelo que no aparezca aquí ni tenga
+     * recurso es contenido al que no se llega desde el panel, que es justo lo
+     * que este fichero vigila.
+     *
+     * @var array<string, string>
+     */
+    private const ADMINISTRADOS_DESDE_OTRO_SITIO = [
+        'Setting' => 'Se edita en la página «Ajustes del sitio».',
+        'RevistaEnvioEvento' => 'La bitácora se consulta dentro del envío al que pertenece, en su gestor de relaciones «Historial». Un recurso suelto enseñaría eventos sin el manuscrito al lado, que es lo único que les da sentido.',
+    ];
+
     /** @return array<int, class-string> */
     private function recursos(): array
     {
@@ -55,8 +69,7 @@ class PanelAdministrableTest extends TestCase
         $huerfanos = collect(glob(app_path('Models/*.php')))
             ->map(fn (string $f): string => 'App\\Models\\'.basename($f, '.php'))
             ->filter(fn (string $c): bool => class_exists($c) && is_subclass_of($c, Model::class))
-            // Setting se administra desde la página «Ajustes del sitio», no desde un recurso.
-            ->reject(fn (string $c): bool => $c === Setting::class)
+            ->reject(fn (string $c): bool => in_array(class_basename($c), array_keys(self::ADMINISTRADOS_DESDE_OTRO_SITIO), true))
             ->reject(fn (string $c): bool => $administrados->contains($c))
             ->map(fn (string $c): string => class_basename($c))
             ->values()->all();

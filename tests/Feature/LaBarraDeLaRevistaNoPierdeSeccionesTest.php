@@ -31,6 +31,12 @@ class LaBarraDeLaRevistaNoPierdeSeccionesTest extends TestCase
      * portada de la publicación, que se alcanza por la cabecera, que hace de
      * masthead como en cualquier revista sobre OJS.
      *
+     * Las de «.autor.» quedan fuera por lo mismo que las del panel: son las
+     * pantallas de cuenta —entrar, registrarse, recuperar la contraseña—, y no
+     * son secciones de la revista. Algunas exigen sesión y ninguna podría
+     * responder 200 a un visitante, que es lo que comprueba el test de abajo.
+     * El enlace a la cuenta vive en la barra, pero como acceso, no como sección.
+     *
      * @return array<int, string>
      */
     private function seccionesDeLaRevista(): array
@@ -39,6 +45,7 @@ class LaBarraDeLaRevistaNoPierdeSeccionesTest extends TestCase
             ->filter(fn (RutaLaravel $r): bool => str_starts_with((string) $r->getName(), 'revista'))
             ->reject(fn (RutaLaravel $r): bool => str_contains($r->uri(), '{'))
             ->reject(fn (RutaLaravel $r): bool => str_contains((string) $r->getName(), '.admin.'))
+            ->reject(fn (RutaLaravel $r): bool => str_contains((string) $r->getName(), '.autor.'))
             ->reject(fn (RutaLaravel $r): bool => $r->getName() === 'revista')
             ->map(fn (RutaLaravel $r): string => (string) $r->getName())
             ->unique()->values()->all();

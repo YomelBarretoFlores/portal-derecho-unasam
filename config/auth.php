@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Autor;
 use App\Models\User;
 
 return [
@@ -42,6 +43,20 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        /*
+         * Los autores de la revista, separados del panel a propósito.
+         *
+         * «web» es el guard que usa Filament para /admin. Si los autores
+         * entraran por ahí, lo único que los separaría del panel sería un
+         * método del modelo. Con un guard propio, una sesión de autor
+         * sencillamente no es una sesión de panel: no hay nada que comprobar
+         * porque no hay nada que confundir.
+         */
+        'autor' => [
+            'driver' => 'session',
+            'provider' => 'autores',
+        ],
     ],
 
     /*
@@ -67,10 +82,10 @@ return [
             'model' => env('AUTH_MODEL', User::class),
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'autores' => [
+            'driver' => 'eloquent',
+            'model' => Autor::class,
+        ],
     ],
 
     /*
@@ -96,6 +111,21 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        /*
+         * Tabla propia, no la compartida. El repositorio de tokens de Laravel
+         * busca la fila solo por correo y no ata el token al proveedor que lo
+         * emitió: compartiendo tabla, un editor y un autor con el mismo correo
+         * compartirían una única fila, y un token emitido por el lado del autor
+         * validaría en el restablecimiento del panel. La migración
+         * 2026_09_17_160000 lo explica entero.
+         */
+        'autores' => [
+            'provider' => 'autores',
+            'table' => 'autor_password_reset_tokens',
             'expire' => 60,
             'throttle' => 60,
         ],
