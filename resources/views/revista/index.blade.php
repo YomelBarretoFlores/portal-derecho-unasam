@@ -103,6 +103,12 @@
                             Consultar resolución oficial <x-ui-icon name="external-link" />
                         </a>
                     @endif
+
+                    {{-- El camino del autor —convocatoria, formatos, enviar—, en la
+                         misma columna y en las mismas piezas que en «Actual». Sin
+                         el resumen de la revista: aquí está el texto completo a la
+                         izquierda y repetirlo en pequeño al lado sería absurdo. --}}
+                    <x-revista-lateral :revista="$revista" :presentacion="false" class="mt-8" />
                 </aside>
             </div>
 

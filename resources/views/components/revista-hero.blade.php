@@ -72,12 +72,17 @@
 
         <div class="mt-8 flex flex-col gap-7 md:flex-row md:items-end md:justify-between md:gap-10">
             <div class="min-w-0">
-                <div class="reveal flex items-center gap-4">
+                {{-- El logo y el nombre son el masthead: llevan a la portada de
+                     la publicación. Es la convención de OJS, y es lo que hace
+                     innecesaria una entrada «Presentación» en la tira. --}}
+                <a href="{{ route('revista') }}" wire:navigate.hover
+                   class="reveal group inline-flex items-center gap-4"
+                   aria-label="Portada de {{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}">
                     <img src="{{ $logo }}" alt="Logo de {{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}"
                          width="56" height="56" loading="eager" decoding="async"
-                         class="h-14 w-14 shrink-0 rounded-[0.9rem] bg-white/95 p-1.5 shadow-card">
-                    <span class="chip chip-claro">{{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}</span>
-                </div>
+                         class="h-14 w-14 shrink-0 rounded-[0.9rem] bg-white/95 p-1.5 shadow-card transition group-hover:scale-105">
+                    <span class="chip chip-claro transition group-hover:border-white/50">{{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}</span>
+                </a>
 
                 <h1 class="reveal hero-title mt-6 max-w-3xl text-4xl text-white md:text-6xl" data-reveal-delay="0.06">{{ $title }}</h1>
 

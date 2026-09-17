@@ -1,13 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Número actual — '.$revista->nombre_corto)
 
-@php
-    $presentacion = $revista->presentacion
-        ? \Illuminate\Support\Str::limit(
-            \Filament\Forms\Components\RichEditor\RichContentRenderer::make($revista->presentacion)->toText(), 260)
-        : null;
-@endphp
-
 @section('content')
 <x-revista-hero title="Actual" :subtitle="$numero ? 'Número vigente de '.$revista->nombre_corto.'.' : 'La colección editorial de '.$revista->nombre_corto.' comenzará con su primer número.'" :revista="$revista" />
 
@@ -63,70 +56,8 @@
             @endif
         </div>
 
-        {{-- Columna de la derecha. Se queda a la vista al desplazar: es lo que
-             el autor necesita tener delante mientras lee el número. --}}
-        <aside class="lg:sticky lg:top-[calc(var(--alto-barra,4rem)_+_5rem)] lg:self-start">
-            <div class="stagger-children flex flex-col gap-5">
-
-                @if ($presentacion)
-                    <article class="reveal bloque-color banda-revista overflow-hidden p-7">
-                        <div class="greca greca-clara absolute inset-x-0 bottom-0" aria-hidden="true"></div>
-                        <p class="chip chip-claro">La revista</p>
-                        <h3 class="mt-4 text-2xl text-white">{{ $revista->nombre_corto }}</h3>
-                        <p class="mt-4 text-sm leading-relaxed text-white/75">{{ $presentacion }}</p>
-                        <a href="{{ route('revista') }}" wire:navigate.hover class="group mt-6 inline-flex items-center gap-3 text-sm font-semibold text-white">
-                            Conocer la revista
-                            <span class="boton-circular" aria-hidden="true">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                            </span>
-                        </a>
-                    </article>
-                @endif
-
-                @if ($convocatoria)
-                    <article class="reveal baldosa baldosa-oro p-7" data-reveal-delay="0.08">
-                        <p class="chip">Convocatoria</p>
-                        <h3 class="mt-4 text-xl leading-snug text-navy-900">{{ $convocatoria->titulo }}</h3>
-                        @if ($convocatoria->resumen)
-                            <p class="mt-3 text-sm leading-relaxed text-stone-600">{{ \Illuminate\Support\Str::limit($convocatoria->resumen, 150) }}</p>
-                        @endif
-                        @if ($convocatoria->fecha_publicacion)
-                            <p class="mt-4 text-xs font-medium uppercase tracking-[0.12em] text-stone-500">
-                                {{ $convocatoria->fecha_publicacion->translatedFormat('d \d\e F \d\e Y') }}
-                            </p>
-                        @endif
-                        <a href="{{ route('revista.avisos') }}" wire:navigate.hover class="link-arrow group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-granate-800">
-                            Ver todos los avisos
-                            <svg class="h-4 w-4 transition group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                        </a>
-                    </article>
-                @endif
-
-                <article class="reveal tarjeta p-7" data-reveal-delay="0.16">
-                    <p class="chip">Para autores</p>
-                    <h3 class="mt-4 text-xl text-navy-900">Formatos y plantillas</h3>
-                    @if ($formatos->isNotEmpty())
-                        <ul class="mt-5 space-y-px">
-                            @foreach ($formatos as $formato)
-                                <li>
-                                    <a href="{{ $formato->download_url ?: route('revista.formatos') }}"
-                                       @if ($formato->download_url) target="_blank" rel="noopener" @else wire:navigate.hover @endif
-                                       class="group flex items-start gap-3 rounded-[0.9rem] px-3 py-2.5 transition-colors hover:bg-paper-deep">
-                                        <x-ui-icon name="document" class="mt-0.5 h-4 w-4 shrink-0 text-granate-700" />
-                                        <span class="text-sm leading-snug text-stone-600 group-hover:text-navy-900">{{ $formato->titulo }}</span>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="mt-4 text-sm leading-relaxed text-stone-600">Las plantillas editables se publicarán en esta sección.</p>
-                    @endif
-                    <a href="{{ route('revista.formatos') }}" wire:navigate.hover class="link-arrow group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-granate-800">
-                        Todos los formatos
-                        <svg class="h-4 w-4 transition group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                </article>
-            </div>
+        <aside class="lg:sticky lg:top-[calc(var(--alto-barra,4rem)_+_5rem)] lg:self-start" aria-label="Información de la revista">
+            <x-revista-lateral :revista="$revista" />
         </aside>
     </div>
 </section>

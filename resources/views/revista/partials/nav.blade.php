@@ -1,10 +1,9 @@
 @php
-    // «Presentación» es la portada de la publicación —enfoque y alcance, ficha
-    // institucional, credenciales, archivo—. Faltaba en la tira: se llegaba a
-    // ella solo desde el menú del sitio, y desde dentro de la revista no había
-    // forma de volver. De ahí la confusión entre «Revista» y «Actual».
+    // La tira abre con «Actual», como la de Llalliq —la otra revista de la
+    // UNASAM, en OJS—, cuyo menú es Actual · Archivos · Avisos · Acerca de. No
+    // lleva una entrada «Presentación»: a la portada de la publicación se vuelve
+    // por su cabecera, que es lo que hace de masthead.
     $links = [
-        ['revista', 'Presentación'],
         ['revista.actual', 'Actual'], ['revista.archivos', 'Archivos'], ['revista.politicas', 'Políticas editoriales'],
         ['revista.comite-editorial', 'Comité editorial'], ['revista.comite-cientifico', 'Comité científico'],
         ['revista.avisos', 'Avisos'], ['revista.envios', 'Envíos'],

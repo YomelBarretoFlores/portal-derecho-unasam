@@ -256,6 +256,19 @@ Tres salidas de emergencia, o la escarcha se vuelve gris sucio: sin `backdrop-fi
 
 **Ojo con la Capa que Gana.** Nada de este estado puede escribirse como utilidad en la plantilla: en Tailwind v4 `utilities` se emite después de `components`, así que un `hover:bg-stone-100` suelto ganaría por orden de cascada —no por especificidad— y devolvería el activo al gris. Por la misma razón se quitó `w-full` del disparador de grupo en móvil: fijaba el ancho y anulaba el margen negativo, dejando la pastilla del grupo más corta que la de su propia entrada.
 
+### La revista
+
+Se sigue el patrón de **OJS**, que es el que usa la propia UNASAM en [Llalliq](https://revistas.unasam.edu.pe/index.php/llalliq/): cabecera de la publicación, tira de secciones debajo y **columna del autor** a la derecha.
+
+- **Menú de secciones:** abre con **Actual**, como Llalliq (*Actual · Archivos · Avisos · Acerca de*). **No lleva una entrada «Presentación»:** a la portada de la publicación se vuelve por la cabecera, que hace de *masthead*. Ese es el convenio de OJS y es lo que evita un menú con dos puertas al mismo sitio.
+- **Cabecera (`x-revista-hero`):** filete de oro arriba separándola del menú del sitio, logo del panel, monograma «DC» al fondo, greca cerrando por abajo y hasta **tres credenciales** (ISSN, arbitraje, citación, periodicidad — por ese orden, que es el que busca un evaluador de indexación).
+- **Tira de secciones (`.barra-secciones`):** va **debajo** de la cabecera —primero se dice en qué publicación se está y luego por dónde moverse— y es pegajosa: al bajar se engancha bajo el menú del sitio, las dos juntas y sin hueco.
+- **Columna del autor (`x-revista-lateral`):** resumen de la revista, convocatoria, formatos y plantillas, y el botón de enviar. Es la barra lateral de Llalliq traducida. Todo sale del panel y **cada bloque aparece solo si hay contenido**: sin avisos publicados no se inventa una convocatoria.
+
+**La Regla del Alto Publicado.** La tira se pega con `top: var(--alto-barra)`, y ese valor lo publica el JavaScript midiendo la cabecera real con un `ResizeObserver`. La cabecera encoge al hacer scroll, así que un valor fijo dejaría un hueco o la taparía.
+
+**La Regla de la Ficha Doble.** La portada de la revista sirve su ficha desde la caché pública, que entrega un `stdClass`; las páginas interiores pasan el modelo. Para **pintar** da igual; para **consultar** hace falta el modelo, porque un `stdClass` no tiene `id` ni relaciones. Quien escriba un componente de revista que haga consultas debe resolver la ficha por el servicio, no fiarse de lo que le pasan.
+
 ### Hero fotográfico
 La portada abre con la fotografía institucional a sangre completa (el patio de la facultad, con el escudo en mosaico y la Cordillera Blanca al fondo), no encajonada a media pantalla. Sobre ella, **dos velos navy**: uno parejo (`navy-950/55`) que garantiza el contraste en cualquier zona de la imagen, y otro direccional (`from-navy-950 via-navy-950/75 to-navy-950/25`) que oscurece el lado del titular sin apagar la imagen entera. Al pie, una banda **opaca** —nunca translúcida— con las últimas publicaciones: su texto baja a 11px y su contraste no puede depender de qué haya detrás.
 

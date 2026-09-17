@@ -43,12 +43,20 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
     {
         $this->revistaPublicada();
 
-        // Desde «Actual» tiene que poder volverse a la portada de la revista.
+        // La tira no lleva una entrada «Presentación»: Llalliq, la otra revista
+        // de la UNASAM, tiene Actual · Archivos · Avisos · Acerca de y nada más.
+        // A la portada se vuelve por la cabecera, que hace de masthead, igual
+        // que en cualquier revista montada sobre OJS.
         $html = $this->get(route('revista.actual'))->assertOk()->getContent();
 
-        $this->assertStringContainsString('href="'.route('revista').'"', $html,
-            'Desde dentro de la revista no se puede volver a su portada.');
-        $this->assertStringContainsString('Presentación', $html);
+        $this->assertStringContainsString(
+            'aria-label="Portada de Derecho y Cultura"', $html,
+            'La cabecera de la revista ya no lleva a su portada: sin eso, desde dentro '.
+            'de la publicación no hay forma de volver.');
+
+        $barra = substr($html, strpos($html, 'Navegación de la revista') ?: 0, 1200);
+        $this->assertStringNotContainsString('>Presentación<', $barra,
+            'Vuelve una entrada «Presentación» a la tira: la portada se alcanza por el masthead.');
     }
 
     public function test_the_current_issue_page_offers_what_an_author_needs_and_takes_it_from_the_panel(): void
