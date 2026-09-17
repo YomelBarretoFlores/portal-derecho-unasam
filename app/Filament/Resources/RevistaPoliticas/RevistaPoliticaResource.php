@@ -31,7 +31,10 @@ class RevistaPoliticaResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Revista Derecho y Cultura';
 
-    protected static ?int $navigationSort = 8;
+    // 8 lo ocupaba «Contactos», y con el orden repetido Filament desempata por
+    // orden alfabético: la entrada nueva aparecía en un sitio arbitrario del
+    // menú. Va al final del grupo, detrás de los envíos.
+    protected static ?int $navigationSort = 10;
 
     protected static ?string $modelLabel = 'política editorial';
 
