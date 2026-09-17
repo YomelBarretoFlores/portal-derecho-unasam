@@ -24,18 +24,25 @@
     ])->reject(fn (array $s): bool => request()->routeIs($s[0]))->take(3);
 @endphp
 
-<section class="border-t border-stone-200 bg-paper-deep">
-    <div class="mx-auto max-w-7xl px-6 py-14">
-        <p class="eyebrow">Continuar en la revista</p>
-        <div class="mt-6 grid gap-px border border-stone-200 bg-stone-200 md:grid-cols-3">
+{{-- El cierre va sobre papel hondo y separado con una onda, no con una regla
+     recta: es la misma costura que usan las secciones de la portada. --}}
+<section class="relative bg-paper-deep py-16">
+    <x-divisor-ondulado posicion="superior" color="text-paper" />
+
+    <div class="mx-auto max-w-7xl px-6">
+        <p class="eyebrow reveal">Continuar en la revista</p>
+        <div class="stagger-children mt-7 grid gap-5 md:grid-cols-3">
             @foreach ($siguientes as [$ruta, $titulo, $descripcion])
                 <a href="{{ route($ruta) }}" wire:navigate.hover
-                   class="group flex flex-col bg-white p-6 transition-colors hover:bg-paper-deep">
-                    <h2 class="font-display text-xl text-navy-900">{{ $titulo }}</h2>
+                   class="reveal tarjeta group flex flex-col p-7 transition hover:-translate-y-0.5">
+                    <h2 class="font-display text-xl leading-snug text-navy-900">{{ $titulo }}</h2>
                     <p class="mt-2 grow text-sm leading-relaxed text-stone-600">{{ $descripcion }}</p>
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-granate-700">
+                    <span class="link-arrow mt-5 inline-flex items-center gap-2 text-sm font-semibold"
+                          style="color: var(--acento)">
                         Consultar
-                        <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <span class="boton-circular" aria-hidden="true">
+                            <x-ui-icon name="arrow-right" class="h-4 w-4" />
+                        </span>
                     </span>
                 </a>
             @endforeach

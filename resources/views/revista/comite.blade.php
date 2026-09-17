@@ -1,11 +1,104 @@
 @extends('layouts.app')
-@section('title',$title.' — '.$revista->nombre_corto)
+@section('title', $title.' — '.$revista->nombre_corto)
+@section('description', $title.' de '.$revista->nombre_corto.'.')
+
+@php
+    /**
+     * Cifras reales del equipo, no inventadas: se cuentan los miembros que se
+     * están pintando en esta página. Para un evaluador de indexación la
+     * composición del comité —cuántas instituciones, cuántos países— es de lo
+     * primero que mira, y estaba enterrada en una lista de nombres.
+     */
+    // flatten(1), no flatten(): sin profundidad, Collection recurre dentro de
+    // cada modelo —que es Arrayable— y devuelve los valores de sus atributos
+    // sueltos. La banda llegó a anunciar «1 miembro · 0 instituciones».
+    $todos = $grupos->flatten(1);
+    $instituciones = $todos->pluck('afiliacion')->filter()->unique()->count();
+    $paises = $todos->pluck('pais')->filter()->unique()->count();
+@endphp
+
 @section('content')
-<x-revista-hero :title="$title" :subtitle="$revista->nombre" />
-<section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
-@foreach(\App\Models\RevistaMiembro::GRUPOS as $clave=>$tituloGrupo)
- @php($integrantes=$grupos->get($clave,collect()))
- @if($integrantes->isNotEmpty())<section class="grid gap-8 border-b border-stone-200 py-10 lg:grid-cols-[16rem_1fr]"><h2 class="text-3xl">{{ $tituloGrupo }}</h2><div class="grid gap-6 md:grid-cols-2">@foreach($integrantes as $item)<article class="border-t border-stone-300 pt-4"><h3>{{ trim($item->grado.' '.$item->nombre) }}</h3>@if($item->afiliacion)<p class="mt-2 text-sm leading-relaxed">{{ $item->afiliacion }}</p>@endif @if($item->email)<a class="mt-2 inline-block text-sm text-granate-700 underline" href="mailto:{{ $item->email }}">Correo institucional</a>@endif</article>@endforeach</div></section>@endif
-@endforeach
-</section>
+<x-revista-hero :title="$title" :subtitle="$revista->nombre" :revista="$revista" />
+
+@if ($todos->isEmpty())
+    <section class="mx-auto max-w-4xl px-6 py-16 md:py-20">
+        <x-empty-state title="El equipo se publicará en esta sección"
+            description="Los nombres, grados y afiliaciones de quienes componen el {{ mb_strtolower($title) }} se cargan desde el panel de la revista."
+            action="Sobre la revista" :href="route('revista.sobre')" />
+    </section>
+@else
+    {{-- Banda de cifras. Va en granate sobre la greca: es la primera prueba de
+         que detrás de la revista hay un equipo y no una intención. --}}
+    <section class="px-4 pt-12 md:px-6">
+        <div class="bloque-color banda-revista mx-auto max-w-7xl overflow-hidden px-6 py-12 md:px-12">
+            <div class="greca greca-clara absolute inset-x-0 bottom-0" aria-hidden="true"></div>
+            <dl class="stagger-children grid gap-8 sm:grid-cols-3">
+                {{-- Los rótulos concuerdan: el comité editorial es local y da
+                     «1 país», y en singular no chirría. --}}
+                {{-- Concordancia a mano: Str::plural pluraliza en inglés y con
+                     «Institución» devolvería un invento. Y el comité editorial
+                     es local, así que «1 país» en singular ocurre de verdad. --}}
+                <x-stat class="reveal" :value="$todos->count()" :label="$todos->count() === 1 ? 'Miembro' : 'Miembros'" />
+                <x-stat class="reveal" :value="$instituciones" :label="$instituciones === 1 ? 'Institución' : 'Instituciones'" />
+                <x-stat class="reveal" :value="$paises" :label="$paises === 1 ? 'País' : 'Países'" />
+            </dl>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+        <div class="space-y-16">
+            @foreach (\App\Models\RevistaMiembro::GRUPOS as $clave => $tituloGrupo)
+                {{-- En bloque, no en una línea: la forma corta con paréntesis
+                     anidados —el collect() de dentro— se compila mal y se traga
+                     el resto de la plantilla. Y cuidado al comentarlo: nombrar
+                     esa directiva dentro de un comentario de Blade la ejecuta,
+                     porque el compilador la busca antes de retirar comentarios. --}}
+                @php
+                    $integrantes = $grupos->get($clave, collect());
+                @endphp
+                @if ($integrantes->isNotEmpty())
+                    <section>
+                        <div class="reveal flex flex-wrap items-baseline gap-4">
+                            <h2 class="text-3xl md:text-4xl">{{ $tituloGrupo }}</h2>
+                            <span class="chip">{{ $integrantes->count() }}</span>
+                        </div>
+                        <span class="reveal mt-5 block w-20" aria-hidden="true"><span class="subrayado-vivo"></span></span>
+
+                        {{-- Cada persona en su ficha, no como una regla de 1px. No
+                             hay retrato en el panel para los miembros del comité,
+                             así que el lugar de la foto lo ocupa el monograma con
+                             sus iniciales, igual que en las fichas de docentes. --}}
+                        <div class="stagger-children mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($integrantes as $item)
+                                @php
+                                    $iniciales = collect(preg_split('/\s+/', trim((string) $item->nombre)))
+                                        ->filter()->take(2)->map(fn (string $p): string => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
+                                @endphp
+                                <article class="reveal tarjeta flex gap-4 p-6">
+                                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-granate-50 text-sm font-semibold"
+                                          style="color: var(--acento)" aria-hidden="true">{{ $iniciales }}</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-semibold leading-snug text-navy-900">{{ trim($item->grado.' '.$item->nombre) }}</h3>
+                                        @if ($item->afiliacion)
+                                            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">{{ $item->afiliacion }}</p>
+                                        @endif
+                                        @if ($item->pais)
+                                            <p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-stone-500">{{ $item->pais }}</p>
+                                        @endif
+                                        @if ($item->email)
+                                            <a class="link-arrow mt-3 inline-flex text-sm font-semibold" style="color: var(--acento)"
+                                               href="mailto:{{ $item->email }}">Correo institucional</a>
+                                        @endif
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+            @endforeach
+        </div>
+    </section>
+@endif
+
+@include('revista.partials.continuar')
 @endsection

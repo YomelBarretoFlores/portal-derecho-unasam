@@ -17,6 +17,12 @@
         @case('document')
             <path d="M6 3h8l4 4v14H6z" /><path d="M14 3v5h5M9 13h6M9 17h6" />
             @break
+        @case('mail')
+            <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" />
+            @break
+        @case('phone')
+            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h2L9 7l-2 1.5a12 12 0 0 0 6.5 6.5L15 13l4 1.5v2a2.5 2.5 0 0 1-2.5 2.5A14 14 0 0 1 3 5.5z" />
+            @break
         @default
             <path d="M5 12h14m-6-6 6 6-6 6" />
     @endswitch
