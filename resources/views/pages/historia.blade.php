@@ -18,7 +18,8 @@
                 <li class="reveal relative mb-10 last:mb-0" @if ($i) data-reveal-delay="{{ $i * 0.05 }}" @endif>
                     <span class="absolute -left-[42px] flex h-6 w-6 items-center justify-center rounded-full bg-navy-600 ring-4 ring-white" aria-hidden="true"></span>
                     <span class="text-3xl font-bold text-navy-600">{{ $hito->anio }}</span>
-                    <h3 class="mt-1 text-xl font-semibold text-navy-900">{{ $hito->titulo }}</h3>
+                    {{-- h2: encima solo está el h1 de la página, no hay sección intermedia. --}}
+                    <h2 class="mt-1 text-xl font-semibold text-navy-900">{{ $hito->titulo }}</h2>
                     <p class="mt-2 font-sans leading-relaxed text-stone-600">{{ $hito->descripcion }}</p>
                 </li>
             @endforeach

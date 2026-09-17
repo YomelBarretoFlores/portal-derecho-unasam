@@ -13,7 +13,7 @@
                 'max-w-sm' => $docentes->count() === 1,
                 'max-w-4xl sm:grid-cols-2' => $docentes->count() === 2,
                 'sm:grid-cols-2 lg:grid-cols-3' => $docentes->count() >= 3,
-            ])>@foreach ($docentes as $docente)<x-docente-card :docente="$docente" />@endforeach</div>
+            ])>@foreach ($docentes as $docente)<x-docente-card :docente="$docente" nivel="2" />@endforeach</div>
             <div class="mt-10">{{ $docentes->links() }}</div>
         @endif
     </section>

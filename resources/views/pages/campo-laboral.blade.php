@@ -17,7 +17,8 @@
                 <x-reveal :delay="$i * 0.05">
                     <div class="baldosa flex h-full flex-col p-7 {{ $tintes[$i % count($tintes)] }}">
                         <span class="cifra-fondo absolute right-5 top-2 text-[4.5rem] leading-[0.8]" aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                        <h3 class="relative text-lg font-semibold leading-snug text-navy-900">{{ $area->titulo }}</h3>
+                        {{-- h2: encima solo está el h1 de la página, no hay sección intermedia. --}}
+                        <h2 class="relative text-lg font-semibold leading-snug text-navy-900">{{ $area->titulo }}</h2>
                         <p class="relative mt-2 font-sans text-sm leading-relaxed text-stone-600">{{ $area->descripcion }}</p>
                     </div>
                 </x-reveal>

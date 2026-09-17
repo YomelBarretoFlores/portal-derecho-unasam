@@ -1,4 +1,16 @@
-@props(['post', 'featured' => false, 'horizontal' => false])
+@props([
+    'post',
+    'featured' => false,
+    'horizontal' => false,
+    /**
+     * Nivel del encabezado. Por defecto h3, que es lo correcto en la portada:
+     * allí la tarjeta cuelga de una sección que ya tiene su h2. En el listado,
+     * en cambio, encima solo hay el h1 de la página, y saltar de 1 a 3 deja un
+     * nivel 2 que no existe: quien navega por encabezados con lector de
+     * pantalla oye el salto y no sabe qué se ha perdido. Allí se pasa «2».
+     */
+    'nivel' => 3,
+])
 
 @php
     $estilos = [
@@ -42,9 +54,9 @@
             <span class="pill {{ $badge }}">{{ $etiqueta }}</span>
             <time datetime="{{ $post->fecha->toDateString() }}" class="text-xs text-stone-500">{{ $post->fecha->translatedFormat('d M Y') }}</time>
         </div>
-        <h3 class="mt-3 font-semibold leading-snug text-navy-900 {{ $horizontal ? 'text-2xl md:text-3xl' : ($featured ? 'text-2xl' : 'text-lg') }}">
+        <h{{ $nivel }} class="mt-3 font-semibold leading-snug text-navy-900 {{ $horizontal ? 'text-2xl md:text-3xl' : ($featured ? 'text-2xl' : 'text-lg') }}">
             <a href="{{ route('blog.show', $post->slug) }}" wire:navigate.hover class="transition hover:text-navy-600">{{ $post->titulo }}</a>
-        </h3>
+        </h{{ $nivel }}>
         <p class="mt-3 leading-relaxed text-stone-500 {{ ($featured || $horizontal) ? 'text-[15px]' : 'grow text-sm' }}">{{ $post->extracto }}</p>
         <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-4 text-xs text-stone-500 {{ $featured ? 'mt-6' : '' }}">
             <span>{{ $post->autor }}</span>

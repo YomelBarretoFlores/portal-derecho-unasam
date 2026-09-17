@@ -17,7 +17,7 @@
                     <span class="marco-icono" style="color: var(--acento)" aria-hidden="true">
                         <x-ui-icon name="document" class="h-5 w-5" />
                     </span>
-                    <p class="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">
+                    <p class="eyebrow mt-5 text-stone-600">
                         {{ str_pad((string) ($loop->iteration), 2, '0', STR_PAD_LEFT) }} · DOCX
                     </p>
                     <h2 class="mt-2 text-xl leading-snug">{{ $documento->titulo }}</h2>

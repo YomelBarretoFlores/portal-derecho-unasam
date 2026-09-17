@@ -21,10 +21,10 @@
             <x-empty-state class="mt-10" title="No hay publicaciones para este filtro" description="Prueba otra categoría o vuelve al listado completo de noticias, opiniones y eventos." action="Ver todas las publicaciones" :href="route('blog')" />
         @else
             @if ($posts->count() === 1)
-                <div class="mt-10"><x-blog-card :post="$posts->first()" :horizontal="true" /></div>
+                <div class="mt-10"><x-blog-card :post="$posts->first()" :horizontal="true" nivel="2" /></div>
             @else
                 <div class="mt-10 grid gap-6 sm:grid-cols-2 {{ $posts->count() >= 3 ? 'lg:grid-cols-3' : '' }}">
-                    @foreach ($posts as $post)<x-blog-card :post="$post" />@endforeach
+                    @foreach ($posts as $post)<x-blog-card :post="$post" nivel="2" />@endforeach
                 </div>
             @endif
             <div class="mt-10">{{ $posts->links() }}</div>

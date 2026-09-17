@@ -74,7 +74,11 @@
         'relative mx-auto max-w-7xl px-6 py-14 md:py-20',
         'pb-16 md:pb-24' => $variant === 'publication',
     ])>
-        <nav class="flex items-center gap-2 text-sm text-stone-500">
+        {{-- stone-600 y no stone-500: las migas se pintan sobre papel hondo, y
+             ahí el 500 se queda en 4,11:1, por debajo del 4,5 que exige AA para
+             texto normal. Sobre el papel claro de la página el 500 pasaba por
+             los pelos (4,54), y de ahí venía el despiste. --}}
+        <nav class="flex items-center gap-2 text-sm text-stone-600">
             <a href="{{ route('home') }}" wire:navigate.hover class="transition {{ $variant === 'publication' ? 'text-white/55 hover:text-white' : 'hover:text-navy-900' }}">Inicio</a>
             <span aria-hidden="true" @class(['text-white/25' => $variant === 'publication', 'text-stone-300' => $variant !== 'publication'])>/</span>
             <span @class(['text-white/55' => $variant === 'publication'])>{{ $seccion }}</span>

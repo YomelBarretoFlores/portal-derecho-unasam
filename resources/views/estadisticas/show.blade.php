@@ -43,7 +43,7 @@
                                         <tr class="border-b border-stone-100">
                                             <td class="py-3 font-medium text-navy-900">{{ $punto->anio }}</td>
                                             <td class="py-3 text-stone-600">{{ $punto->total }}</td>
-                                            <td class="py-3 text-right">@if ($var !== null)<span class="font-medium {{ $var >= 0 ? 'text-emerald-600' : 'text-red-500' }}">{{ $var >= 0 ? '+' : '' }}{{ $var }}%</span>@else<span class="text-stone-500">—</span>@endif</td>
+                                            <td class="py-3 text-right">@if ($var !== null)<span class="font-medium {{ $var >= 0 ? 'text-emerald-700' : 'text-red-700' }}">{{ $var >= 0 ? '+' : '' }}{{ $var }}%</span>@else<span class="text-stone-500">—</span>@endif</td>
                                         </tr>
                                     @endforeach
                                 </tbody>

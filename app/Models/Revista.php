@@ -19,6 +19,29 @@ class Revista extends Model implements HasMedia
     public const RESOLUTION_PUBLIC_PATH = 'docs/revista/resolucion-creacion-v1.pdf';
 
     /**
+     * Tipos de trabajo que la revista declara aceptar.
+     *
+     * Vive aquí y no dentro del formulario de Filament porque lo lee también la
+     * web: escrita en dos sitios, la lista acabaría diciendo una cosa en el
+     * panel y otra en la página. Latindex pide que esté publicada, no solo
+     * guardada.
+     *
+     * Ojo con una cosa: RevistaEnvio::TIPOS es otra lista —la de lo que el
+     * autor elige al mandar su manuscrito— y usa claves distintas («revision»,
+     * «ensayo»). Los rótulos sí coinciden, que es lo que lee una persona; las
+     * claves convendría unificarlas el día que alguien toque el flujo de
+     * envíos, y hoy es barato porque todavía no hay ni un envío registrado.
+     *
+     * @var array<string, string>
+     */
+    public const TIPOS_CONTRIBUCION = [
+        'articulo_original' => 'Artículo de investigación original',
+        'articulo_revision' => 'Artículo de revisión',
+        'ensayo_academico' => 'Ensayo académico',
+        'resena' => 'Reseña',
+    ];
+
+    /**
      * Logo que viaja en el repositorio. Es la red de seguridad, no la
      * fuente: manda lo que haya en el panel.
      */

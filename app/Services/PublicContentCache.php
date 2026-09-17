@@ -286,6 +286,12 @@ class PublicContentCache
                     'unidad_responsable' => $revista->unidad_responsable,
                     'resolucion_numero' => $revista->resolucion_numero,
                     'resolucion_fecha' => $revista->resolucion_fecha?->toDateString(),
+                    // Esta lista es blanca: lo que no se nombre aquí no llega a
+                    // la portada de la revista por mucho que la plantilla lo
+                    // pida, y se ve un hueco sin ningún aviso. El resumen de la
+                    // resolución llevaba escrito desde el principio y no salía
+                    // por esto.
+                    'resolucion_resumen' => $revista->resolucion_resumen,
                     'periodicidad' => $revista->periodicidad,
                     'modalidad' => $revista->modalidad,
                     'idiomas' => $revista->idiomas,

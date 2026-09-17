@@ -66,12 +66,10 @@ class RevistaResource extends Resource
                         'es' => 'Español',
                         'en' => 'Inglés',
                     ])->columnSpanFull(),
-                    Select::make('tipos_contribucion')->label('Tipos de contribución')->multiple()->options([
-                        'articulo_original' => 'Artículo de investigación original',
-                        'articulo_revision' => 'Artículo de revisión',
-                        'ensayo_academico' => 'Ensayo académico',
-                        'resena' => 'Reseña',
-                    ])->columnSpanFull(),
+                    Select::make('tipos_contribucion')->label('Tipos de contribución')->multiple()
+                        ->options(Revista::TIPOS_CONTRIBUCION)
+                        ->helperText('Se publican en la página de Envíos, encima del formulario.')
+                        ->columnSpanFull(),
                     TextInput::make('sistema_arbitraje')->label('Sistema de arbitraje'),
                     TextInput::make('norma_citacion')->label('Norma de citación'),
                     RichEditor::make('normas_publicacion')->label('Normas para autores')->columnSpanFull(),

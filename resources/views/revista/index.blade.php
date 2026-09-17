@@ -90,7 +90,15 @@
                         <div>
                             <dt class="font-semibold text-navy-900">Resolución de creación</dt>
                             <dd class="mt-1 text-stone-600">{{ $revista->resolucion_numero }}</dd>
-                            @if($revista->resolucion_fecha)<dd class="text-stone-500">{{ $revista->resolucion_fecha->translatedFormat('d \d\e F \d\e Y') }}</dd>@endif
+                            @if($revista->resolucion_fecha)<dd class="text-stone-600">{{ $revista->resolucion_fecha->translatedFormat('d \d\e F \d\e Y') }}</dd>@endif
+                            {{-- Qué aprueba esa resolución, no solo su número.
+                                 Lo escribe el panel y no salía en ninguna parte:
+                                 el número solo obliga a descargar el PDF para
+                                 saber de qué va, y es justo lo que un evaluador
+                                 de indexación quiere leer sin abrir nada. --}}
+                            @if($revista->resolucion_resumen)
+                                <dd class="mt-3 border-t border-stone-200 pt-3 leading-relaxed text-stone-600">{{ $revista->resolucion_resumen }}</dd>
+                            @endif
                         </div>
                         <div>
                             <dt class="font-semibold text-navy-900">Contacto editorial</dt>

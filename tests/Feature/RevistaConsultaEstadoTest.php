@@ -141,6 +141,45 @@ class RevistaConsultaEstadoTest extends TestCase
         $this->get(route('revista.envios.consulta'))->assertNotFound();
     }
 
+    public function test_the_progress_line_marks_the_phase_the_manuscript_is_in(): void
+    {
+        // La consulta y el diagrama de «Envíos» se dibujan con la misma pieza y
+        // beben de la misma tabla, RevistaEnvio::FASES_PUBLICAS. Si alguien
+        // separa las dos cosas, el autor leerá una fase en un sitio y otra en el
+        // otro, que es justo el fallo que se arregló al crear esa tabla.
+        $envio = $this->submission('revision_pares');
+
+        $this->post(route('revista.envios.consulta.buscar'), [
+            'codigo_seguimiento' => $envio->codigo_seguimiento,
+            'email_consulta' => 'autora@unasam.edu.pe',
+        ]);
+
+        $html = $this->get(route('revista.envios.consulta'))->assertOk()->getContent();
+
+        // Los seis pasos se dibujan...
+        foreach (array_keys(RevistaEnvio::FASES_PUBLICAS) as $fase) {
+            $this->assertStringContainsString($fase, $html, "Falta la fase «{$fase}» en la línea de avance.");
+        }
+
+        // ...y el suyo va marcado, con palabras además de con color.
+        $this->assertStringContainsString('aria-current="step"', $html,
+            'Ningún paso queda marcado como el actual.');
+        $this->assertStringContainsString('Aquí está tu manuscrito ahora', $html);
+
+        // «Revisión por pares» es el quinto: cuatro por detrás y uno por delante.
+        $this->assertSame(4, substr_count($html, 'esta-hecho'),
+            'La línea no marca como recorridas exactamente las fases anteriores.');
+    }
+
+    public function test_an_unknown_state_leaves_the_line_unmarked_instead_of_lying(): void
+    {
+        // fasePublica() devuelve null si un estado no cae en ninguna fase. La
+        // línea tiene que quedarse sin marcar; lo que no puede es señalar
+        // «Recepción», que es lo que haría un search() mal interpretado —
+        // devuelve false, y false pasa por 0 en una comparación descuidada.
+        $this->assertNull(RevistaEnvio::fasePublica('un_estado_que_no_existe'));
+    }
+
     private function submission(string $estado): RevistaEnvio
     {
         $revista = Revista::query()->create([

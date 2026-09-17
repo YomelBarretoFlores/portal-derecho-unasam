@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Revista;
 use App\Models\RevistaPolitica;
 use Illuminate\Console\Command;
+use Illuminate\Support\Str;
 
 /**
  * Deja preparadas, en BORRADOR, las políticas que la revista necesita.
@@ -66,7 +67,7 @@ class PrepararPoliticasRevista extends Command
         $existentes = 0;
 
         foreach (self::POLITICAS as $orden => [$grupo, $titulo, $resumen, $exigida]) {
-            $slug = \Illuminate\Support\Str::slug($titulo);
+            $slug = Str::slug($titulo);
 
             $yaEsta = RevistaPolitica::query()
                 ->where('revista_id', $revista->id)->where('slug', $slug)->exists();

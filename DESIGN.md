@@ -290,6 +290,13 @@ La portada abre con la fotografía institucional a sangre completa (el patio de 
 ### Cabecera de la revista
 `Derecho y Cultura` es una publicación con identidad propia dentro del sitio: **todas** sus secciones llevan cabecera navy-950 (variante `publication` de `x-page-hero`), frente al papel claro del resto del portal. Es el mismo recurso que emplean Harvard Law Review y Derecho PUCP con su cabecera de color.
 
+### Línea de avance (`.linea-pasos`)
+El flujo editorial de la revista no es una lista de seis cosas: es un recorrido. Se dibuja como **pasos numerados sobre un carril** —horizontal desde 768 px, apilado por debajo, y apilado siempre que se use dentro de una columna estrecha (`.linea-pasos-apilada`, porque la media query mira la ventana y no el contenedor)—. Carril por recorrer en **stone-300** neutro, nunca en el tinte del acento: `granate-50` sobre papel no se ve, y una línea de avance invisible no avanza nada. Lo recorrido va macizo en el acento; **dónde está ahora** lleva además un anillo `outline` —no `box-shadow`— para que no tenga que casar con el fondo y sobreviva al contraste forzado, y se dice también con palabras.
+
+Se usa para **avanzar**, no para enumerar: el índice del formulario de envío (`navegable`, cada paso es un botón que devuelve a lo ya visto) y la consulta del autor, cuyos pasos salen de `RevistaEnvio::FASES_PUBLICAS`. En «Envíos» el camino editorial posterior se queda en baldosas justamente para no poner dos líneas numeradas en la misma página.
+
+**El formulario por pasos es mejora progresiva, no una arquitectura.** Los 22 controles viajan enteros en la primera respuesta y se envían con un POST normal; el guion solo esconde los pasos que no tocan y valida con el propio navegador (`checkValidity`) antes de dejar pasar. Sin JavaScript no se esconde nada y queda el formulario largo de siempre, con su botón de enviar escrito en el marcado. En el móvil el índice se queda en números y el nombre del paso se dice una vez, encima.
+
 ### Signature: Eyebrow + Accent-line + Cifra editorial
 - **Eyebrow** (`.eyebrow`): mayúsculas tracked 0.14em en navy-700. Úsese con cadencia, no sobre cada sección.
 - **Accent-line** (`.accent-line`): regla dorada de 1px × 12 — firma del sistema sobre cabeceras de página y columnas de footer.
@@ -361,6 +368,10 @@ Hubo dos pieles conviviendo durante una revisión: la recta —radios de 2-3 px,
 **La Regla de la Tarjeta Curva.** Con radio de 28 px, una barra de acento de lado a lado asoma por fuera de la curva, así que `.tarjeta::before` está desactivada. La señal de «esto es clicable» es el borde teñido más el levantamiento de 2 px. No se arregla con `overflow: hidden`: eso deja un resto curvo de color que parece un error de pintado.
 
 **La Regla del Desplegable.** Un menú desplegable **no** es una `.tarjeta`. Comparte radio y sombra, pero no debe levantarse ni teñirse de acento al pasar el ratón: eso lo hace parecer un destino, cuando es un contenedor de destinos.
+
+**La Regla del Gris que no Llega.** `text-stone-500` da **4,54:1** sobre el papel de la página —pasa AA por los pelos— y **4,11:1** sobre cualquier superficie tintada (`.baldosa-papel`, `bg-paper-deep`, `bg-granate-50`), donde ya no llega al 4,5 que exige AA para texto normal. Como la mayoría de los rótulos secundarios viven precisamente dentro de baldosas y fichas, el gris por defecto de esos rótulos es **`text-stone-600`** (6,58:1 sobre baldosa de papel). `stone-500` queda para texto sobre blanco o papel liso, y nada por debajo de `stone-500` en ningún caso.
+
+Se encontró midiendo, no mirando: eran las migas de pan de todas las páginas, la ficha institucional de la revista, el rótulo de la barra de la revista en móvil y la descripción de todos los estados vacíos. Ninguno se ve «mal»; simplemente no llegan. Medir es la única forma de verlo.
 
 **La Regla de la Capa que Gana.** En Tailwind v4 la capa `utilities` se emite **después** de `components`, así que una utilidad escrita en el marcado gana a una regla de componente por muy específica que sea esta. Consecuencia práctica: **un estado `:hover` definido en `@layer components` no puede sobrescribir una propiedad que la propia vista fija con una utilidad.** Si lo intenta, cambia solo la mitad de lo que pretendía.
 

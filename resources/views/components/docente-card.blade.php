@@ -1,4 +1,14 @@
-@props(['docente'])
+@props([
+    'docente',
+    /**
+     * Nivel del encabezado. Por defecto h3, que es lo correcto en la portada:
+     * allí la tarjeta cuelga de una sección que ya tiene su h2. En el listado,
+     * en cambio, encima solo hay el h1 de la página, y saltar de 1 a 3 deja un
+     * nivel 2 que no existe: quien navega por encabezados con lector de
+     * pantalla oye el salto y no sabe qué se ha perdido. Allí se pasa «2».
+     */
+    'nivel' => 3,
+])
 
 @php
     $foto = $docente->_foto_url ?? '';
@@ -28,11 +38,11 @@
     <div class="flex grow flex-col p-5">
         {{-- El área puede ser una lista larga («Derecho civil, familia, sucesiones y gestión pública»): como píldora de una línea se desbordaría, así que se queda como antetítulo. --}}
         <p class="text-xs font-semibold uppercase tracking-wide text-gold-600">{{ $docente->area }}</p>
-        <h3 class="mt-1 text-lg font-semibold leading-snug text-navy-900">
+        <h{{ $nivel }} class="mt-1 text-lg font-semibold leading-snug text-navy-900">
             <a href="{{ route('docentes.show', $docente->slug) }}" wire:navigate.hover class="transition hover:text-gold-600">
                 {{ $docente->name }}
             </a>
-        </h3>
+        </h{{ $nivel }}>
         <p class="mt-0.5 text-xs text-stone-500">{{ $docente->grado }}</p>
         <p class="mt-auto pt-4 text-sm font-semibold" style="color: var(--acento-suave)">
             <a href="{{ route('docentes.show', $docente->slug) }}" wire:navigate.hover class="inline-flex items-center gap-2">Ver perfil <span class="flecha-avanza inline-flex"><x-ui-icon name="arrow-right" /></span></a>

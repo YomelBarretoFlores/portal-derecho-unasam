@@ -28,8 +28,16 @@
             </a>
         </div>
 
-        {{-- Bar chart matriculados --}}
-        <div class="reveal rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-6 backdrop-blur-sm md:p-8" data-reveal-delay="0.12">
+        {{-- Bar chart matriculados.
+
+             «min-w-0» no es decorativo: sin él, una celda de rejilla no baja del
+             ancho mínimo de su contenido, y aquí dentro hay una tira de barras
+             de 30rem. La tarjeta se plantaba en 530 px en cualquier móvil y la
+             banda, que recorta, se comía el trozo sobrante: a 320 px se perdían
+             250 px de gráfico y no había forma de llegar a ellos. Con esto la
+             tarjeta se ajusta al ancho de la pantalla y quien desplaza de lado
+             es la tira de barras, que para eso lleva su «overflow-x-auto». --}}
+        <div class="reveal min-w-0 rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-6 backdrop-blur-sm md:p-8" data-reveal-delay="0.12">
             <p class="mb-6 text-sm text-white/60">Estudiantes matriculados por año</p>
             <div class="overflow-x-auto pb-2">
             <div class="flex min-w-[30rem] items-end justify-between gap-3" style="height:240px">

@@ -36,7 +36,7 @@
                     <dl class="mt-5 space-y-4 font-sans text-sm">
                         @foreach ($datos as [$k, $v])
                             <div class="flex justify-between gap-4 border-b border-navy-900/10 pb-3">
-                                <dt class="text-stone-500">{{ $k }}</dt>
+                                <dt class="text-stone-600">{{ $k }}</dt>
                                 <dd class="text-right font-medium text-navy-900">{{ $v }}</dd>
                             </div>
                         @endforeach
