@@ -92,7 +92,7 @@ class RevistaEnvioResource extends Resource
              * base y no se veía en ninguna pantalla.
              */
             Section::make('Cuenta que lo envió')->columns(2)->schema([
-                TextInput::make('autor.nombres')->label('Cuenta')->disabled()->dehydrated(false)
+                TextInput::make('autor.nombre_completo')->label('Cuenta')->disabled()->dehydrated(false)
                     ->placeholder('Envío anterior a las cuentas'),
                 TextInput::make('autor.email')->label('Correo de la cuenta')->disabled()->dehydrated(false)
                     ->placeholder('—')
@@ -100,6 +100,8 @@ class RevistaEnvioResource extends Resource
             ]),
             Section::make('Autor y contacto')->columns(2)->schema([
                 TextInput::make('nombres')->disabled()->dehydrated(false),
+                TextInput::make('apellidos')->disabled()->dehydrated(false)
+                    ->placeholder('Envío anterior a la separación de nombre y apellidos'),
                 TextInput::make('email_institucional')->disabled()->dehydrated(false),
                 TextInput::make('documento_identidad')->label('DNI o pasaporte')->disabled()->dehydrated(false),
                 TextInput::make('whatsapp')->disabled()->dehydrated(false),
@@ -121,8 +123,13 @@ class RevistaEnvioResource extends Resource
     {
         return $table->columns([
             TextColumn::make('codigo_seguimiento')->label('Código')->searchable()->copyable(),
-            TextColumn::make('nombres')->searchable(),
-            TextColumn::make('autor.nombres')->label('Cuenta')->searchable()
+            // Se enseña el nombre reunido, pero se busca y se ordena por las
+            // columnas reales: «nombre_completo» es un accesor y la base de
+            // datos no sabe nada de él.
+            TextColumn::make('nombre_completo')->label('Autor')
+                ->searchable(['nombres', 'apellidos'])->sortable(['apellidos', 'nombres']),
+            TextColumn::make('autor.nombre_completo')->label('Cuenta')
+                ->searchable(['autor.nombres', 'autor.apellidos'])
                 ->placeholder('Sin cuenta')
                 ->description(fn (RevistaEnvio $record): ?string => $record->autor?->email),
             TextColumn::make('email_institucional')->label('Correo')->searchable(),
@@ -135,7 +142,7 @@ class RevistaEnvioResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->recordActions([
                 Action::make('correo')->label('Responder')->icon('heroicon-o-envelope')
-                    ->url(fn (RevistaEnvio $record): string => 'mailto:'.$record->email_institucional.'?subject='.rawurlencode('Revista Derecho y Cultura · '.$record->codigo_seguimiento).'&body='.rawurlencode("Estimado/a {$record->nombres}:\n\nRespecto de su envío {$record->codigo_seguimiento}:\n\n")),
+                    ->url(fn (RevistaEnvio $record): string => 'mailto:'.$record->email_institucional.'?subject='.rawurlencode('Revista Derecho y Cultura · '.$record->codigo_seguimiento).'&body='.rawurlencode("Estimado/a {$record->nombre_completo}:\n\nRespecto de su envío {$record->codigo_seguimiento}:\n\n")),
                 EditAction::make()->label('Gestionar'),
             ]);
     }

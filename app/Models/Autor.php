@@ -25,7 +25,7 @@ use Illuminate\Support\Str;
  * El documento y el WhatsApp se guardan cifrados, igual que en RevistaEnvio, y
  * están en $hidden para que no salgan en un toArray() accidental.
  */
-#[Fillable(['nombres', 'email', 'password', 'documento_identidad', 'afiliacion', 'ciudad', 'pais', 'whatsapp', 'orcid'])]
+#[Fillable(['nombres', 'apellidos', 'email', 'password', 'documento_identidad', 'afiliacion', 'ciudad', 'pais', 'whatsapp', 'orcid'])]
 #[Hidden(['password', 'remember_token', 'documento_identidad', 'whatsapp'])]
 class Autor extends Authenticatable implements MustVerifyEmail
 {
@@ -43,7 +43,7 @@ class Autor extends Authenticatable implements MustVerifyEmail
      * @var array<int, string>
      */
     public const CAMPOS_DECLARADOS = [
-        'nombres', 'documento_identidad', 'afiliacion', 'ciudad', 'pais', 'whatsapp', 'orcid',
+        'nombres', 'apellidos', 'documento_identidad', 'afiliacion', 'ciudad', 'pais', 'whatsapp', 'orcid',
     ];
 
     /**
@@ -98,6 +98,23 @@ class Autor extends Authenticatable implements MustVerifyEmail
     public static function normalizaCorreo(string $correo): string
     {
         return Str::lower(trim($correo));
+    }
+
+    /**
+     * Nombre y apellidos juntos, para cuando hay que dirigirse a la persona.
+     *
+     * Los campos están separados porque una revista cita —«Ramírez Cruz, A.»—
+     * y porque los metadatos de cualquier índice los piden aparte. Pero un
+     * correo que empieza «Estimada Ana Ramírez Cruz» se lee mejor que uno que
+     * trocea el nombre, así que la reunión se hace aquí y no a mano en cada
+     * plantilla.
+     *
+     * Los apellidos pueden faltar en cuentas anteriores a la separación; el
+     * trim evita que eso deje un espacio suelto al final.
+     */
+    public function getNombreCompletoAttribute(): string
+    {
+        return trim($this->nombres.' '.($this->apellidos ?? ''));
     }
 
     /** Los manuscritos enviados desde esta cuenta, del más reciente al más antiguo. */

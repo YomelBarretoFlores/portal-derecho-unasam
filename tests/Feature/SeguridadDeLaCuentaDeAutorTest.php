@@ -46,7 +46,7 @@ class SeguridadDeLaCuentaDeAutorTest extends TestCase
     private function autor(array $extra = []): Autor
     {
         $autor = Autor::query()->create([
-            'nombres' => 'Ana Ramírez', 'email' => 'ana.ramirez@unasam.edu.pe',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'email' => 'ana.ramirez@unasam.edu.pe',
             'password' => 'Manuscrito2026clave', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'whatsapp' => '+51950061184', ...$extra,
@@ -186,7 +186,7 @@ class SeguridadDeLaCuentaDeAutorTest extends TestCase
         $this->autor();
 
         $this->post(route('revista.autor.registro.crear'), [
-            'nombres' => 'Ana Ramírez', 'email' => 'ANA.Ramirez@UNASAM.edu.pe',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'email' => 'ANA.Ramirez@UNASAM.edu.pe',
             'password' => 'Manuscrito2026clave', 'password_confirmation' => 'Manuscrito2026clave',
             'documento_identidad' => '45781236', 'afiliacion' => 'UNASAM',
             'ciudad' => 'Huaraz', 'pais' => 'Perú', 'whatsapp' => '+51950061184',
@@ -239,7 +239,7 @@ class SeguridadDeLaCuentaDeAutorTest extends TestCase
         $envio = new RevistaEnvio([
             'revista_id' => Revista::query()->first()->id,
             'codigo_seguimiento' => 'DYC-ABCDEFGHIJKL',
-            'nombres' => 'Ana Ramírez', 'documento_identidad' => '45781236',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'email_institucional' => 'ana.ramirez@unasam.edu.pe', 'whatsapp' => '+51950061184',
             'tipo_contribucion' => 'ensayo', 'titulo' => 'T', 'resumen' => 'R.',

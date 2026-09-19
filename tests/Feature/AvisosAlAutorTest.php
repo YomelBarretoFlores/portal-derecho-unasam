@@ -58,7 +58,7 @@ class AvisosAlAutorTest extends TestCase
     {
         $envio = new RevistaEnvio([
             'revista_id' => $this->revista()->id, 'codigo_seguimiento' => 'DYC-ABCDEFGHIJKL',
-            'nombres' => 'Ana Ramírez', 'documento_identidad' => '45781236',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'email_institucional' => 'ana.ramirez@unasam.edu.pe', 'whatsapp' => '+51950061184',
             'tipo_contribucion' => 'ensayo', 'titulo' => 'Pluralismo jurídico en Áncash',
@@ -75,7 +75,7 @@ class AvisosAlAutorTest extends TestCase
     private function autor(): Autor
     {
         $autor = Autor::query()->create([
-            'nombres' => 'Ana Ramírez', 'email' => 'ana.ramirez@unasam.edu.pe',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'email' => 'ana.ramirez@unasam.edu.pe',
             'password' => 'Manuscrito2026clave', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'whatsapp' => '+51950061184',

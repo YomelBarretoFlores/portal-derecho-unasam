@@ -55,6 +55,7 @@ class AutorResource extends Resource
         return $schema->components([
             Section::make('Cuenta')->columns(2)->schema([
                 TextEntry::make('nombres'),
+                TextEntry::make('apellidos')->placeholder('Cuenta anterior a la separación'),
                 TextEntry::make('email')->label('Correo institucional')->copyable(),
                 TextEntry::make('email_verified_at')->label('Correo confirmado')
                     ->dateTime('d/m/Y H:i')->placeholder('Sin confirmar'),
@@ -74,7 +75,12 @@ class AutorResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([
-            TextColumn::make('nombres')->searchable()->sortable(),
+            // Reunido para leerlo, pero buscado y ordenado por las columnas
+            // reales: «nombre_completo» es un accesor y la base no lo conoce.
+            // Se ordena por apellido, que es como se busca a una persona en
+            // una lista de autores.
+            TextColumn::make('nombre_completo')->label('Autor')
+                ->searchable(['nombres', 'apellidos'])->sortable(['apellidos', 'nombres']),
             TextColumn::make('email')->label('Correo')->searchable()->copyable(),
             TextColumn::make('afiliacion')->label('Afiliación')->limit(35)->wrap()->searchable(),
             TextColumn::make('pais')->label('País')->searchable(),

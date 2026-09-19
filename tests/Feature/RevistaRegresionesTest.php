@@ -112,7 +112,7 @@ class RevistaRegresionesTest extends TestCase
         $linea = RevistaLineaInvestigacion::query()->create(['revista_id' => $revista->id, 'nombre' => 'Derecho', 'activa' => true]);
 
         $this->post(route('revista.envios.store'), [
-            'nombres' => 'Autora de Prueba', 'documento_identidad' => '87654321',
+            'nombres' => 'Autora', 'apellidos' => 'de Prueba', 'documento_identidad' => '87654321',
             'afiliacion' => 'Universidad de Prueba', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'email_institucional' => 'autor@universidad.edu.pe', 'whatsapp' => '+51950061184',
             'tipo_contribucion' => 'articulo_original', 'revista_linea_investigacion_id' => $linea->id,

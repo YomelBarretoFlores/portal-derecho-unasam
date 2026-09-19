@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Revista\Autor\Concerns\CuidaElAcceso;
 use App\Models\Autor;
 use App\Services\RevistaService;
+use App\Support\Paises;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,10 +47,11 @@ class PerfilController extends Controller
 
         $datos = $request->validate([
             'nombres' => ['required', 'string', 'max:255'],
+            'apellidos' => ['required', 'string', 'max:255'],
             'documento_identidad' => ['required', 'string', 'min:6', 'max:20'],
             'afiliacion' => ['required', 'string', 'max:255'],
             'ciudad' => ['required', 'string', 'max:120'],
-            'pais' => ['required', 'string', 'max:120'],
+            'pais' => ['required', 'string', Paises::regla($autor->pais)],
             'whatsapp' => ['required', 'regex:/^\+[1-9][0-9]{7,14}$/'],
             'orcid' => ['nullable', 'regex:/^(https:\/\/orcid\.org\/)?\d{4}-\d{4}-\d{4}-[\dX]{4}$/i'],
         ], ['whatsapp.regex' => 'Incluye el código de país, por ejemplo +51950061184.']);

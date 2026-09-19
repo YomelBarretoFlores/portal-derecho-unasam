@@ -7,6 +7,7 @@ use App\Http\Controllers\Revista\Autor\Concerns\CuidaElAcceso;
 use App\Models\Autor;
 use App\Notifications\Autor\YaTienesCuenta;
 use App\Services\RevistaService;
+use App\Support\Paises;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,12 +39,13 @@ class RegistroController extends Controller
         $datos = $request->validate([
             'website' => ['nullable', 'max:0'],
             'nombres' => ['required', 'string', 'max:255'],
+            'apellidos' => ['required', 'string', 'max:255'],
             'email' => $this->reglasDelCorreo(),
             'password' => ['required', 'confirmed', $this->reglasDeLaContrasena()],
             'documento_identidad' => ['required', 'string', 'min:6', 'max:20'],
             'afiliacion' => ['required', 'string', 'max:255'],
             'ciudad' => ['required', 'string', 'max:120'],
-            'pais' => ['required', 'string', 'max:120'],
+            'pais' => ['required', 'string', Paises::regla()],
             'whatsapp' => ['required', 'regex:/^\+[1-9][0-9]{7,14}$/'],
             'orcid' => ['nullable', 'regex:/^(https:\/\/orcid\.org\/)?\d{4}-\d{4}-\d{4}-[\dX]{4}$/i'],
             'consentimiento' => ['accepted'],

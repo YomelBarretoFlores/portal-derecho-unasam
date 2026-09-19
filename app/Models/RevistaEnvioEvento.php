@@ -118,10 +118,13 @@ class RevistaEnvioEvento extends Model
      * Se prefiere el nombre copiado el día del evento: si el editor que decidió
      * ya no está en la facultad y su usuario se borró, la relación devuelve
      * null y el expediente diría «decidido por: nadie».
+     *
+     * Los dos campos que se consultan son los de cada identidad: «name» en un
+     * usuario del panel, «nombre_completo» en una cuenta de autor.
      */
     public function getActorParaMostrarAttribute(): ?string
     {
         return $this->actor_nombre
-            ?: ($this->actor?->getAttribute('name') ?? $this->actor?->getAttribute('nombres'));
+            ?: ($this->actor?->getAttribute('name') ?? $this->actor?->getAttribute('nombre_completo'));
     }
 }

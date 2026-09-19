@@ -212,11 +212,24 @@ class RevistaEnvio extends Model
      */
     private bool $estadoAutorizado = false;
 
-    protected $fillable = ['revista_id', 'revista_linea_investigacion_id', 'codigo_seguimiento', 'nombres', 'documento_identidad', 'afiliacion', 'ciudad', 'pais', 'email_institucional', 'whatsapp', 'orcid', 'tipo_contribucion', 'titulo', 'resumen', 'coautores', 'manuscrito_path', 'carta_path', 'declaracion_path', 'constancia_estilo_path', 'estado', 'observaciones_internas', 'consentimiento_at', 'ip_hash'];
+    protected $fillable = ['revista_id', 'revista_linea_investigacion_id', 'codigo_seguimiento', 'nombres', 'apellidos', 'documento_identidad', 'afiliacion', 'ciudad', 'pais', 'email_institucional', 'whatsapp', 'orcid', 'tipo_contribucion', 'titulo', 'resumen', 'coautores', 'manuscrito_path', 'carta_path', 'declaracion_path', 'constancia_estilo_path', 'estado', 'observaciones_internas', 'consentimiento_at', 'ip_hash'];
 
     protected $casts = ['documento_identidad' => 'encrypted', 'whatsapp' => 'encrypted', 'coautores' => 'array', 'consentimiento_at' => 'datetime'];
 
     protected $hidden = ['documento_identidad', 'whatsapp', 'manuscrito_path', 'carta_path', 'declaracion_path', 'constancia_estilo_path', 'ip_hash'];
+
+    /**
+     * Nombre y apellidos juntos, tal como se declararon el día del envío.
+     *
+     * Mismo criterio que en Autor: separados para citar e indexar, reunidos
+     * para dirigirse a la persona. Y se leen de las columnas del envío, nunca
+     * de la cuenta: el manuscrito guarda copia de lo que se declaró entonces,
+     * y esa copia es lo que lo convierte en evidencia.
+     */
+    public function getNombreCompletoAttribute(): string
+    {
+        return trim($this->nombres.' '.($this->apellidos ?? ''));
+    }
 
     public function revista(): BelongsTo
     {

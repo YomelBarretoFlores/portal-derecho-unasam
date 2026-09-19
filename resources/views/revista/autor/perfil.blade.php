@@ -26,19 +26,24 @@
 
             <div class="grid gap-5 md:grid-cols-2">
                 @foreach ([
-                    ['nombres', 'Nombres y apellidos', 'text', true],
+                    ['nombres', 'Nombres', 'text', true],
+                    ['apellidos', 'Apellidos', 'text', true],
                     ['documento_identidad', 'DNI o pasaporte', 'text', true],
                     ['afiliacion', 'Afiliación institucional', 'text', true],
                     ['ciudad', 'Ciudad', 'text', true],
-                    ['pais', 'País', 'text', true],
+                    ['pais', 'País', 'pais', true],
                     ['whatsapp', 'WhatsApp con código de país', 'tel', true],
                     ['orcid', 'ORCID (opcional)', 'text', false],
                 ] as [$name, $label, $type, $obligatorio])
-                    <label class="block" for="perfil-{{ $name }}">
-                        <span class="campo-etiqueta">{{ $label }}</span>
-                        <input id="perfil-{{ $name }}" type="{{ $type }}" name="{{ $name }}"
-                               value="{{ old($name, $autor->{$name}) }}" @required($obligatorio) class="campo mt-2">
-                    </label>
+                    @if ($type === 'pais')
+                        <x-campo-pais id="perfil-pais" :etiqueta="$label" :valor="$autor->pais" />
+                    @else
+                        <label class="block" for="perfil-{{ $name }}">
+                            <span class="campo-etiqueta">{{ $label }}</span>
+                            <input id="perfil-{{ $name }}" type="{{ $type }}" name="{{ $name }}"
+                                   value="{{ old($name, $autor->{$name}) }}" @required($obligatorio) class="campo mt-2">
+                        </label>
+                    @endif
                 @endforeach
 
                 <label class="block md:col-span-2">

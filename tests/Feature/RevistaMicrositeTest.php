@@ -264,7 +264,7 @@ class RevistaMicrositeTest extends TestCase
     /** @return array<string, mixed> */
     private function submissionData(int $linea): array
     {
-        return ['nombres' => 'Autora de Prueba', 'documento_identidad' => '87654321', 'afiliacion' => 'Universidad de Prueba', 'ciudad' => 'Huaraz', 'pais' => 'Perú', 'email_institucional' => 'autor@universidad.edu.pe', 'whatsapp' => '+51950061184', 'orcid' => '0000-0002-1825-0097', 'tipo_contribucion' => 'articulo_original', 'revista_linea_investigacion_id' => $linea, 'titulo' => 'Título de prueba', 'resumen' => 'Resumen breve para la evaluación editorial.', 'coautores' => ['Coautor Uno'], 'manuscrito' => $this->docx('manuscrito.docx'), 'carta' => $this->docx('carta.docx'), 'declaracion' => $this->docx('declaracion.docx'), 'constancia_estilo' => UploadedFile::fake()->create('constancia.pdf', 5, 'application/pdf'), 'consentimiento' => '1'];
+        return ['nombres' => 'Autora', 'apellidos' => 'de Prueba', 'documento_identidad' => '87654321', 'afiliacion' => 'Universidad de Prueba', 'ciudad' => 'Huaraz', 'pais' => 'Perú', 'email_institucional' => 'autor@universidad.edu.pe', 'whatsapp' => '+51950061184', 'orcid' => '0000-0002-1825-0097', 'tipo_contribucion' => 'articulo_original', 'revista_linea_investigacion_id' => $linea, 'titulo' => 'Título de prueba', 'resumen' => 'Resumen breve para la evaluación editorial.', 'coautores' => ['Coautor Uno'], 'manuscrito' => $this->docx('manuscrito.docx'), 'carta' => $this->docx('carta.docx'), 'declaracion' => $this->docx('declaracion.docx'), 'constancia_estilo' => UploadedFile::fake()->create('constancia.pdf', 5, 'application/pdf'), 'consentimiento' => '1'];
     }
 
     private function docx(string $name): UploadedFile

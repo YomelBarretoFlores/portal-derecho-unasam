@@ -68,7 +68,7 @@ class EnvioConCuentaTest extends TestCase
     private function autor(array $extra = []): Autor
     {
         $autor = Autor::query()->create([
-            'nombres' => 'Ana Ramírez', 'email' => 'ana.ramirez@unasam.edu.pe',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'email' => 'ana.ramirez@unasam.edu.pe',
             'password' => 'Manuscrito2026clave', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'whatsapp' => '+51950061184', ...$extra,
@@ -99,7 +99,7 @@ class EnvioConCuentaTest extends TestCase
     private function datosDeAutorEnElFormulario(): array
     {
         return [
-            'nombres' => 'Ana Ramírez', 'documento_identidad' => '45781236',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'email_institucional' => 'ana.ramirez@unasam.edu.pe', 'whatsapp' => '+51950061184',
         ];
@@ -112,13 +112,18 @@ class EnvioConCuentaTest extends TestCase
         $html = $this->get(route('revista.envios'))->assertOk()->getContent();
         $this->assertSame(4, preg_match_all('/data-paso(?![\w-])/', $html));
         $this->assertStringContainsString('name="nombres"', $html);
+        $this->assertStringContainsString('name="apellidos"', $html);
+        // El país también aquí sale de la lista: si el formulario anónimo
+        // siguiera siendo texto libre, la mitad de los envíos escaparía a la
+        // normalización por el único camino que hoy está abierto.
+        $this->assertStringContainsString('<option value="Perú"', $html);
 
         $this->post(route('revista.envios.store'), [...$this->datosDeAutorEnElFormulario(), ...$this->manuscrito()])
             ->assertRedirect(route('revista.envios'));
 
         $envio = RevistaEnvio::query()->firstOrFail();
         $this->assertNull($envio->autor_id);
-        $this->assertSame('Ana Ramírez', $envio->nombres);
+        $this->assertSame('Ana Ramírez', $envio->nombre_completo);
     }
 
     public function test_with_accounts_a_guest_is_invited_to_identify_instead_of_seeing_the_form(): void
@@ -185,7 +190,11 @@ class EnvioConCuentaTest extends TestCase
         $envio = RevistaEnvio::query()->firstOrFail();
 
         $this->assertSame($autor->id, $envio->autor_id);
-        $this->assertSame('Ana Ramírez', $envio->nombres);
+        $this->assertSame('Ana Ramírez', $envio->nombre_completo);
+        // Copiados por separado, no reunidos en una sola columna: es lo que
+        // permitirá citar «Ramírez, A.» sin tener que adivinar el corte.
+        $this->assertSame('Ana', $envio->nombres);
+        $this->assertSame('Ramírez', $envio->apellidos);
         $this->assertSame('ana.ramirez@unasam.edu.pe', $envio->email_institucional);
         $this->assertSame('45781236', $envio->documento_identidad);
     }
@@ -198,7 +207,7 @@ class EnvioConCuentaTest extends TestCase
         $this->actingAs($autor, 'autor')->post(route('revista.envios.store'), $this->manuscrito());
         $envio = RevistaEnvio::query()->firstOrFail();
 
-        $autor->update(['afiliacion' => 'Otra universidad', 'nombres' => 'Ana Ramírez Vega']);
+        $autor->update(['afiliacion' => 'Otra universidad', 'nombres' => 'Ana', 'apellidos' => 'Ramírez Vega']);
 
         /*
          * Esto es lo que convierte el envío en evidencia. Si los datos se
@@ -207,7 +216,7 @@ class EnvioConCuentaTest extends TestCase
          * el día que se marcó «consentimiento_at»—.
          */
         $this->assertSame('UNASAM', $envio->refresh()->afiliacion);
-        $this->assertSame('Ana Ramírez', $envio->nombres);
+        $this->assertSame('Ana Ramírez', $envio->nombre_completo);
     }
 
     public function test_author_data_posted_by_hand_is_ignored(): void
@@ -218,7 +227,7 @@ class EnvioConCuentaTest extends TestCase
         $this->actingAs($autor, 'autor')->post(route('revista.envios.store'), [
             ...$this->manuscrito(),
             // Lo que escribiría alguien añadiendo campos desde el navegador.
-            'nombres' => 'Otra Persona',
+            'nombres' => 'Otra', 'apellidos' => 'Persona',
             'email_institucional' => 'otra.persona@unasam.edu.pe',
             'documento_identidad' => '99999999',
             'autor_id' => 99999,
@@ -226,7 +235,7 @@ class EnvioConCuentaTest extends TestCase
 
         $envio = RevistaEnvio::query()->firstOrFail();
 
-        $this->assertSame('Ana Ramírez', $envio->nombres);
+        $this->assertSame('Ana Ramírez', $envio->nombre_completo);
         $this->assertSame('ana.ramirez@unasam.edu.pe', $envio->email_institucional);
         $this->assertSame($autor->id, $envio->autor_id);
     }

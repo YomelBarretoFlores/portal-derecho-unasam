@@ -39,7 +39,7 @@ class EditRevistaEnvio extends EditRecord
         $data['lineaInvestigacion']['nombre'] = $this->record->lineaInvestigacion?->nombre;
         // Igual que la línea de investigación: viene de una relación, así que
         // attributesToArray() no lo trae y hay que ponerlo a mano.
-        $data['autor']['nombres'] = $this->record->autor?->nombres;
+        $data['autor']['nombre_completo'] = $this->record->autor?->nombre_completo;
         $data['autor']['email'] = $this->record->autor?->email;
         $data['tipo_contribucion'] = RevistaEnvio::TIPOS[$this->record->tipo_contribucion]
             ?? $this->record->tipo_contribucion;
@@ -59,7 +59,7 @@ class EditRevistaEnvio extends EditRecord
             Action::make('correo')->label('Responder por correo')->icon('heroicon-o-envelope')->color('gray')
                 ->url(fn (): string => 'mailto:'.$this->record->email_institucional
                     .'?subject='.rawurlencode('Revista Derecho y Cultura · '.$this->record->codigo_seguimiento)
-                    .'&body='.rawurlencode("Estimado/a {$this->record->nombres}:\n\nRespecto de su envío {$this->record->codigo_seguimiento}:\n\n")),
+                    .'&body='.rawurlencode("Estimado/a {$this->record->nombre_completo}:\n\nRespecto de su envío {$this->record->codigo_seguimiento}:\n\n")),
         ];
     }
 

@@ -61,7 +61,7 @@ class CuentasDeAutorTest extends TestCase
     private function datosDeRegistro(array $extra = []): array
     {
         return [
-            'nombres' => 'Ana Ramírez',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez',
             'email' => 'ana.ramirez@unasam.edu.pe',
             'password' => 'Manuscrito2026clave',
             'password_confirmation' => 'Manuscrito2026clave',
@@ -78,7 +78,7 @@ class CuentasDeAutorTest extends TestCase
     private function autorRegistrado(array $extra = []): Autor
     {
         $autor = Autor::query()->create([
-            'nombres' => 'Ana Ramírez',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez',
             'email' => 'ana.ramirez@unasam.edu.pe',
             'password' => 'Manuscrito2026clave',
             'documento_identidad' => '45781236',
@@ -190,7 +190,7 @@ class CuentasDeAutorTest extends TestCase
         $autor = $this->autorRegistrado();
 
         $this->actingAs($autor, 'autor')->post(route('revista.autor.perfil.guardar'), [
-            'nombres' => 'Ana Ramírez Vega',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez Vega',
             'documento_identidad' => '45781236',
             'afiliacion' => 'Universidad Nacional Santiago Antúnez de Mayolo',
             'ciudad' => 'Huaraz', 'pais' => 'Perú',
@@ -199,7 +199,7 @@ class CuentasDeAutorTest extends TestCase
         ])->assertRedirect(route('revista.autor.perfil'))->assertSessionHasNoErrors();
 
         $autor->refresh();
-        $this->assertSame('Ana Ramírez Vega', $autor->nombres);
+        $this->assertSame('Ana Ramírez Vega', $autor->nombre_completo);
         $this->assertSame('0000-0002-1825-0097', $autor->orcid);
     }
 
@@ -208,7 +208,7 @@ class CuentasDeAutorTest extends TestCase
         $autor = $this->autorRegistrado();
 
         $this->actingAs($autor, 'autor')->post(route('revista.autor.perfil.guardar'), [
-            'nombres' => 'Ana Ramírez', 'documento_identidad' => '45781236',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'whatsapp' => '950061184',
         ])->assertSessionHasErrors('whatsapp');

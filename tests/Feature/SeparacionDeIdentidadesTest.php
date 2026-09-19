@@ -33,7 +33,7 @@ class SeparacionDeIdentidadesTest extends TestCase
     private function autor(array $extra = []): Autor
     {
         $autor = Autor::query()->create([
-            'nombres' => 'Ana Ramírez',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez',
             'email' => 'ana.ramirez@unasam.edu.pe',
             'password' => 'Manuscrito2026clave',
             'documento_identidad' => '45781236',

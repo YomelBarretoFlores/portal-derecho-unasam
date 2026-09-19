@@ -56,7 +56,7 @@ class CodigoDeSeguimientoTest extends TestCase
     private function datos(int $lineaId): array
     {
         return [
-            'nombres' => 'Ana Ramírez Cruz',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez Cruz',
             'documento_identidad' => '87654321',
             'afiliacion' => 'UNASAM',
             'ciudad' => 'Huaraz',

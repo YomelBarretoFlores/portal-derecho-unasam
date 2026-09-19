@@ -161,7 +161,7 @@ class RevistaPanelTest extends TestCase
     {
         return RevistaEnvio::query()->create([
             'revista_id' => $revista->id, 'codigo_seguimiento' => 'DYC-'.strtoupper(substr(md5($estado.uniqid()), 0, 12)),
-            'nombres' => 'Autora QA', 'documento_identidad' => '12345678', 'afiliacion' => 'UNASAM',
+            'nombres' => 'Autora', 'apellidos' => 'QA', 'documento_identidad' => '12345678', 'afiliacion' => 'UNASAM',
             'ciudad' => 'Huaraz', 'pais' => 'Perú', 'email_institucional' => 'autora@unasam.edu.pe',
             'whatsapp' => '+51999999999', 'tipo_contribucion' => 'ensayo', 'titulo' => 'Ensayo QA',
             'resumen' => 'Resumen', 'manuscrito_path' => 'a.docx', 'carta_path' => 'b.docx',

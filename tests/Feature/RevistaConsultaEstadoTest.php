@@ -197,7 +197,7 @@ class RevistaConsultaEstadoTest extends TestCase
 
         return RevistaEnvio::query()->create([
             'revista_id' => $revista->id, 'revista_linea_investigacion_id' => $linea->id,
-            'codigo_seguimiento' => 'DYC-ABCDEFGHIJKL', 'nombres' => 'Autora QA',
+            'codigo_seguimiento' => 'DYC-ABCDEFGHIJKL', 'nombres' => 'Autora', 'apellidos' => 'QA',
             'documento_identidad' => '87654321', 'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz',
             'pais' => 'Perú', 'email_institucional' => 'autora@unasam.edu.pe',
             'whatsapp' => '+51950061184', 'tipo_contribucion' => 'ensayo',

@@ -191,7 +191,7 @@
                          exactamente lo que va a quedar escrito en su expediente. --}}
                     <div class="tarjeta p-7 md:p-8">
                         <p class="eyebrow">Envías como</p>
-                        <h2 class="mt-3 text-2xl">{{ $autor->nombres }}</h2>
+                        <h2 class="mt-3 text-2xl">{{ $autor->nombre_completo }}</h2>
                         <dl class="mt-5 grid gap-4 sm:grid-cols-2">
                             <div class="dato"><dt>Correo institucional</dt><dd class="mt-1">{{ $autor->email }}</dd></div>
                             <div class="dato"><dt>Afiliación</dt><dd class="mt-1">{{ $autor->afiliacion }}</dd></div>
@@ -208,7 +208,7 @@
                 @else
                     <div data-paso>
                         <fieldset class="tarjeta grid gap-5 p-7 md:grid-cols-2 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-900">Datos del autor</legend>
-                            @foreach([['nombres','Nombres y apellidos','text'],['documento_identidad','DNI o pasaporte','text'],['afiliacion','Afiliación institucional','text'],['ciudad','Ciudad','text'],['pais','País','text'],['email_institucional','Correo institucional','email'],['whatsapp','WhatsApp con código de país','tel'],['orcid','ORCID (opcional)','text']] as [$name,$label,$type])<label class="block"><span class="campo-etiqueta">{{ $label }}</span><input type="{{ $type }}" name="{{ $name }}" value="{{ old($name) }}" @required($name!=='orcid') class="campo mt-2"></label>@endforeach
+                            @foreach([['nombres','Nombres','text'],['apellidos','Apellidos','text'],['documento_identidad','DNI o pasaporte','text'],['afiliacion','Afiliación institucional','text'],['ciudad','Ciudad','text'],['pais','País','pais'],['email_institucional','Correo institucional','email'],['whatsapp','WhatsApp con código de país','tel'],['orcid','ORCID (opcional)','text']] as [$name,$label,$type])@if($type==='pais')<x-campo-pais :etiqueta="$label" />@else<label class="block"><span class="campo-etiqueta">{{ $label }}</span><input type="{{ $type }}" name="{{ $name }}" value="{{ old($name) }}" @required($name!=='orcid') class="campo mt-2"></label>@endif@endforeach
                         </fieldset>
                     </div>
                 @endif

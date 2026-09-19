@@ -7,6 +7,7 @@ use App\Filament\Resources\RevistaMiembros\Pages\EditRevistaMiembro;
 use App\Filament\Resources\RevistaMiembros\Pages\ListRevistaMiembros;
 use App\Models\Revista;
 use App\Models\RevistaMiembro;
+use App\Support\Paises;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -50,7 +51,10 @@ class RevistaMiembroResource extends Resource
                     TextInput::make('grado')->placeholder('Dra., Dr., PhD., Mag., Est.'),
                     TextInput::make('nombre')->required()->maxLength(255),
                     TextInput::make('afiliacion')->label('Afiliación institucional')->columnSpanFull(),
-                    TextInput::make('pais')->label('País'),
+                    // Lista, no texto libre: en los datos del comité ya había
+                    // países escritos en inglés. Ver App\Support\Paises.
+                    Select::make('pais')->label('País')->searchable()
+                        ->options(fn (?string $state): array => Paises::paraSelect($state)),
                     TextInput::make('orden')->numeric()->default(0)->minValue(0),
                     TextInput::make('orcid')->label('ORCID')->placeholder('0000-0000-0000-0000'),
                     TextInput::make('email')->label('Correo institucional')->email(),

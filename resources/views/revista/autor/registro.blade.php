@@ -22,21 +22,26 @@
 
             <div class="grid gap-5 md:grid-cols-2">
                 @foreach ([
-                    ['nombres', 'Nombres y apellidos', 'text', true, 'name'],
+                    ['nombres', 'Nombres', 'text', true, 'given-name'],
+                    ['apellidos', 'Apellidos', 'text', true, 'family-name'],
                     ['email', 'Correo institucional', 'email', true, 'username'],
                     ['documento_identidad', 'DNI o pasaporte', 'text', true, 'off'],
                     ['afiliacion', 'Afiliación institucional', 'text', true, 'organization'],
                     ['ciudad', 'Ciudad', 'text', true, 'address-level2'],
-                    ['pais', 'País', 'text', true, 'country-name'],
+                    ['pais', 'País', 'pais', true, 'country-name'],
                     ['whatsapp', 'WhatsApp con código de país', 'tel', true, 'tel'],
                     ['orcid', 'ORCID (opcional)', 'text', false, 'off'],
                 ] as [$name, $label, $type, $obligatorio, $autocomplete])
-                    <label class="block" for="registro-{{ $name }}">
-                        <span class="campo-etiqueta">{{ $label }}</span>
-                        <input id="registro-{{ $name }}" type="{{ $type }}" name="{{ $name }}"
-                               value="{{ old($name) }}" @required($obligatorio)
-                               autocomplete="{{ $autocomplete }}" class="campo mt-2">
-                    </label>
+                    @if ($type === 'pais')
+                        <x-campo-pais id="registro-pais" :etiqueta="$label" />
+                    @else
+                        <label class="block" for="registro-{{ $name }}">
+                            <span class="campo-etiqueta">{{ $label }}</span>
+                            <input id="registro-{{ $name }}" type="{{ $type }}" name="{{ $name }}"
+                                   value="{{ old($name) }}" @required($obligatorio)
+                                   autocomplete="{{ $autocomplete }}" class="campo mt-2">
+                        </label>
+                    @endif
                 @endforeach
             </div>
 

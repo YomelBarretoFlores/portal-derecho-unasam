@@ -199,10 +199,11 @@ class BitacoraDeEnvios
             'actor_id' => $actor?->getKey(),
             // Copia del nombre: sobrevive a que esa cuenta se borre algún día.
             // Las dos identidades nombran su campo distinto: «name» en los
-            // usuarios del panel, «nombres» en las cuentas de autor. La columna
+            // usuarios del panel, «nombres»+«apellidos» —reunidos en
+            // «nombre_completo»— en las cuentas de autor. La columna
             // es polimórfica, así que preguntar solo por «name» dejaba el
             // expediente diciendo «El sistema» en cuanto el actor fuera un autor.
-            'actor_nombre' => $actor?->getAttribute('name') ?? $actor?->getAttribute('nombres'),
+            'actor_nombre' => $actor?->getAttribute('name') ?? $actor?->getAttribute('nombre_completo'),
             'nota_publica' => $datos['nota_publica'] ?? null,
             'nota_interna' => $datos['nota_interna'] ?? null,
             'visible_para_autor' => $datos['visible_para_autor'] ?? true,

@@ -42,7 +42,7 @@ class RevistaEnviosRecientes extends TableWidget
             ->emptyStateDescription('Los manuscritos enviados desde el portal público aparecerán aquí.')
             ->columns([
                 TextColumn::make('codigo_seguimiento')->label('Código')->searchable()->copyable(),
-                TextColumn::make('nombres')->label('Autor')->searchable(),
+                TextColumn::make('nombre_completo')->label('Autor')->searchable(['nombres', 'apellidos']),
                 TextColumn::make('titulo')->label('Título')->limit(40)->wrap(),
                 TextColumn::make('estado')->label('Estado')->badge()
                     ->formatStateUsing(fn (string $state): string => RevistaEnvio::ESTADOS[$state] ?? $state),

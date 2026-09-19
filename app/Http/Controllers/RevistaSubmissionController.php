@@ -8,6 +8,7 @@ use App\Models\RevistaEnvioVersion;
 use App\Services\CuentasDeAutorService;
 use App\Services\RevistaService;
 use App\Services\RevistaSubmissionService;
+use App\Support\Paises;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -82,7 +83,7 @@ class RevistaSubmissionController extends Controller
              * se arreglan es el perfil, no este formulario: por eso se le manda
              * allí en vez de enseñarle un error que no podría corregir aquí.
              */
-            $comprobacion = Validator::make($declarados, $this->reglasDelAutor());
+            $comprobacion = Validator::make($declarados, $this->reglasDelAutor($declarados['pais'] ?? null));
 
             if ($comprobacion->fails()) {
                 return to_route('revista.autor.perfil')
@@ -126,14 +127,15 @@ class RevistaSubmissionController extends Controller
      *
      * @return array<string, array<int, mixed>>
      */
-    private function reglasDelAutor(): array
+    private function reglasDelAutor(?string $paisActual = null): array
     {
         return [
             'nombres' => ['required', 'string', 'max:255'],
+            'apellidos' => ['required', 'string', 'max:255'],
             'documento_identidad' => ['required', 'string', 'min:6', 'max:20'],
             'afiliacion' => ['required', 'string', 'max:255'],
             'ciudad' => ['required', 'string', 'max:120'],
-            'pais' => ['required', 'string', 'max:120'],
+            'pais' => ['required', 'string', Paises::regla($paisActual)],
             'email_institucional' => ['required', 'email:rfc', 'max:255', function (string $attribute, mixed $value, \Closure $fail): void {
                 $domain = Str::lower(Str::afterLast((string) $value, '@'));
                 if (in_array($domain, config('submissions.personal_email_domains', []), true)) {

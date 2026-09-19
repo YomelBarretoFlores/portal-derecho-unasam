@@ -48,7 +48,7 @@ class BitacoraDeEnviosTest extends TestCase
         return RevistaEnvio::query()->create([
             'revista_id' => $this->revista()->id,
             'codigo_seguimiento' => 'DYC-ABCDEFGHIJKL',
-            'nombres' => 'Ana Ramírez', 'documento_identidad' => '45781236',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'email_institucional' => 'ana.ramirez@unasam.edu.pe', 'whatsapp' => '+51950061184',
             'tipo_contribucion' => 'ensayo', 'titulo' => 'Pluralismo jurídico en Áncash',
@@ -77,7 +77,7 @@ class BitacoraDeEnviosTest extends TestCase
         ]);
 
         $envio = app(RevistaSubmissionService::class)->create($this->revista(), [
-            'nombres' => 'Ana Ramírez', 'documento_identidad' => '45781236',
+            'nombres' => 'Ana', 'apellidos' => 'Ramírez', 'documento_identidad' => '45781236',
             'afiliacion' => 'UNASAM', 'ciudad' => 'Huaraz', 'pais' => 'Perú',
             'email_institucional' => 'ana.ramirez@unasam.edu.pe', 'whatsapp' => '+51950061184',
             'tipo_contribucion' => 'ensayo', 'titulo' => 'Título', 'resumen' => 'Resumen.',

@@ -77,7 +77,7 @@ class MovimientoEnElEnvio extends Notification implements ShouldQueue
         $envio = $this->evento->envio;
         $mensaje = (new MailMessage)
             ->subject(self::AVISABLES[$this->evento->tipo].' · '.$envio->codigo_seguimiento)
-            ->greeting('Estimado/a '.$envio->nombres.':')
+            ->greeting('Estimado/a '.$envio->nombre_completo.':')
             ->line($this->entradilla($envio->titulo));
 
         if ($this->evento->nota_publica) {
