@@ -8,6 +8,7 @@ use App\Models\Revista;
 use App\Support\Paises;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use ReflectionClass;
 use Tests\TestCase;
 
 /**
@@ -171,6 +172,62 @@ class NombreYPaisDeclaradosTest extends TestCase
         );
     }
 
+    /**
+     * El catálogo no puede ser solo de estados soberanos.
+     *
+     * Con texto libre, una coautora de la Universidad de Puerto Rico se
+     * registraba sin más. Con un desplegable cerrado que no la incluya, no
+     * puede registrarse ni enviar: el desplegable es la única entrada y la
+     * regla no admite nada fuera de la lista. Una lista incompleta no es un
+     * catálogo, es una puerta cerrada.
+     */
+    public function test_an_author_from_a_territory_that_is_not_a_sovereign_state_can_register(): void
+    {
+        foreach (['Puerto Rico', 'Taiwán', 'Hong Kong', 'Kosovo'] as $territorio) {
+            $this->assertTrue(
+                Paises::existe($territorio),
+                "El catálogo deja fuera {$territorio}, así que nadie de allí puede registrarse.",
+            );
+        }
+
+        $this->post(route('revista.autor.registro.crear'), $this->registro([
+            'pais' => 'Puerto Rico',
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame('Puerto Rico', Autor::query()->firstOrFail()->pais);
+    }
+
+    /**
+     * Invariantes del catálogo, que a mano no se ven.
+     *
+     * El que de verdad importa es el tercero: si una equivalencia apuntara a
+     * un nombre que no está en la lista, normaliza() devolvería algo que la
+     * propia validación rechazaría después.
+     */
+    public function test_the_catalogue_is_internally_consistent(): void
+    {
+        $lista = Paises::LISTA;
+
+        $this->assertSame(array_unique($lista), $lista, 'Hay países repetidos en el catálogo.');
+
+        $claves = [];
+        foreach ($lista as $pais) {
+            $claves[Paises::clave($pais)][] = $pais;
+        }
+        $colisiones = array_filter($claves, fn (array $v): bool => count($v) > 1);
+        $this->assertSame([], $colisiones, 'Dos países se confunden al quitar tildes y mayúsculas: normaliza() sería ambigua.');
+
+        $equivalencias = (new ReflectionClass(Paises::class))->getConstant('EQUIVALENCIAS');
+        $huerfanas = array_filter($equivalencias, fn (string $destino): bool => ! in_array($destino, $lista, true));
+        $this->assertSame([], $huerfanas, 'Una equivalencia apunta a un país que no está en el catálogo.');
+
+        $inalcanzables = array_filter(
+            array_keys($equivalencias),
+            fn (string $clave): bool => $clave !== Paises::clave($clave),
+        );
+        $this->assertSame([], $inalcanzables, 'Hay claves de equivalencia que la comparación nunca va a alcanzar.');
+    }
+
     public function test_the_catalogue_brings_what_was_written_by_hand_to_one_spelling(): void
     {
         $this->assertSame('Perú', Paises::normaliza('PERU'));
@@ -178,6 +235,23 @@ class NombreYPaisDeclaradosTest extends TestCase
         $this->assertSame('España', Paises::normaliza('Spain'));
         $this->assertSame('Estados Unidos', Paises::normaliza('United States'));
         $this->assertSame('Países Bajos', Paises::normaliza('Netherlands'));
+
+        // Las que se colaban porque el plegado no quitaba la puntuación ni los
+        // espacios, y las que no se parecen a su nombre en español.
+        $this->assertSame('Estados Unidos', Paises::normaliza('EE.UU'));
+        $this->assertSame('Estados Unidos', Paises::normaliza('U.S.A.'));
+        $this->assertSame('Reino Unido', Paises::normaliza('U.K.'));
+        $this->assertSame('Vietnam', Paises::normaliza('Viet Nam'));
+        $this->assertSame('Bangladés', Paises::normaliza('Bangladesh'));
+        $this->assertSame('Bielorrusia', Paises::normaliza('Belarus'));
+        $this->assertSame('Baréin', Paises::normaliza('Bahrain'));
+        $this->assertSame('Costa de Marfil', Paises::normaliza("Côte d'Ivoire"));
+        $this->assertSame('Esuatini', Paises::normaliza('Swaziland'));
+        $this->assertSame('Turquía', Paises::normaliza('Türkiye'));
+        $this->assertSame('Myanmar', Paises::normaliza('Birmania'));
+        $this->assertSame('Timor Oriental', Paises::normaliza('Timor-Leste'));
+        $this->assertSame('Curazao', Paises::normaliza('Curaçao'));
+        $this->assertSame('Macedonia del Norte', Paises::normaliza('North Macedonia'));
 
         // Lo que no reconoce lo deja como está: inventar un país porque se
         // parece a otro sería peor que no tocarlo.

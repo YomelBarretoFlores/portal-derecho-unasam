@@ -51,10 +51,34 @@ class RevistaMiembroResource extends Resource
                     TextInput::make('grado')->placeholder('Dra., Dr., PhD., Mag., Est.'),
                     TextInput::make('nombre')->required()->maxLength(255),
                     TextInput::make('afiliacion')->label('Afiliación institucional')->columnSpanFull(),
-                    // Lista, no texto libre: en los datos del comité ya había
-                    // países escritos en inglés. Ver App\Support\Paises.
+                    /*
+                     * Lista, no texto libre: en los datos del comité ya había
+                     * países escritos en inglés. Ver App\Support\Paises.
+                     *
+                     * «getOptionLabelUsing» es un seguro, no un arreglo: el
+                     * closure de options() ya recibe el estado correcto y un
+                     * país anterior al catálogo se guarda bien sin él —está
+                     * comprobado—. Pero eso depende de que Filament reevalúe
+                     * el closure en los tres momentos justos, uno de ellos al
+                     * VALIDAR, porque genera solo una regla «in:» a partir de
+                     * las opciones. Con esta línea esa regla no llega a
+                     * existir, y deja de depender de un detalle interno.
+                     *
+                     * «optionsLimit» sí hace falta: el valor por omisión es 50,
+                     * y el desplegable enseñaría 50 de más de doscientos países
+                     * hasta que alguien se pusiera a teclear.
+                     *
+                     * «mixed $state» y no «?string»: el cast de Filament
+                     * convierte a entero cualquier valor de solo dígitos, así
+                     * que un tipado estricto sería un error en cuanto alguien
+                     * añadiera declare(strict_types=1) a este fichero.
+                     */
                     Select::make('pais')->label('País')->searchable()
-                        ->options(fn (?string $state): array => Paises::paraSelect($state)),
+                        ->options(fn (mixed $state): array => Paises::paraSelect(
+                            is_string($state) ? $state : null,
+                        ))
+                        ->getOptionLabelUsing(fn (?string $value): ?string => $value)
+                        ->optionsLimit(250),
                     TextInput::make('orden')->numeric()->default(0)->minValue(0),
                     TextInput::make('orcid')->label('ORCID')->placeholder('0000-0000-0000-0000'),
                     TextInput::make('email')->label('Correo institucional')->email(),

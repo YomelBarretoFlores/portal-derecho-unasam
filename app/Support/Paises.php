@@ -25,41 +25,60 @@ final class Paises
     /**
      * Nombres canónicos, en orden alfabético español.
      *
+     * No son solo los estados soberanos. Están también los territorios que de
+     * hecho firman artículos y tienen universidad propia —Taiwán, Puerto Rico,
+     * Hong Kong, Macao, Kosovo, los departamentos franceses de ultramar—,
+     * porque una lista cerrada que se los deje fuera no es un catálogo: es una
+     * puerta cerrada. Con texto libre una coautora de la Universidad de Puerto
+     * Rico podía registrarse; con un desplegable incompleto, no.
+     *
+     * Y por eso NO hay opción «Otro»: eso devolvería el texto libre por la
+     * puerta de atrás, que es lo que este catálogo viene a cerrar. Si falta un
+     * sitio, se añade aquí.
+     *
      * @var array<int, string>
      */
     public const LISTA = [
-        'Afganistán', 'Albania', 'Alemania', 'Andorra', 'Angola', 'Antigua y Barbuda',
-        'Arabia Saudita', 'Argelia', 'Argentina', 'Armenia', 'Australia', 'Austria',
-        'Azerbaiyán', 'Bahamas', 'Bangladés', 'Barbados', 'Baréin', 'Bélgica', 'Belice',
-        'Benín', 'Bielorrusia', 'Bolivia', 'Bosnia y Herzegovina', 'Botsuana', 'Brasil',
-        'Brunéi', 'Bulgaria', 'Burkina Faso', 'Burundi', 'Bután', 'Cabo Verde', 'Camboya',
-        'Camerún', 'Canadá', 'Catar', 'Chad', 'Chequia', 'Chile', 'China', 'Chipre',
-        'Colombia', 'Comoras', 'Corea del Norte', 'Corea del Sur', 'Costa de Marfil',
-        'Costa Rica', 'Croacia', 'Cuba', 'Dinamarca', 'Dominica', 'Ecuador', 'Egipto',
-        'El Salvador', 'Emiratos Árabes Unidos', 'Eritrea', 'Eslovaquia', 'Eslovenia',
-        'España', 'Estados Unidos', 'Estonia', 'Esuatini', 'Etiopía', 'Filipinas',
-        'Finlandia', 'Fiyi', 'Francia', 'Gabón', 'Gambia', 'Georgia', 'Ghana', 'Granada',
-        'Grecia', 'Guatemala', 'Guinea', 'Guinea-Bisáu', 'Guinea Ecuatorial', 'Guyana',
-        'Haití', 'Honduras', 'Hungría', 'India', 'Indonesia', 'Irak', 'Irán', 'Irlanda',
-        'Islandia', 'Islas Marshall', 'Islas Salomón', 'Israel', 'Italia', 'Jamaica',
-        'Japón', 'Jordania', 'Kazajistán', 'Kenia', 'Kirguistán', 'Kiribati', 'Kuwait',
-        'Laos', 'Lesoto', 'Letonia', 'Líbano', 'Liberia', 'Libia', 'Liechtenstein',
-        'Lituania', 'Luxemburgo', 'Madagascar', 'Malasia', 'Malaui', 'Maldivas', 'Malí',
-        'Malta', 'Marruecos', 'Mauricio', 'Mauritania', 'México', 'Micronesia', 'Moldavia',
-        'Mónaco', 'Mongolia', 'Montenegro', 'Mozambique', 'Myanmar', 'Namibia', 'Nauru',
-        'Nepal', 'Nicaragua', 'Níger', 'Nigeria', 'Noruega', 'Nueva Zelanda', 'Omán',
-        'Países Bajos', 'Pakistán', 'Palaos', 'Palestina', 'Panamá', 'Papúa Nueva Guinea',
-        'Paraguay', 'Perú', 'Polonia', 'Portugal', 'Reino Unido',
-        'República Centroafricana', 'República del Congo',
-        'República Democrática del Congo', 'República Dominicana', 'Ruanda', 'Rumanía',
-        'Rusia', 'Samoa', 'San Cristóbal y Nieves', 'San Marino',
-        'San Vicente y las Granadinas', 'Santa Lucía', 'Santo Tomé y Príncipe', 'Senegal',
-        'Serbia', 'Seychelles', 'Sierra Leona', 'Singapur', 'Siria', 'Somalia',
-        'Sri Lanka', 'Sudáfrica', 'Sudán', 'Sudán del Sur', 'Suecia', 'Suiza', 'Surinam',
-        'Tailandia', 'Tanzania', 'Tayikistán', 'Timor Oriental', 'Togo', 'Tonga',
+        'Afganistán', 'Albania', 'Alemania', 'Andorra', 'Angola', 'Anguila',
+        'Antigua y Barbuda', 'Arabia Saudita', 'Argelia', 'Argentina', 'Armenia', 'Aruba',
+        'Australia', 'Austria', 'Azerbaiyán', 'Bahamas', 'Bangladés', 'Barbados', 'Baréin',
+        'Bélgica', 'Belice', 'Benín', 'Bermudas', 'Bielorrusia', 'Bolivia', 'Bonaire',
+        'Bosnia y Herzegovina', 'Botsuana', 'Brasil', 'Brunéi', 'Bulgaria', 'Burkina Faso',
+        'Burundi', 'Bután', 'Cabo Verde', 'Camboya', 'Camerún', 'Canadá', 'Catar', 'Chad',
+        'Chequia', 'Chile', 'China', 'Chipre', 'Colombia', 'Comoras', 'Corea del Norte',
+        'Corea del Sur', 'Costa de Marfil', 'Costa Rica', 'Croacia', 'Cuba', 'Curazao',
+        'Dinamarca', 'Dominica', 'Ecuador', 'Egipto', 'El Salvador',
+        'Emiratos Árabes Unidos', 'Eritrea', 'Eslovaquia', 'Eslovenia', 'España',
+        'Estados Unidos', 'Estonia', 'Esuatini', 'Etiopía', 'Filipinas', 'Finlandia', 'Fiyi',
+        'Francia', 'Gabón', 'Gambia', 'Georgia', 'Ghana', 'Gibraltar', 'Granada', 'Grecia',
+        'Groenlandia', 'Guadalupe', 'Guam', 'Guatemala', 'Guayana Francesa', 'Guernsey',
+        'Guinea', 'Guinea Ecuatorial', 'Guinea-Bisáu', 'Guyana', 'Haití', 'Honduras',
+        'Hong Kong', 'Hungría', 'India', 'Indonesia', 'Irak', 'Irán', 'Irlanda',
+        'Isla de Man', 'Islandia', 'Islas Caimán', 'Islas Cook', 'Islas Feroe',
+        'Islas Malvinas', 'Islas Marianas del Norte', 'Islas Marshall', 'Islas Salomón',
+        'Islas Turcas y Caicos', 'Islas Vírgenes Británicas',
+        'Islas Vírgenes de los Estados Unidos', 'Israel', 'Italia', 'Jamaica', 'Japón',
+        'Jersey', 'Jordania', 'Kazajistán', 'Kenia', 'Kirguistán', 'Kiribati', 'Kosovo',
+        'Kuwait', 'Laos', 'Lesoto', 'Letonia', 'Líbano', 'Liberia', 'Libia', 'Liechtenstein',
+        'Lituania', 'Luxemburgo', 'Macao', 'Macedonia del Norte', 'Madagascar', 'Malasia',
+        'Malaui', 'Maldivas', 'Malí', 'Malta', 'Marruecos', 'Martinica', 'Mauricio',
+        'Mauritania', 'Mayotte', 'México', 'Micronesia', 'Moldavia', 'Mónaco', 'Mongolia',
+        'Montenegro', 'Montserrat', 'Mozambique', 'Myanmar', 'Namibia', 'Nauru', 'Nepal',
+        'Nicaragua', 'Níger', 'Nigeria', 'Niue', 'Noruega', 'Nueva Caledonia',
+        'Nueva Zelanda', 'Omán', 'Países Bajos', 'Pakistán', 'Palaos', 'Palestina', 'Panamá',
+        'Papúa Nueva Guinea', 'Paraguay', 'Perú', 'Polinesia Francesa', 'Polonia',
+        'Portugal', 'Puerto Rico', 'Reino Unido', 'República Centroafricana',
+        'República del Congo', 'República Democrática del Congo', 'República Dominicana',
+        'Reunión', 'Ruanda', 'Rumanía', 'Rusia', 'Sáhara Occidental', 'Samoa',
+        'Samoa Americana', 'San Bartolomé', 'San Cristóbal y Nieves', 'San Marino',
+        'San Martín', 'San Pedro y Miquelón', 'San Vicente y las Granadinas', 'Santa Elena',
+        'Santa Lucía', 'Santo Tomé y Príncipe', 'Senegal', 'Serbia', 'Seychelles',
+        'Sierra Leona', 'Singapur', 'Sint Maarten', 'Siria', 'Somalia', 'Sri Lanka',
+        'Sudáfrica', 'Sudán', 'Sudán del Sur', 'Suecia', 'Suiza', 'Surinam', 'Tailandia',
+        'Taiwán', 'Tanzania', 'Tayikistán', 'Timor Oriental', 'Togo', 'Tokelau', 'Tonga',
         'Trinidad y Tobago', 'Túnez', 'Turkmenistán', 'Turquía', 'Tuvalu', 'Ucrania',
         'Uganda', 'Uruguay', 'Uzbekistán', 'Vanuatu', 'Vaticano', 'Venezuela', 'Vietnam',
-        'Yemen', 'Yibuti', 'Zambia', 'Zimbabue',
+        'Wallis y Futuna', 'Yemen', 'Yibuti', 'Zambia', 'Zimbabue',
     ];
 
     /**
@@ -76,43 +95,85 @@ final class Paises
     /**
      * Lo que se escribía antes y a qué corresponde ahora.
      *
-     * Solo hacen falta los casos que la comparación sin tildes ni mayúsculas
-     * NO resuelve sola: «PERU» ya casa con «Perú» por esa vía, pero «Peru» en
-     * inglés y «Peru» en español son la misma palabra y «Spain» no es ninguna.
-     * Esta tabla es para los nombres en otro idioma, que es lo que de hecho
-     * hay en los datos del comité.
+     * Aquí SOLO están los casos que el plegado de clave() no resuelve solo:
+     * «PERU», «Perú» y «peru» ya casan por esa vía y no hacen falta; «Spain»,
+     * «Bangladesh» o «Belarus» no se parecen a su nombre en español y sí. La
+     * lista se generó podando mecánicamente todo lo que el plegado ya cubría,
+     * y una prueba comprueba que ninguna entrada sea inalcanzable.
      *
      * @var array<string, string>
      */
     private const EQUIVALENCIAS = [
-        'spain' => 'España', 'united states' => 'Estados Unidos',
-        'united states of america' => 'Estados Unidos', 'usa' => 'Estados Unidos',
-        'us' => 'Estados Unidos', 'eeuu' => 'Estados Unidos',
-        'ee.uu.' => 'Estados Unidos', 'estados unidos de america' => 'Estados Unidos',
-        'mexico' => 'México', 'brazil' => 'Brasil', 'germany' => 'Alemania',
-        'france' => 'Francia', 'italy' => 'Italia', 'united kingdom' => 'Reino Unido',
-        'uk' => 'Reino Unido', 'great britain' => 'Reino Unido',
-        'england' => 'Reino Unido', 'inglaterra' => 'Reino Unido',
-        'netherlands' => 'Países Bajos', 'holanda' => 'Países Bajos',
-        'the netherlands' => 'Países Bajos', 'belgium' => 'Bélgica',
-        'switzerland' => 'Suiza', 'austria' => 'Austria', 'portugal' => 'Portugal',
-        'greece' => 'Grecia', 'poland' => 'Polonia', 'sweden' => 'Suecia',
-        'norway' => 'Noruega', 'denmark' => 'Dinamarca', 'finland' => 'Finlandia',
-        'ireland' => 'Irlanda', 'iceland' => 'Islandia', 'czech republic' => 'Chequia',
-        'czechia' => 'Chequia', 'croatia' => 'Croacia', 'hungary' => 'Hungría',
-        'romania' => 'Rumanía', 'rumania' => 'Rumanía', 'russia' => 'Rusia',
-        'ukraine' => 'Ucrania', 'turkey' => 'Turquía', 'israel' => 'Israel',
-        'egypt' => 'Egipto', 'morocco' => 'Marruecos', 'south africa' => 'Sudáfrica',
-        'japan' => 'Japón', 'china' => 'China', 'south korea' => 'Corea del Sur',
-        'korea' => 'Corea del Sur', 'india' => 'India', 'canada' => 'Canadá',
-        'australia' => 'Australia', 'new zealand' => 'Nueva Zelanda',
-        'peru' => 'Perú', 'chile' => 'Chile', 'argentina' => 'Argentina',
-        'colombia' => 'Colombia', 'ecuador' => 'Ecuador', 'bolivia' => 'Bolivia',
-        'venezuela' => 'Venezuela', 'uruguay' => 'Uruguay', 'paraguay' => 'Paraguay',
-        'panama' => 'Panamá', 'costa rica' => 'Costa Rica', 'cuba' => 'Cuba',
-        'dominican republic' => 'República Dominicana', 'guatemala' => 'Guatemala',
-        'honduras' => 'Honduras', 'nicaragua' => 'Nicaragua',
-        'el salvador' => 'El Salvador',
+        'algeria' => 'Argelia', 'americansamoa' => 'Samoa Americana',
+        'antiguaandbarbuda' => 'Antigua y Barbuda', 'arabiasaudi' => 'Arabia Saudita',
+        'azerbaijan' => 'Azerbaiyán', 'bahrain' => 'Baréin', 'bangladesh' => 'Bangladés',
+        'belarus' => 'Bielorrusia', 'belgium' => 'Bélgica', 'bermuda' => 'Bermudas',
+        'birmania' => 'Myanmar', 'bosniaandherzegovina' => 'Bosnia y Herzegovina',
+        'botswana' => 'Botsuana', 'brazil' => 'Brasil',
+        'britishvirginislands' => 'Islas Vírgenes Británicas', 'burma' => 'Myanmar',
+        'byelorussia' => 'Bielorrusia', 'cameroon' => 'Camerún', 'capeverde' => 'Cabo Verde',
+        'caymanislands' => 'Islas Caimán',
+        'centralafricanrepublic' => 'República Centroafricana',
+        'ciudaddelvaticano' => 'Vaticano', 'congo' => 'República del Congo',
+        'cookislands' => 'Islas Cook', 'cotedivoire' => 'Costa de Marfil',
+        'croatia' => 'Croacia', 'curacao' => 'Curazao', 'cyprus' => 'Chipre',
+        'czechia' => 'Chequia', 'czechrepublic' => 'Chequia',
+        'democraticrepublicofthecongo' => 'República Democrática del Congo',
+        'denmark' => 'Dinamarca', 'dominicanrepublic' => 'República Dominicana',
+        'easttimor' => 'Timor Oriental', 'eeuu' => 'Estados Unidos', 'egypt' => 'Egipto',
+        'england' => 'Reino Unido', 'equatorialguinea' => 'Guinea Ecuatorial',
+        'escocia' => 'Reino Unido', 'estadosunidosdeamerica' => 'Estados Unidos',
+        'eswatini' => 'Esuatini', 'ethiopia' => 'Etiopía',
+        'falklandislands' => 'Islas Malvinas', 'faroeislands' => 'Islas Feroe',
+        'finland' => 'Finlandia', 'france' => 'Francia',
+        'frenchguiana' => 'Guayana Francesa', 'frenchpolynesia' => 'Polinesia Francesa',
+        'gales' => 'Reino Unido', 'germany' => 'Alemania', 'greatbritain' => 'Reino Unido',
+        'greece' => 'Grecia', 'greenland' => 'Groenlandia', 'guadeloupe' => 'Guadalupe',
+        'guernesey' => 'Guernsey', 'guineabissau' => 'Guinea-Bisáu',
+        'holanda' => 'Países Bajos', 'holland' => 'Países Bajos', 'holysee' => 'Vaticano',
+        'hungary' => 'Hungría', 'iceland' => 'Islandia', 'inglaterra' => 'Reino Unido',
+        'iraq' => 'Irak', 'ireland' => 'Irlanda', 'isleofman' => 'Isla de Man',
+        'italy' => 'Italia', 'ivory' => 'Costa de Marfil', 'ivorycoast' => 'Costa de Marfil',
+        'japan' => 'Japón', 'jordan' => 'Jordania', 'kazakhstan' => 'Kazajistán',
+        'kenya' => 'Kenia', 'korea' => 'Corea del Sur', 'latvia' => 'Letonia',
+        'lebanon' => 'Líbano', 'libya' => 'Libia', 'lithuania' => 'Lituania',
+        'luxembourg' => 'Luxemburgo', 'macau' => 'Macao',
+        'macedonia' => 'Macedonia del Norte', 'malaysia' => 'Malasia',
+        'maldives' => 'Maldivas', 'marshallislands' => 'Islas Marshall',
+        'martinique' => 'Martinica', 'mauritius' => 'Mauricio', 'moldova' => 'Moldavia',
+        'morocco' => 'Marruecos', 'netherlands' => 'Países Bajos',
+        'newcaledonia' => 'Nueva Caledonia', 'newzealand' => 'Nueva Zelanda',
+        'northernmarianaislands' => 'Islas Marianas del Norte',
+        'northkorea' => 'Corea del Norte', 'northmacedonia' => 'Macedonia del Norte',
+        'norway' => 'Noruega', 'papuanewguinea' => 'Papúa Nueva Guinea',
+        'philippines' => 'Filipinas', 'poland' => 'Polonia', 'qatar' => 'Catar',
+        'republicacheca' => 'Chequia', 'republicofchina' => 'Taiwán',
+        'republicofthecongo' => 'República del Congo', 'romania' => 'Rumanía',
+        'russia' => 'Rusia', 'saintbarthelemy' => 'San Bartolomé',
+        'sainthelena' => 'Santa Elena', 'saintkittsandnevis' => 'San Cristóbal y Nieves',
+        'saintlucia' => 'Santa Lucía', 'saintmartin' => 'San Martín',
+        'saintpierreandmiquelon' => 'San Pedro y Miquelón',
+        'saintvincentandthegrenadines' => 'San Vicente y las Granadinas',
+        'santasede' => 'Vaticano', 'saotomeandprincipe' => 'Santo Tomé y Príncipe',
+        'saudiarabia' => 'Arabia Saudita', 'scotland' => 'Reino Unido',
+        'sierraleone' => 'Sierra Leona', 'singapore' => 'Singapur',
+        'slovakia' => 'Eslovaquia', 'slovenia' => 'Eslovenia',
+        'solomonislands' => 'Islas Salomón', 'southafrica' => 'Sudáfrica',
+        'southkorea' => 'Corea del Sur', 'southsudan' => 'Sudán del Sur',
+        'spain' => 'España', 'swaziland' => 'Esuatini', 'sweden' => 'Suecia',
+        'switzerland' => 'Suiza', 'syria' => 'Siria', 'thailand' => 'Tailandia',
+        'thenetherlands' => 'Países Bajos', 'timorleste' => 'Timor Oriental',
+        'trinidadandtobago' => 'Trinidad y Tobago', 'tunisia' => 'Túnez',
+        'turkey' => 'Turquía', 'turkiye' => 'Turquía',
+        'turksandcaicosislands' => 'Islas Turcas y Caicos',
+        'uae' => 'Emiratos Árabes Unidos', 'uk' => 'Reino Unido', 'ukraine' => 'Ucrania',
+        'unitedarabemirates' => 'Emiratos Árabes Unidos', 'unitedkingdom' => 'Reino Unido',
+        'unitedstates' => 'Estados Unidos', 'unitedstatesofamerica' => 'Estados Unidos',
+        'us' => 'Estados Unidos', 'usa' => 'Estados Unidos',
+        'usvirginislands' => 'Islas Vírgenes de los Estados Unidos',
+        'vaticancity' => 'Vaticano', 'wales' => 'Reino Unido',
+        'wallisandfutuna' => 'Wallis y Futuna', 'westernsahara' => 'Sáhara Occidental',
+        'zimbabwe' => 'Zimbabue',
     ];
 
     /**
@@ -196,9 +257,20 @@ final class Paises
             : [...self::LISTA, $actual]);
     }
 
-    /** Sin tildes, sin mayúsculas y sin puntuación: para comparar, nunca para guardar. */
-    private static function clave(string $valor): string
+    /**
+     * Solo letras y números: para comparar, nunca para guardar.
+     *
+     * Quitar la puntuación y los espacios no es cosmética, es lo que hace que
+     * casen «EE.UU» y «EE.UU.», «U.S.A.» y «USA», «Viet Nam» y «Vietnam»,
+     * «Timor-Leste» y «Timor Leste». Antes el docblock decía «sin puntuación»
+     * y la función no quitaba ninguna: de ahí que una grafía con un punto de
+     * menos se colara sin normalizar.
+     *
+     * Que ninguna pareja de países del catálogo colisione al plegarlos así lo
+     * comprueba una prueba, porque a ojo no se ve.
+     */
+    public static function clave(string $valor): string
     {
-        return Str::lower(trim(Str::ascii($valor)));
+        return Str::lower(preg_replace('/[^a-z0-9]/i', '', Str::ascii($valor)) ?? '');
     }
 }

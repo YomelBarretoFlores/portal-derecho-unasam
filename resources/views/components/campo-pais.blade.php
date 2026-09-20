@@ -1,11 +1,18 @@
 @props(['name' => 'pais', 'id' => null, 'valor' => null, 'etiqueta' => 'País'])
 
-{{-- El país se elige, no se teclea: ver App\Support\Paises. El valor guardado
-     se añade al final si no está en la lista, para que un perfil antiguo no se
-     quede sin poder guardarse. --}}
 @php
+    /*
+     * El país se elige, no se teclea: ver App\Support\Paises.
+     *
+     * La excepción a la lista sale del valor GUARDADO, nunca de old(). Con
+     * old() el formulario devolvía como opción seleccionada justo el valor que
+     * la validación acababa de rechazar, y reenviarlo volvía a fallar: un
+     * bucle. Lo guardado sí tiene derecho a seguir ahí —un perfil anterior al
+     * catálogo no puede quedarse sin poder guardarse—, y es lo mismo que
+     * admite Paises::regla().
+     */
+    $opciones = \App\Support\Paises::paraSelect($valor);
     $seleccionado = old($name, $valor);
-    $opciones = \App\Support\Paises::paraSelect($seleccionado);
 @endphp
 
 <label class="block" @if ($id) for="{{ $id }}" @endif>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Notifications\Autor\RestablecerContrasena;
 use App\Notifications\Autor\VerificarCorreo;
+use App\Support\Paises;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -85,6 +86,26 @@ class Autor extends Authenticatable implements MustVerifyEmail
     {
         return Attribute::make(
             set: fn (?string $valor): ?string => $valor === null ? null : self::normalizaCorreo($valor),
+        );
+    }
+
+    /**
+     * El país se guarda siempre con la ortografía del catálogo.
+     *
+     * Mismo criterio que el correo en minúsculas, y por la misma razón: la
+     * validación protege el formulario, no la base. Sin esto, cualquier
+     * escritura que no pase por los tres formularios públicos —una consola, un
+     * seeder, una importación futura, el panel— vuelve a meter «Peru» o «USA»
+     * y ahí se queda para siempre, contándose aparte en cualquier recuento de
+     * procedencias. Normalizando al escribir, esa puerta no existe.
+     *
+     * Lo que no reconoce lo deja como está: inventar un país porque se parece
+     * a otro sería peor que no tocarlo.
+     */
+    protected function pais(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $valor): ?string => Paises::normaliza($valor),
         );
     }
 

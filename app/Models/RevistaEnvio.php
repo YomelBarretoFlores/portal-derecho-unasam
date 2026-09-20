@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\Paises;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -229,6 +231,22 @@ class RevistaEnvio extends Model
     public function getNombreCompletoAttribute(): string
     {
         return trim($this->nombres.' '.($this->apellidos ?? ''));
+    }
+
+    /**
+     * El país se guarda siempre con la ortografía del catálogo.
+     *
+     * Mismo criterio y mismo motivo que en Autor: la validación protege el
+     * formulario, no la base. Cualquier escritura que no pase por el
+     * formulario público volvería a meter «Peru» o «USA», y el recuento de
+     * procedencias —que es para lo que sirve tener el dato— contaría aparte lo
+     * que es lo mismo. Lo que no reconoce lo deja como está.
+     */
+    protected function pais(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $valor): ?string => Paises::normaliza($valor),
+        );
     }
 
     public function revista(): BelongsTo

@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\Paises;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -37,6 +39,21 @@ class RevistaMiembro extends Model
         'orden' => 'integer',
         'activo' => 'boolean',
     ];
+
+    /**
+     * El país se guarda siempre con la ortografía del catálogo.
+     *
+     * Aquí es donde de verdad hacía falta: en esta tabla convivían «USA» y
+     * «United Kingdom» con el resto de los países escritos en español. El
+     * desplegable del panel lo evita de ahora en adelante, pero el mutador lo
+     * garantiza también para lo que se escriba desde una consola o un seeder.
+     */
+    protected function pais(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $valor): ?string => Paises::normaliza($valor),
+        );
+    }
 
     public function revista(): BelongsTo
     {
