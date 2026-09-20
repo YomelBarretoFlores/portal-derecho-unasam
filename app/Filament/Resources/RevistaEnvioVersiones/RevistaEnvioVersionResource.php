@@ -58,7 +58,7 @@ class RevistaEnvioVersionResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([
-            TextColumn::make('envio.codigo_seguimiento')->label('Código')->searchable(), TextColumn::make('envio.nombre_completo')->label('Autor')->searchable(['envio.nombres', 'envio.apellidos']),
+            TextColumn::make('envio.codigo_seguimiento')->label('Código')->searchable(), TextColumn::make('envio.nombre_completo')->label('Autor')->searchable(['nombres', 'apellidos']),
             TextColumn::make('numero')->label('Versión'), TextColumn::make('recibida_at')->label('Recibida')->dateTime('d/m/Y H:i')->sortable(),
         ])->defaultSort('recibida_at', 'desc')->recordActions([
             Action::make('descargar')->icon('heroicon-o-arrow-down-tray')->url(fn (RevistaEnvioVersion $record): string => route('revista.envios.admin.version', [$record->envio, $record])), EditAction::make(),

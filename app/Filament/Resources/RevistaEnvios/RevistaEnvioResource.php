@@ -18,6 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class RevistaEnvioResource extends Resource
 {
@@ -98,21 +99,25 @@ class RevistaEnvioResource extends Resource
                     ->placeholder('—')
                     ->helperText('Si no coincide con el correo declarado, el autor cambió el de su cuenta después de enviar.'),
             ]),
+            // Todas las etiquetas escritas a mano, aunque parezcan obvias:
+            // Filament las deduce del nombre de la columna y las columnas no
+            // llevan tildes, así que sin esto el panel decía «Pais»,
+            // «Afiliacion», «Orcid» y «Tipo contribucion».
             Section::make('Autor y contacto')->columns(2)->schema([
                 TextInput::make('nombres')->disabled()->dehydrated(false),
                 TextInput::make('apellidos')->disabled()->dehydrated(false)
                     ->placeholder('Envío anterior a la separación de nombre y apellidos'),
-                TextInput::make('email_institucional')->disabled()->dehydrated(false),
+                TextInput::make('email_institucional')->label('Correo institucional')->disabled()->dehydrated(false),
                 TextInput::make('documento_identidad')->label('DNI o pasaporte')->disabled()->dehydrated(false),
                 TextInput::make('whatsapp')->disabled()->dehydrated(false),
-                TextInput::make('afiliacion')->disabled()->dehydrated(false),
-                TextInput::make('orcid')->disabled()->dehydrated(false),
+                TextInput::make('afiliacion')->label('Afiliación')->disabled()->dehydrated(false),
+                TextInput::make('orcid')->label('ORCID')->disabled()->dehydrated(false),
                 TextInput::make('ciudad')->disabled()->dehydrated(false),
-                TextInput::make('pais')->disabled()->dehydrated(false),
+                TextInput::make('pais')->label('País')->disabled()->dehydrated(false),
             ]),
             Section::make('Manuscrito')->columns(2)->schema([
-                TextInput::make('titulo')->disabled()->dehydrated(false)->columnSpanFull(),
-                TextInput::make('tipo_contribucion')->disabled()->dehydrated(false),
+                TextInput::make('titulo')->label('Título')->disabled()->dehydrated(false)->columnSpanFull(),
+                TextInput::make('tipo_contribucion')->label('Tipo de contribución')->disabled()->dehydrated(false),
                 TextInput::make('lineaInvestigacion.nombre')->label('Línea de investigación')->disabled()->dehydrated(false),
                 Textarea::make('resumen')->disabled()->dehydrated(false)->columnSpanFull(),
             ]),
@@ -126,10 +131,36 @@ class RevistaEnvioResource extends Resource
             // Se enseña el nombre reunido, pero se busca y se ordena por las
             // columnas reales: «nombre_completo» es un accesor y la base de
             // datos no sabe nada de él.
+            // Misma ordenación que en AutorResource, y por el mismo motivo.
             TextColumn::make('nombre_completo')->label('Autor')
-                ->searchable(['nombres', 'apellidos'])->sortable(['apellidos', 'nombres']),
+                ->searchable(['nombres', 'apellidos'])
+                ->sortable(query: function (Builder $query, string $direction): Builder {
+                    /*
+                     * Se ordena por apellido, con el nombre de pila como
+                     * respaldo cuando no hay apellidos.
+                     *
+                     * Un «sortable(['nombres','apellidos'])» a secas dejaba a
+                     * las filas sin apellidos amontonadas en un extremo, y en
+                     * un extremo distinto según el motor: PostgreSQL pone los
+                     * nulos al final y SQLite al principio, así que el panel
+                     * se comportaba de una manera en producción y de otra en
+                     * la suite. Con coalesce, quien solo tiene un nombre se
+                     * ordena por ese nombre, que es donde uno lo buscaría.
+                     */
+                    $sentido = $direction === 'desc' ? 'desc' : 'asc';
+
+                    return $query
+                        ->orderByRaw("coalesce(apellidos, nombres) {$sentido}")
+                        ->orderBy('nombres', $sentido);
+                }),
+            // Las columnas de búsqueda de una columna de relación van RELATIVAS
+            // a la relación: «nombres», no «autor.nombres». Filament las pasa
+            // tal cual a whereRelation('autor', …), y el punto que sobrara lo
+            // tomaría por una ruta JSON —«autor->>'nombres'» dentro de la
+            // subconsulta de autores, donde no existe ninguna columna «autor»—,
+            // con un error 500 en cada pulsación del buscador.
             TextColumn::make('autor.nombre_completo')->label('Cuenta')
-                ->searchable(['autor.nombres', 'autor.apellidos'])
+                ->searchable(['nombres', 'apellidos'])
                 ->placeholder('Sin cuenta')
                 ->description(fn (RevistaEnvio $record): ?string => $record->autor?->email),
             TextColumn::make('email_institucional')->label('Correo')->searchable(),
