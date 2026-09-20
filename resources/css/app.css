@@ -570,6 +570,14 @@
         background: #f0fdf4;
         color: #14532d;
     }
+    /* Ni error ni éxito: «falta algo antes de seguir». Ámbar, porque lo que
+       viene debajo suele ser la lista de errores en rojo y las dos cosas no
+       deben confundirse. 7,2:1 sobre su propio fondo. */
+    .aviso-atencion {
+        border-color: #fde68a;
+        background: #fffbeb;
+        color: #854d0e;
+    }
 
     /* ---- Enlace de acento ----
        Quince sitios del micrositio escribían «text-granate-700 underline

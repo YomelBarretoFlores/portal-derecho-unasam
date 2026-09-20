@@ -13,6 +13,20 @@
             <div class="aviso aviso-exito mb-6" role="status">Tu contraseña quedó cambiada.</div>
         @endif
 
+        {{-- Quien llega rebotado desde el formulario de envío tiene que saber
+             por qué está aquí. Sin esto solo veía una lista de errores en una
+             pantalla que no había pedido. --}}
+        @if (session('perfil_incompleto'))
+            <div class="aviso aviso-atencion mb-6" role="alert" tabindex="-1" x-data x-init="$el.focus()">
+                <p class="font-semibold">Falta completar tu perfil antes de enviar.</p>
+                <p class="mt-1 text-sm leading-relaxed">
+                    Estos datos quedan copiados en cada manuscrito que presentas, así que tienen que
+                    estar completos antes. Corrige lo que se indica abajo y vuelve a
+                    <a class="enlace-acento" href="{{ route('revista.envios') }}" wire:navigate.hover>presentar tu manuscrito</a>.
+                </p>
+            </div>
+        @endif
+
         <form method="post" action="{{ route('revista.autor.perfil.guardar') }}" class="tarjeta p-7 md:p-8">
             @csrf
 

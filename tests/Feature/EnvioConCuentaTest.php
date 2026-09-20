@@ -126,6 +126,59 @@ class EnvioConCuentaTest extends TestCase
         $this->assertSame('Ana Ramírez', $envio->nombre_completo);
     }
 
+    /**
+     * Una cuenta anterior a la separación puede no tener apellidos: la
+     * migración deja sin partir los nombres de una sola palabra, en vez de
+     * inventárselos. Esa persona tiene que poder seguir enviando.
+     *
+     * Exigírselos en la revalidación de lo ya guardado la dejaría fuera, y el
+     * perfil tampoco la salvaría: allí los apellidos también son obligatorios.
+     * El criterio es el mismo que con el país: estricto con lo que se teclea,
+     * indulgente con lo que ya está en la base.
+     */
+    public function test_an_account_from_before_the_split_can_still_submit(): void
+    {
+        $this->conCuentas();
+        $autor = $this->autor(['apellidos' => null]);
+
+        $this->actingAs($autor, 'autor')->get(route('revista.envios'))->assertOk();
+
+        $this->actingAs($autor, 'autor')
+            ->post(route('revista.envios.store'), $this->manuscrito())
+            ->assertSessionHasNoErrors();
+
+        $envio = RevistaEnvio::query()->firstOrFail();
+        $this->assertSame($autor->id, $envio->autor_id);
+        $this->assertNull($envio->apellidos);
+        $this->assertSame('Ana', $envio->nombre_completo);
+    }
+
+    /**
+     * Lo que de verdad dolía: descubrir que falta un dato DESPUÉS de haber
+     * subido los cuatro archivos. La redirección se los lleva por delante —un
+     * navegador no deja volver a rellenar un campo de archivo— y hay que
+     * elegirlos otra vez uno por uno. Por eso se comprueba al entrar.
+     */
+    public function test_an_account_with_something_missing_is_sent_to_the_profile_before_uploading_anything(): void
+    {
+        $this->conCuentas();
+        $autor = $this->autor();
+        // Un dato que la cuenta guardó antes de que se endureciera la regla.
+        $autor->forceFill(['whatsapp' => '950061184'])->save();
+
+        $this->actingAs($autor, 'autor')
+            ->get(route('revista.envios'))
+            ->assertRedirect(route('revista.autor.perfil'))
+            ->assertSessionHasErrors('whatsapp');
+
+        // Y al llegar allí se le dice por qué, no solo qué.
+        $this->actingAs($autor, 'autor')
+            ->withSession(['perfil_incompleto' => true])
+            ->get(route('revista.autor.perfil'))
+            ->assertOk()
+            ->assertSee('Falta completar tu perfil antes de enviar.');
+    }
+
     public function test_with_accounts_a_guest_is_invited_to_identify_instead_of_seeing_the_form(): void
     {
         $this->conCuentas();

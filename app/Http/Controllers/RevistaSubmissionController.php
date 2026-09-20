@@ -6,15 +6,13 @@ use App\Models\Revista;
 use App\Models\RevistaEnvio;
 use App\Models\RevistaEnvioVersion;
 use App\Services\CuentasDeAutorService;
+use App\Services\DatosDeclaradosDelAutor;
 use App\Services\RevistaService;
 use App\Services\RevistaSubmissionService;
-use App\Support\Paises;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -27,6 +25,7 @@ class RevistaSubmissionController extends Controller
         RevistaService $revistas,
         RevistaSubmissionService $submissions,
         CuentasDeAutorService $cuentas,
+        DatosDeclaradosDelAutor $declarados,
     ): RedirectResponse {
         /*
          * Este orden importa y está pinchado por un test.
@@ -62,7 +61,7 @@ class RevistaSubmissionController extends Controller
          */
         $reglas = $conCuentas
             ? $this->reglasDelManuscrito($revista)
-            : [...$this->reglasDelAutor(), ...$this->reglasDelManuscrito($revista)];
+            : [...$declarados->reglas(), ...$this->reglasDelManuscrito($revista)];
 
         $data = $request->validate($reglas, [
             'whatsapp.regex' => 'Incluye el código de país, por ejemplo +51950061184.',
@@ -72,26 +71,29 @@ class RevistaSubmissionController extends Controller
         $data['coautores'] = array_values(array_filter($data['coautores'] ?? [], fn (?string $value): bool => filled($value))) ?: null;
 
         if ($autor !== null) {
-            $declarados = $autor->datosParaEnvio();
-
             /*
-             * Se revalida lo que viene de la cuenta.
+             * Se revalida lo que viene de la cuenta, como último cerrojo.
              *
              * La cuenta pudo crearse antes de que se endureciera alguna regla
              * —la lista de dominios personales, por ejemplo—, y estos datos van
              * a quedar copiados en el expediente. Si ya no pasan, el sitio donde
-             * se arreglan es el perfil, no este formulario: por eso se le manda
-             * allí en vez de enseñarle un error que no podría corregir aquí.
+             * se arreglan es el perfil, no este formulario.
+             *
+             * Llegar hasta aquí ya no debería ocurrir: la misma comprobación se
+             * hace al DIBUJAR el formulario (RevistaController::envios), para
+             * que nadie suba cuatro archivos y los pierda en la redirección.
+             * Esto cubre la carrera —cambiar el perfil en otra pestaña— y el
+             * POST directo.
              */
-            $comprobacion = Validator::make($declarados, $this->reglasDelAutor($declarados['pais'] ?? null));
+            $comprobacion = $declarados->loQueFalta($autor);
 
-            if ($comprobacion->fails()) {
+            if ($comprobacion !== null) {
                 return to_route('revista.autor.perfil')
                     ->withErrors($comprobacion)
                     ->with('perfil_incompleto', true);
             }
 
-            $data = [...$data, ...$declarados];
+            $data = [...$data, ...$autor->datosParaEnvio()];
         }
 
         $envio = $submissions->create($revista, $data, [
@@ -115,36 +117,6 @@ class RevistaSubmissionController extends Controller
         return $autor !== null
             ? to_route('revista.autor.envio', $envio->codigo_seguimiento)
             : to_route('revista.envios');
-    }
-
-    /**
-     * Lo que declara quien firma el manuscrito.
-     *
-     * Vive aparte porque se usa dos veces: para validar el formulario cuando no
-     * hay cuentas, y para revalidar lo que viene de la cuenta cuando sí las hay.
-     * Tenerlo en un solo sitio impide que las dos puertas acepten cosas
-     * distintas.
-     *
-     * @return array<string, array<int, mixed>>
-     */
-    private function reglasDelAutor(?string $paisActual = null): array
-    {
-        return [
-            'nombres' => ['required', 'string', 'max:255'],
-            'apellidos' => ['required', 'string', 'max:255'],
-            'documento_identidad' => ['required', 'string', 'min:6', 'max:20'],
-            'afiliacion' => ['required', 'string', 'max:255'],
-            'ciudad' => ['required', 'string', 'max:120'],
-            'pais' => ['required', 'string', Paises::regla($paisActual)],
-            'email_institucional' => ['required', 'email:rfc', 'max:255', function (string $attribute, mixed $value, \Closure $fail): void {
-                $domain = Str::lower(Str::afterLast((string) $value, '@'));
-                if (in_array($domain, config('submissions.personal_email_domains', []), true)) {
-                    $fail('Ingresa un correo institucional, no una cuenta de correo personal.');
-                }
-            }],
-            'whatsapp' => ['required', 'regex:/^\+[1-9][0-9]{7,14}$/'],
-            'orcid' => ['nullable', 'regex:/^(https:\/\/orcid\.org\/)?\d{4}-\d{4}-\d{4}-[\dX]{4}$/i'],
-        ];
     }
 
     /**

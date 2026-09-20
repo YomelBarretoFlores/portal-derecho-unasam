@@ -38,8 +38,8 @@ class RegistroController extends Controller
 
         $datos = $request->validate([
             'website' => ['nullable', 'max:0'],
-            'nombres' => ['required', 'string', 'max:255'],
-            'apellidos' => ['required', 'string', 'max:255'],
+            'nombres' => ['required', 'string', 'max:120'],
+            'apellidos' => ['required', 'string', 'max:120'],
             'email' => $this->reglasDelCorreo(),
             'password' => ['required', 'confirmed', $this->reglasDeLaContrasena()],
             'documento_identidad' => ['required', 'string', 'min:6', 'max:20'],

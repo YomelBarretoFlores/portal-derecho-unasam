@@ -10,9 +10,11 @@ use App\Models\RevistaNumero;
 use App\Models\RevistaPolitica;
 use App\Services\AvisosAlAutorService;
 use App\Services\CuentasDeAutorService;
+use App\Services\DatosDeclaradosDelAutor;
 use App\Services\PublicContentCache;
 use App\Services\RevistaService;
 use App\Services\RevistaSubmissionService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -191,7 +193,7 @@ class RevistaController extends Controller
         return view('revista.contacto', ['revista' => $ficha, 'contactos' => $ficha->contactos()->publicos()->get()]);
     }
 
-    public function envios(RevistaService $revista, RevistaSubmissionService $submissions, CuentasDeAutorService $cuentas, AvisosAlAutorService $avisos): View
+    public function envios(RevistaService $revista, RevistaSubmissionService $submissions, CuentasDeAutorService $cuentas, AvisosAlAutorService $avisos, DatosDeclaradosDelAutor $declarados): View|RedirectResponse
     {
         $ficha = $this->ficha($revista);
 
@@ -215,13 +217,33 @@ class RevistaController extends Controller
          * corregir, en cada intento, sin ninguna pista de qué hacer.
          */
         $conCuentas = $cuentas->available();
+        $autor = $conCuentas ? auth('autor')->user() : null;
+
+        /*
+         * Si a la cuenta le falta algo, se le manda al perfil ANTES de empezar.
+         *
+         * La misma comprobación está en el POST, pero allí llega tarde: para
+         * entonces ya ha subido el manuscrito, la carta, la declaración y la
+         * constancia, y la redirección se los lleva por delante —un navegador
+         * no deja volver a rellenar un campo de archivo—. Descubrirlo al
+         * entrar cuesta un clic; descubrirlo al enviar cuesta cuatro subidas.
+         *
+         * Pasa sobre todo con las cuentas anteriores a separar nombre y
+         * apellidos, que pueden no tener apellidos si su nombre era de una
+         * sola palabra.
+         */
+        if ($autor !== null && ($falta = $declarados->loQueFalta($autor)) !== null) {
+            return to_route('revista.autor.perfil')
+                ->withErrors($falta)
+                ->with('perfil_incompleto', true);
+        }
 
         return view('revista.envios', [
             'revista' => $ficha,
             'lineas' => $ficha->lineasInvestigacion()->activas()->get(),
             'submissionsEnabled' => $submissions->available(),
             'conCuentas' => $conCuentas,
-            'autor' => $conCuentas ? auth('autor')->user() : null,
+            'autor' => $autor,
             'avisaPorCorreo' => $avisos->avisaAlAutor(),
         ]);
     }

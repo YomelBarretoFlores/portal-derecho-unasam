@@ -35,6 +35,14 @@ return [
     'mimes' => 'El archivo debe ser de tipo: :values.',
     'mimetypes' => 'El archivo debe ser de tipo: :values.',
     'required' => 'Este campo es obligatorio.',
+
+    /*
+     * El país se elige de una lista, y sin esta línea un valor fuera de ella
+     * contestaba «The selected pais is invalid.»: en inglés y con el nombre
+     * interno de la columna, en un formulario público. Exactamente lo que el
+     * comentario de arriba dice que no debe pasar.
+     */
+    'in' => 'Elige una de las opciones de la lista.',
     'image' => 'El archivo debe ser una imagen.',
     'url' => 'Escriba una dirección web completa, empezando por https://',
     'email' => 'Escriba un correo electrónico válido.',

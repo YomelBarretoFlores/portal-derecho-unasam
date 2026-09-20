@@ -46,8 +46,8 @@ class PerfilController extends Controller
         $autor = Auth::guard('autor')->user();
 
         $datos = $request->validate([
-            'nombres' => ['required', 'string', 'max:255'],
-            'apellidos' => ['required', 'string', 'max:255'],
+            'nombres' => ['required', 'string', 'max:120'],
+            'apellidos' => ['required', 'string', 'max:120'],
             'documento_identidad' => ['required', 'string', 'min:6', 'max:20'],
             'afiliacion' => ['required', 'string', 'max:255'],
             'ciudad' => ['required', 'string', 'max:120'],
