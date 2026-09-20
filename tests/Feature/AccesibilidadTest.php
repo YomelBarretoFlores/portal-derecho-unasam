@@ -83,6 +83,11 @@ class AccesibilidadTest extends TestCase
     #[DataProvider('rutasPublicas')]
     public function test_every_image_carries_an_alt_attribute(string $url): void
     {
+        $this->compruebaAlt($url);
+    }
+
+    private function compruebaAlt(string $url): void
+    {
         $xpath = $this->dom($url);
 
         $sinAlt = [];
@@ -98,6 +103,11 @@ class AccesibilidadTest extends TestCase
 
     #[DataProvider('rutasPublicas')]
     public function test_every_form_control_has_an_accessible_name(string $url): void
+    {
+        $this->compruebaNombresAccesibles($url);
+    }
+
+    private function compruebaNombresAccesibles(string $url): void
     {
         $xpath = $this->dom($url);
 
@@ -145,6 +155,11 @@ class AccesibilidadTest extends TestCase
     #[DataProvider('rutasPublicas')]
     public function test_each_page_has_exactly_one_level_one_heading(string $url): void
     {
+        $this->compruebaUnSoloH1($url);
+    }
+
+    private function compruebaUnSoloH1(string $url): void
+    {
         $xpath = $this->dom($url);
         $h1 = $xpath->query('//h1');
 
@@ -154,11 +169,74 @@ class AccesibilidadTest extends TestCase
     #[DataProvider('rutasPublicas')]
     public function test_the_document_declares_its_language_and_a_skip_link(string $url): void
     {
+        $this->compruebaIdiomaYSalto($url);
+    }
+
+    private function compruebaIdiomaYSalto(string $url): void
+    {
         $xpath = $this->dom($url);
 
         $this->assertSame('es', $xpath->query('//html')->item(0)?->getAttribute('lang'), "Falta lang=\"es\" en {$url}.");
         $this->assertGreaterThan(0, $xpath->query('//a[@href="#main-content"]')->length, "Falta el enlace de salto en {$url}.");
         $this->assertGreaterThan(0, $xpath->query('//*[@id="main-content"]')->length, "Falta el destino #main-content en {$url}.");
+    }
+
+    /**
+     * Las pantallas de cuenta, que hasta ahora no pasaban por aquí.
+     *
+     * No van en rutasPublicas() porque hace falta encender el interruptor de
+     * cuentas para que existan, y encenderlo cambiaría lo que se comprueba en
+     * /revista/envios: con sesión disponible esa página deja de dibujar el
+     * formulario anónimo, que es la superficie de formulario más grande del
+     * sitio y la que más interesa vigilar.
+     *
+     * Solo las que se ven sin sesión iniciada. Las de dentro —perfil, mis
+     * envíos— necesitarían autenticarse, y un proveedor de datos es estático.
+     *
+     * @return array<string, array{0: string}>
+     */
+    public static function rutasDeCuenta(): array
+    {
+        return array_map(fn (string $url): array => [$url], [
+            'cuenta · registro' => '/revista/registro',
+            'cuenta · acceso' => '/revista/acceso',
+            'cuenta · recuperar' => '/revista/recuperar',
+            'cuenta · reenviar verificación' => '/revista/reenviar-verificacion',
+        ]);
+    }
+
+    private function conCuentas(): void
+    {
+        config()->set('autores.enabled', true);
+        config()->set('mail.default', 'smtp');
+    }
+
+    #[DataProvider('rutasDeCuenta')]
+    public function test_every_account_form_control_has_an_accessible_name(string $url): void
+    {
+        $this->conCuentas();
+        $this->compruebaNombresAccesibles($url);
+    }
+
+    #[DataProvider('rutasDeCuenta')]
+    public function test_every_account_screen_has_exactly_one_level_one_heading(string $url): void
+    {
+        $this->conCuentas();
+        $this->compruebaUnSoloH1($url);
+    }
+
+    #[DataProvider('rutasDeCuenta')]
+    public function test_every_account_screen_declares_its_language_and_a_skip_link(string $url): void
+    {
+        $this->conCuentas();
+        $this->compruebaIdiomaYSalto($url);
+    }
+
+    #[DataProvider('rutasDeCuenta')]
+    public function test_every_account_image_carries_an_alt_attribute(string $url): void
+    {
+        $this->conCuentas();
+        $this->compruebaAlt($url);
     }
 
     public function test_every_link_that_opens_a_new_tab_warns_assistive_technology(): void
