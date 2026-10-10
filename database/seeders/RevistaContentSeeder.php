@@ -90,43 +90,68 @@ class RevistaContentSeeder extends Seeder
         }
 
         $members = [
-            ['director_fundador', 'PhD.', 'Félix Claudio Julca Guerrero', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['editores', 'Dra.', 'Katherine Mónica Castro Menacho', 'Universidad Nacional Santiago Antúnez de Mayolo'],
-            ['editores', 'Dr.', 'Teodorico Claudio Cristóbal Támara', 'Universidad Nacional Santiago Antúnez de Mayolo'],
-            ['comite_editorial', 'Dra.', 'Fany Soledad Vera Gutiérrez', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['comite_editorial', 'Dra.', 'María del Carmen Segura Córdova', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['comite_editorial', 'Dra.', 'María Candelaria Quispe Ponce', 'Tribunal Constitucional del Perú'],
-            ['comite_editorial', 'Dra.', 'Olga Cristina del Rosario Gabancho León', 'Instituto de Defensa Legal y Universidad Newman, Perú'],
-            ['comite_editorial', 'Dr.', 'Elmer Robles Blácido', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['comite_editorial', 'Dr.', 'Ricardo Robinson Sánchez Espinoza', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['comite_editorial', 'Dr.', 'Armando Coral Rodríguez', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['consejo_cientifico', 'Dr.', 'Fernando Molina Fernández', 'Universidad Autónoma de Madrid, España'],
-            ['consejo_cientifico', 'Dr.', 'Carlos Pinacho Candelaria', 'Organización de las Naciones Unidas, EE. UU.'],
-            ['consejo_cientifico', 'Dr.', 'David Lovatón Palacios', 'Pontificia Universidad Católica del Perú'],
-            ['consejo_cientifico', 'Dr.', 'Pedro Paulino Grández Castro', 'Pontificia Universidad Católica del Perú y Universidad Nacional Mayor de San Marcos, Perú'],
-            ['consejo_cientifico', 'Dr.', 'José Manuel Gamarra Seminario', 'Universidad Nacional de San Agustín de Arequipa, Perú'],
-            ['consejo_cientifico', 'Dr.', 'Víctor William Rojas Luján', 'Universidad Nacional de Tumbes, Perú'],
-            ['consejo_cientifico', 'PhD.', 'Patricia Oliart Sotomayor', 'Newcastle University, Reino Unido'],
-            ['consejo_cientifico', 'PhD.', 'Ajb’ée Jiménez', 'Universidad Rafael Landívar, Guatemala'],
-            ['consejo_cientifico', 'PhD.', 'Simeon Isaac Floyd', 'Universidad San Francisco de Quito, Ecuador'],
-            ['consejo_cientifico', 'PhD.', 'Félix Claudio Julca Guerrero', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['consejo_revisores', 'Dr.', 'Omar Cairo Roldán', 'Pontificia Universidad Católica del Perú'],
-            ['consejo_revisores', 'Dr.', 'Rubén Alfredo Quiroz Ávila', 'Universidad Nacional Mayor de San Marcos, Perú'],
-            ['consejo_revisores', 'Dr.', 'Francisco Celis Mendoza', 'Universidad Nacional de San Agustín de Arequipa, Perú'],
-            ['consejo_revisores', 'Dr.', 'Álvaro Masquez Salvador', 'Escuela de Formación de las Guardias Indígenas Amazónicas en la Defensa de los Derechos Humanos, Perú'],
-            ['consejo_revisores', 'Dr.', 'Luis Wilfredo Robles Trejo', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['consejo_revisores', 'Dr.', 'Ronald Reagan López Julca', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['consejo_revisores', 'Mag.', 'Gina Gonzales Luna', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['consejo_revisores', 'Mag.', 'Wilmer Esteban Castillo Gamarra', 'Universidad Nacional Santiago Antúnez de Mayolo, Perú'],
-            ['correctores_estilo', null, 'Sonia Nicol Saravia Durand', 'Universidad Nacional Santiago Antúnez de Mayolo'],
-            ['correctores_estilo', null, 'Isaac Jonatan Morales Cerna', 'Universidad Nacional Santiago Antúnez de Mayolo'],
-            ['asistentes_editoriales', null, 'Marjory Mayli Jamanca Oncoy', 'Universidad Nacional Santiago Antúnez de Mayolo'],
-            ['asistentes_editoriales', null, 'Jason Jhon Ramírez Luna', 'Universidad Nacional Santiago Antúnez de Mayolo'],
+            ['director_fundador', 'PhD.', 'Félix Claudio Julca Guerrero', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['editores', 'Dra.', 'Katherine Mónica Castro Menacho', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['editores', 'Dr.', 'Teodorico Claudio Cristóbal Támara', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['comite_editorial', 'Dra.', 'Fany Soledad Vera Gutiérrez', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['comite_editorial', 'Dra.', 'María del Carmen Segura Córdova', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['comite_editorial', 'Dra.', 'María Candelaria Quispe Ponce', 'Tribunal Constitucional del Perú', 'Perú'],
+            ['comite_editorial', 'Dra.', 'Olga Cristina del Rosario Gabancho León', 'Instituto de Defensa Legal y Universidad Newman', 'Perú'],
+            ['comite_editorial', 'Dr.', 'Elmer Robles Blácido', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['comite_editorial', 'Dr.', 'Ricardo Robinson Sánchez Espinoza', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['comite_editorial', 'Dr.', 'Armando Coral Rodríguez', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['consejo_cientifico', 'Dr.', 'Fernando Molina Fernández', 'Universidad Autónoma de Madrid', 'España'],
+            ['consejo_cientifico', 'Dr.', 'Carlos Pinacho Candelaria', 'Organización de las Naciones Unidas', 'Estados Unidos'],
+            ['consejo_cientifico', 'Dr.', 'David Lovatón Palacios', 'Pontificia Universidad Católica del Perú', 'Perú'],
+            ['consejo_cientifico', 'Dr.', 'Pedro Paulino Grández Castro', 'Pontificia Universidad Católica del Perú y Universidad Nacional Mayor de San Marcos', 'Perú'],
+            ['consejo_cientifico', 'Dr.', 'José Manuel Gamarra Seminario', 'Universidad Nacional de San Agustín de Arequipa', 'Perú'],
+            ['consejo_cientifico', 'Dr.', 'Víctor William Rojas Luján', 'Universidad Nacional de Tumbes', 'Perú'],
+            ['consejo_cientifico', 'PhD.', 'Patricia Oliart Sotomayor', 'Newcastle University', 'Reino Unido'],
+            ['consejo_cientifico', 'PhD.', 'Ajb’ée Jiménez', 'Universidad Rafael Landívar', 'Guatemala'],
+            ['consejo_cientifico', 'PhD.', 'Simeon Isaac Floyd', 'Universidad San Francisco de Quito', 'Ecuador'],
+            ['consejo_cientifico', 'PhD.', 'Félix Claudio Julca Guerrero', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['consejo_revisores', 'Dr.', 'Omar Cairo Roldán', 'Pontificia Universidad Católica del Perú', 'Perú'],
+            ['consejo_revisores', 'Dr.', 'Rubén Alfredo Quiroz Ávila', 'Universidad Nacional Mayor de San Marcos', 'Perú'],
+            ['consejo_revisores', 'Dr.', 'Francisco Celis Mendoza', 'Universidad Nacional de San Agustín de Arequipa', 'Perú'],
+            ['consejo_revisores', 'Dr.', 'Álvaro Masquez Salvador', 'Escuela de Formación de las Guardias Indígenas Amazónicas en la Defensa de los Derechos Humanos', 'Perú'],
+            ['consejo_revisores', 'Dr.', 'Luis Wilfredo Robles Trejo', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['consejo_revisores', 'Dr.', 'Ronald Reagan López Julca', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['consejo_revisores', 'Mag.', 'Gina Gonzales Luna', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['consejo_revisores', 'Mag.', 'Wilmer Esteban Castillo Gamarra', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['correctores_estilo', null, 'Sonia Nicol Saravia Durand', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['correctores_estilo', null, 'Isaac Jonatan Morales Cerna', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['asistentes_editoriales', null, 'Marjory Mayli Jamanca Oncoy', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
+            ['asistentes_editoriales', null, 'Jason Jhon Ramírez Luna', 'Universidad Nacional Santiago Antúnez de Mayolo', 'Perú'],
         ];
 
-        foreach ($members as $order => [$grupo, $grado, $nombre, $afiliacion]) {
+        /*
+         * El país va en su propia columna, y la afiliación se queda solo con la
+         * institución. Antes el país vivía dentro de la afiliación —«…de
+         * Tumbes, Perú»— y la columna «pais» no se escribía nunca, así que una
+         * instalación nueva anunciaba «0 Países» en la banda de cifras del
+         * comité: la página cuenta los países de los miembros que pinta, y es
+         * de lo primero que mira un evaluador de indexación.
+         *
+         * Solo se rellena lo que esté vacío: lo que el panel haya corregido a
+         * mano manda sobre esta lista, que es contenido inicial y no la
+         * referencia viva. Por eso también se respeta el orden ya guardado.
+         *
+         * Y una advertencia para quien venga a corregir una tilde de la lista
+         * de arriba: el emparejamiento es por nombre, así que cambiarla NO
+         * corrige la fila, crea otra. Ya pasó con cinco personas y hubo que
+         * fusionarlas a mano en
+         * 2026_10_10_120000_fusiona_los_miembros_duplicados_del_comite. Una
+         * corrección de grafía necesita su migración de renombrado.
+         */
+        foreach ($members as $order => [$grupo, $grado, $nombre, $afiliacion, $pais]) {
             $member = RevistaMiembro::query()->firstOrNew(['revista_id' => $revista->id, 'grupo' => $grupo, 'nombre' => $nombre]);
-            $member->fill(['grado' => $member->grado ?: $grado, 'afiliacion' => $member->afiliacion ?: $afiliacion, 'orden' => $member->exists ? $member->orden : $order + 1, 'activo' => true])->save();
+            $member->fill([
+                'grado' => $member->grado ?: $grado,
+                'afiliacion' => $member->afiliacion ?: $afiliacion,
+                'pais' => $member->pais ?: $pais,
+                'orden' => $member->exists ? $member->orden : $order + 1,
+                'activo' => true,
+            ])->save();
         }
     }
 }
