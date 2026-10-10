@@ -2,6 +2,7 @@
 /.claude/
 /.agents/
 /.impeccable/
+/.codebase-memory/
 
 # CLAUDE.md SÍ se versiona en este repositorio: es el puntero que lleva a
 # PRODUCT.md y DESIGN.md, y dejarlo fuera significaba que en otra máquina no
