@@ -1,4 +1,20 @@
-"""Crea una copia normativa de la plantilla editorial sin modificar el original."""
+"""Crea una copia normativa de la plantilla editorial sin modificar el original.
+
+Este script no lo llama nada del portal, y por eso parece prescindible: es la
+receta de un archivo que sí se publica. Produjo
+``public/docs/revista/plantilla-editorial-v1.docx``, que el sembrador del
+micrositio ofrece a los autores en la pestaña de documentos
+(``RevistaContentSeeder``, categoría «formato»). Borrarlo no rompería nada hoy
+y dejaría el .docx sin forma de regenerarse: márgenes A4, Garamond y el
+interlineado que piden las normas quedarían solo en el binario.
+
+Uso:
+    python3 scripts/fix_revista_template.py ORIGEN.docx DESTINO.docx
+
+Pide python-docx, que no está en las dependencias del proyecto porque solo hace
+falta para rehacer la plantilla:
+    python3 -m pip install python-docx
+"""
 
 from pathlib import Path
 import sys
