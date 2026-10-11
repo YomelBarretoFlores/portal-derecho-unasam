@@ -2,14 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResuelveMedios;
+use App\Support\Banderas;
 use App\Support\Paises;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class RevistaMiembro extends Model
+class RevistaMiembro extends Model implements HasMedia
 {
+    use InteractsWithMedia, ResuelveMedios;
+
     public const GRUPOS = [
         'director_fundador' => 'Dirección fundadora',
         'editores' => 'Editores',
@@ -29,6 +35,7 @@ class RevistaMiembro extends Model
         'nombre',
         'afiliacion',
         'pais',
+        'foto_path',
         'orcid',
         'email',
         'orden',
@@ -79,6 +86,31 @@ class RevistaMiembro extends Model
                 else 8 end")
             ->orderBy('orden')
             ->orderBy('nombre');
+    }
+
+    /**
+     * El retrato de la persona, si lo hay.
+     *
+     * Tres fuentes y el orden de siempre: lo que se haya subido desde el
+     * panel manda; si no, el archivo del repositorio que apunta foto_path —el
+     * primer lote salió de los dos Word que mandó la dirección—; si no hay
+     * ninguno, cadena vacía y la ficha vuelve a enseñar las iniciales.
+     *
+     * La dirección sale RELATIVA porque acaba dentro de la caché de contenido
+     * público, y una absoluta se guardaría con el dominio de quien calentó la
+     * caché. Es la misma razón que en Revista::rutaDelRepositorio().
+     */
+    public function getFotoUrlAttribute(): string
+    {
+        $documentado = filled($this->foto_path) ? '/'.ltrim((string) $this->foto_path, '/') : '';
+
+        return $this->resolverMedia('foto', '', $documentado);
+    }
+
+    /** La bandera del país declarado, si existe el archivo. */
+    public function getBanderaUrlAttribute(): ?string
+    {
+        return Banderas::ruta($this->pais);
     }
 
     public function getGrupoLabelAttribute(): string

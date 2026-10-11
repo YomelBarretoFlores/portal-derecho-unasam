@@ -9,6 +9,7 @@ use App\Models\RevistaDocumento;
 use App\Models\RevistaLineaInvestigacion;
 use App\Models\RevistaMiembro;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class RevistaContentSeeder extends Seeder
 {
@@ -149,9 +150,26 @@ class RevistaContentSeeder extends Seeder
                 'grado' => $member->grado ?: $grado,
                 'afiliacion' => $member->afiliacion ?: $afiliacion,
                 'pais' => $member->pais ?: $pais,
+                'foto_path' => $member->foto_path ?: $this->retratoDelRepositorio($nombre),
                 'orden' => $member->exists ? $member->orden : $order + 1,
                 'activo' => true,
             ])->save();
         }
+    }
+
+    /**
+     * El retrato que viaja en el repositorio, si esta persona tiene uno.
+     *
+     * Los veintisiete del primer lote salieron de los dos documentos de Word
+     * que mandó la dirección de la revista, con «revista:importar-fotos-del-
+     * comite», y se guardan con el nombre de la persona. Se comprueba que el
+     * archivo exista: apuntar a uno que no está daría una imagen rota, que es
+     * peor que las iniciales.
+     */
+    private function retratoDelRepositorio(string $nombre): ?string
+    {
+        $ruta = 'img/revista/comite/'.Str::slug($nombre).'.jpg';
+
+        return is_file(public_path($ruta)) ? $ruta : null;
     }
 }

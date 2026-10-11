@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Bandera del Reino Unido, dibujada aquí.
+
+  El documento de Word que mandó la dirección de la revista repite la bandera
+  de Estados Unidos junto a Patricia Oliart, que investiga en Newcastle
+  University. Publicar esa imagen habría dicho que una investigadora británica
+  es estadounidense, así que el importador la descarta y avisa.
+
+  La Union Jack es geometría pura —ni escudo ni emblema—, de modo que se puede
+  construir sin copiar nada: campo azul, aspa blanca de San Andrés, aspa roja
+  de San Patricio contracambiada y cruz de San Jorge encima. Recortada en
+  círculo para que haga juego con las otras cinco, que vienen del documento.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 0 30 30" width="60" height="60" role="img" aria-label="Bandera del Reino Unido">
+  <clipPath id="redondo"><circle cx="30" cy="15" r="15"/></clipPath>
+  <clipPath id="contracambio"><path d="M30,15 h30 v15 z v-15 h30 z h-30 v-15 z v15 h-30 z"/></clipPath>
+  <g clip-path="url(#redondo)">
+    <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
+    <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#contracambio)" stroke="#c8102e" stroke-width="4"/>
+    <path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/>
+    <path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/>
+  </g>
+</svg>

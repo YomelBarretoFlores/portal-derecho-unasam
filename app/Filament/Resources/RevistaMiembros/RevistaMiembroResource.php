@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\RevistaMiembros;
 
+use App\Filament\Forms\UrlDeRespaldo;
 use App\Filament\Resources\RevistaMiembros\Pages\CreateRevistaMiembro;
 use App\Filament\Resources\RevistaMiembros\Pages\EditRevistaMiembro;
 use App\Filament\Resources\RevistaMiembros\Pages\ListRevistaMiembros;
@@ -14,12 +15,14 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -79,6 +82,22 @@ class RevistaMiembroResource extends Resource
                         ))
                         ->getOptionLabelUsing(fn (?string $value): ?string => $value)
                         ->optionsLimit(250),
+                    /*
+                     * El retrato. El primer lote salió de los dos documentos
+                     * de Word que mandó la dirección de la revista —«revista:
+                     * importar-fotos-del-comite»— y vive en el repositorio;
+                     * lo que se suba aquí manda sobre aquello, como con el
+                     * logo. Quien no tenga ninguno sigue saliendo con sus
+                     * iniciales en la página pública.
+                     */
+                    SpatieMediaLibraryFileUpload::make('foto')
+                        ->label('Retrato')->collection('foto')->image()
+                        ->imageEditor()->maxSize(config('media.max_image_kb'))
+                        ->disabled(fn (): bool => ! config('media.uploads_enabled'))
+                        ->helperText(fn (): string => UrlDeRespaldo::textoDeCarga(
+                            'Se recorta en círculo, así que conviene una foto de frente y centrada.',
+                        ))
+                        ->columnSpanFull(),
                     TextInput::make('orden')->numeric()->default(0)->minValue(0),
                     TextInput::make('orcid')->label('ORCID')->placeholder('0000-0000-0000-0000'),
                     TextInput::make('email')->label('Correo institucional')->email(),
@@ -91,6 +110,12 @@ class RevistaMiembroResource extends Resource
     {
         return $table
             ->columns([
+                SpatieMediaLibraryImageColumn::make('foto')->label('Retrato')
+                    ->collection('foto')->circular()
+                    // Lo que trae el repositorio cuando no hay nada subido: si
+                    // no, la columna saldría vacía para veintisiete personas
+                    // que sí tienen retrato en el sitio público.
+                    ->defaultImageUrl(fn (RevistaMiembro $registro): ?string => $registro->foto_url ?: null),
                 TextColumn::make('grupo')->label('Función')
                     ->formatStateUsing(fn (string $state): string => RevistaMiembro::GRUPOS[$state] ?? $state)
                     ->badge(),

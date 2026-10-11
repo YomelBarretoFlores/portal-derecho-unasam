@@ -64,26 +64,47 @@
                         </div>
                         <span class="reveal mt-5 block w-20" aria-hidden="true"><span class="subrayado-vivo"></span></span>
 
-                        {{-- Cada persona en su ficha, no como una regla de 1px. No
-                             hay retrato en el panel para los miembros del comité,
-                             así que el lugar de la foto lo ocupa el monograma con
-                             sus iniciales, igual que en las fichas de docentes. --}}
+                        {{-- Cada persona en su ficha, no como una regla de 1px. Con
+                             su retrato, que mandó la dirección de la revista en dos
+                             documentos de Word; quien no lo tenga sigue con el
+                             monograma de sus iniciales, igual que en las fichas de
+                             docentes. --}}
                         <div class="stagger-children mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach ($integrantes as $item)
                                 @php
                                     $iniciales = collect(preg_split('/\s+/', trim((string) $item->nombre)))
                                         ->filter()->take(2)->map(fn (string $p): string => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
+                                    $retrato = $item->foto_url;
+                                    $bandera = $item->bandera_url;
                                 @endphp
                                 <article class="reveal tarjeta flex gap-4 p-6">
-                                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-granate-50 text-sm font-semibold"
-                                          style="color: var(--acento)" aria-hidden="true">{{ $iniciales }}</span>
+                                    @if ($retrato)
+                                        {{-- Decorativa: el nombre va escrito al lado,
+                                             así que un alt con el nombre lo diría dos
+                                             veces a quien use lector de pantalla. --}}
+                                        <img src="{{ $retrato }}" alt="" loading="lazy" decoding="async"
+                                             width="48" height="48"
+                                             class="h-12 w-12 shrink-0 rounded-full object-cover">
+                                    @else
+                                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-granate-50 text-sm font-semibold"
+                                              style="color: var(--acento)" aria-hidden="true">{{ $iniciales }}</span>
+                                    @endif
                                     <div class="min-w-0">
                                         <h3 class="font-semibold leading-snug text-navy-900">{{ trim($item->grado.' '.$item->nombre) }}</h3>
                                         @if ($item->afiliacion)
                                             <p class="mt-1.5 text-sm leading-relaxed text-stone-600">{{ $item->afiliacion }}</p>
                                         @endif
                                         @if ($item->pais)
-                                            <p class="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-stone-500">{{ $item->pais }}</p>
+                                            {{-- La bandera es decorativa y el país va
+                                                 escrito al lado: así el dato se lee
+                                                 igual sin imágenes y sin color. --}}
+                                            <p class="mt-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-stone-500">
+                                                @if ($bandera)
+                                                    <img src="{{ $bandera }}" alt="" aria-hidden="true" loading="lazy"
+                                                         width="16" height="16" class="h-4 w-4 shrink-0 rounded-full">
+                                                @endif
+                                                {{ $item->pais }}
+                                            </p>
                                         @endif
                                         @if ($item->email)
                                             <a class="link-arrow mt-3 inline-flex text-sm font-semibold" style="color: var(--acento)"
