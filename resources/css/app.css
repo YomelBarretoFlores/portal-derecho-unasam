@@ -1427,8 +1427,8 @@
 
        Multiplicar tiene la propiedad que aquí lo decide todo: el resultado no
        puede ser más claro que el granate del degradado. El punto más claro
-       posible de la banda es granate-800, y sobre él el blanco conserva 13:1 y
-       el blanco al 75 % —el subtítulo— 8:1; AA pide 4,5:1. Dicho de otro
+       posible de la banda es granate-700, y sobre él el blanco conserva 10:1 y
+       el blanco al 75 % —el subtítulo— 6,5:1; AA pide 4,5:1. Dicho de otro
        modo: el contraste no empeora respecto de la banda de color plano que
        había antes, mida lo que mida la imagen, incluida una que suba la
        dirección desde el panel.
@@ -1441,7 +1441,7 @@
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(155deg, var(--color-granate-800), var(--color-granate-950) 92%),
+            linear-gradient(155deg, var(--color-granate-700), var(--color-granate-900) 88%),
             var(--fondo-cabecera, none);
         background-position: center;
         background-size: cover;

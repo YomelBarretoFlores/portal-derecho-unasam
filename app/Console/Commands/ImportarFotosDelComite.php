@@ -33,7 +33,7 @@ class ImportarFotosDelComite extends Command
     protected $signature = 'revista:importar-fotos-del-comite
         {documentos* : Rutas de los .docx que mandó la dirección}
         {--escribir : Guarda de verdad; sin esto solo se informa}
-        {--lado=420 : Lado en píxeles del recorte cuadrado}
+        {--lado=160 : Lado en píxeles del recorte cuadrado}
         {--destino= : Carpeta donde escribir, si no la del repositorio}';
 
     protected $description = 'Extrae de un .docx los retratos del comité y los conecta con cada miembro';
@@ -369,7 +369,16 @@ class ImportarFotosDelComite extends Command
         imagepng($pequena, $destino, 9);
     }
 
-    /** Recorta en cuadrado desde arriba, que es donde está la cara. */
+    /**
+     * Recorta en cuadrado desde arriba, que es donde está la cara.
+     *
+     * 160 px por omisión y no 420: la ficha pinta el retrato a 48, así que 420
+     * era multiplicar por nueve el peso de cada archivo para nada. Con
+     * veintisiete en la misma página eso son cuatrocientos kilos que el
+     * navegador va pidiendo de uno en uno mientras se baja, y las caras
+     * aparecían con retraso visible. 160 deja margen de sobra para pantallas
+     * de densidad alta.
+     */
     private function retratoCuadrado(string $datos, string $destino, int $lado): void
     {
         $origen = imagecreatefromstring($datos);

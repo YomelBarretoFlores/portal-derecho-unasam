@@ -82,7 +82,15 @@
                                         {{-- Decorativa: el nombre va escrito al lado,
                                              así que un alt con el nombre lo diría dos
                                              veces a quien use lector de pantalla. --}}
-                                        <img src="{{ $retrato }}" alt="" loading="lazy" decoding="async"
+                                        {{-- Sin «lazy» a propósito. Los retratos SON el
+                                             contenido de esta página y pesan cuatro kilos
+                                             cada uno: los treinta y dos juntos ocupan menos
+                                             que la ilustración de la cabecera. Cargados
+                                             tarde, las caras iban apareciendo de una en una
+                                             mientras se baja, que es justo lo que se notaba.
+                                             El tamaño va declarado, así que la maqueta no se
+                                             mueve mientras llegan. --}}
+                                        <img src="{{ $retrato }}" alt="" decoding="async"
                                              width="48" height="48"
                                              class="h-12 w-12 shrink-0 rounded-full object-cover">
                                     @else
@@ -100,7 +108,7 @@
                                                  igual sin imágenes y sin color. --}}
                                             <p class="mt-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-stone-500">
                                                 @if ($bandera)
-                                                    <img src="{{ $bandera }}" alt="" aria-hidden="true" loading="lazy"
+                                                    <img src="{{ $bandera }}" alt="" aria-hidden="true" decoding="async"
                                                          width="16" height="16" class="h-4 w-4 shrink-0 rounded-full">
                                                 @endif
                                                 {{ $item->pais }}
