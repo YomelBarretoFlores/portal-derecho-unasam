@@ -57,6 +57,16 @@ class Revista extends Model implements HasMedia
      */
     public const LOGO_MINIATURA_PUBLIC_PATH = 'img/revista/logo-derecho-y-cultura-160.jpg';
 
+    /**
+     * Ilustración de fondo de las cabeceras del micrositio.
+     *
+     * La ruta no la lee PHP para pintarla —de eso se encarga la hoja de
+     * estilos, que además sirve el WebP a quien lo admita—, pero sí la prueba
+     * que comprueba que el archivo viaja en el repositorio. Si alguien la
+     * borra, la cabecera se queda en granate liso y nadie se entera.
+     */
+    public const FONDO_CABECERA_PUBLIC_PATH = 'img/revista/fondo-cabecera.jpg';
+
     protected $fillable = [
         'nombre', 'nombre_corto', 'presentacion', 'enfoque_alcance', 'unidad_responsable',
         'resolucion_numero', 'resolucion_fecha', 'resolucion_resumen',
@@ -184,6 +194,18 @@ class Revista extends Model implements HasMedia
             (string) $this->logo_url_respaldo,
             self::rutaDelRepositorio(self::LOGO_PUBLIC_PATH),
         );
+    }
+
+    /**
+     * Fondo de las cabeceras, solo si la dirección subió uno propio.
+     *
+     * Devuelve cadena vacía cuando no hay nada subido, y eso es deliberado: la
+     * ilustración que viaja en el repositorio la pone la hoja de estilos, que
+     * puede ofrecer WebP y JPEG a la vez. Aquí solo se resuelve el relevo.
+     */
+    public function getFondoCabeceraUrlAttribute(): string
+    {
+        return $this->resolverMedia('fondo_cabecera');
     }
 
     /**

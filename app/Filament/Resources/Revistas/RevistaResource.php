@@ -134,6 +134,14 @@ class RevistaResource extends Resource
                         )),
                     EditorialStatusSelect::make()->columnSpan(2),
                     UrlDeRespaldo::imagen('logo_url_respaldo', 'URL pública de respaldo del logo'),
+                    SpatieMediaLibraryFileUpload::make('fondo_cabecera')
+                        ->label('Ilustración de fondo de las cabeceras')
+                        ->collection('fondo_cabecera')->image()->maxSize(config('media.max_image_kb'))
+                        ->disabled(fn (): bool => ! config('media.uploads_enabled'))
+                        ->helperText(fn (): string => UrlDeRespaldo::textoDeCarga(
+                            'Imagen apaisada y ancha: se recorta al centro y se pinta muy atenuada detrás del '
+                            .'título. Si no subes ninguna se usa la ilustración que ya viene con el portal.',
+                        )),
                     Toggle::make('recepcion_abierta')
                         ->label(fn (RevistaSubmissionService $envios): string => $envios->motivosTecnicosPendientes() === []
                             ? 'Recibir manuscritos ahora'

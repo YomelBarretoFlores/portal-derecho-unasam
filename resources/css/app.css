@@ -1418,6 +1418,38 @@
             linear-gradient(155deg, var(--color-granate-800), var(--color-granate-950) 72%);
         @apply text-white;
     }
+    /* ---- La ilustración de la Facultad al fondo de las cabeceras ---- */
+    /* La mandó la dirección de la revista. No va a media opacidad sobre el
+       granate —así o no se veía, o aclaraba el fondo bajo un texto blanco—
+       sino MULTIPLICADA por él, y el archivo viene ya en escala de grises con
+       el negro levantado. El resultado es un duotono: el dibujo se lee como
+       relieve granate, de la columna casi negra al pergamino encendido.
+
+       Multiplicar tiene la propiedad que aquí lo decide todo: el resultado no
+       puede ser más claro que el granate del degradado. El punto más claro
+       posible de la banda es granate-800, y sobre él el blanco conserva 13:1 y
+       el blanco al 75 % —el subtítulo— 8:1; AA pide 4,5:1. Dicho de otro
+       modo: el contraste no empeora respecto de la banda de color plano que
+       había antes, mida lo que mida la imagen, incluida una que suba la
+       dirección desde el panel.
+
+       La dirección de la imagen la escribe el componente, no esta regla: un
+       url() dentro del CSS se resuelve contra el origen de la HOJA, y en
+       desarrollo la hoja la sirve Vite desde otro puerto. */
+    .cabecera-ilustrada::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(155deg, var(--color-granate-800), var(--color-granate-950) 92%),
+            var(--fondo-cabecera, none);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-blend-mode: multiply;
+        pointer-events: none;
+    }
+
     /* La revista sobre fondo claro: papel con un velo granate mínimo, para que
        tampoco sus secciones claras se confundan con las de la facultad. */
     .banda-revista-clara {

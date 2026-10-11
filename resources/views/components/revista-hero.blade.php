@@ -55,6 +55,30 @@
     ])->filter(fn (array $par): bool => filled($par[1]))->take(3);
 
     $logo = $revista?->_logo_miniatura_url ?: asset(\App\Models\Revista::LOGO_MINIATURA_PUBLIC_PATH);
+
+    /*
+     * La ilustración del fondo: la que subió la dirección desde el panel o, si
+     * no hay ninguna, la que viaja en el repositorio.
+     *
+     * Se escribe aquí y no en la hoja de estilos, y además absoluta. Las dos
+     * cosas por el mismo motivo: un url() se resuelve contra el origen de la
+     * HOJA —y también cuando viaja dentro de una propiedad personalizada, que
+     * es lo que hace Chrome—, y en desarrollo la hoja la sirve Vite desde su
+     * propio puerto, donde esta imagen no existe. Relativa, la cabecera se
+     * quedaba en un degradado liso mientras se trabajaba y aparecía solo al
+     * compilar. Absoluta apunta siempre al portal.
+     *
+     * Aquí asset() sí vale, al contrario que en Revista::rutaDelRepositorio():
+     * aquello acaba guardado en la caché de contenido público —con el dominio
+     * de quien calentó la caché— y esto se calcula en cada pintado. Es además
+     * lo que ya hace el logo tres líneas más abajo.
+     *
+     * Las comillas y los paréntesis se quitan antes de meterla en el atributo:
+     * es una dirección, no un trozo de CSS, y así no puede serlo.
+     */
+    $fondoSubido = str_replace(["'", '"', '(', ')', '\\', ';'], '', (string) ($revista?->fondo_cabecera_url ?: ''));
+
+    $fondoCss = "url('".($fondoSubido !== '' ? $fondoSubido : asset(\App\Models\Revista::FONDO_CABECERA_PUBLIC_PATH))."')";
 @endphp
 
 @push('schema')
@@ -66,13 +90,13 @@
 {{-- El filete de oro va arriba, separando la publicación del menú del sitio:
      es el aviso de que se ha entrado en otra casa. Antes lo llevaba la barra de
      secciones, que ahora va por debajo de esta cabecera. --}}
-<section class="banda-revista relative overflow-hidden">
+<section class="banda-revista cabecera-ilustrada relative overflow-hidden" style="--fondo-cabecera: {!! $fondoCss !!}">
     <div class="absolute inset-x-0 top-0 h-0.5 bg-gold-500" aria-hidden="true"></div>
 
-    {{-- Monograma al fondo y greca del logo cerrando la banda. La greca es el
-         hombro escalonado de la «C» de «Cultura»; la columna jónica del logo es
-         el Derecho. Las dos mitades del nombre. --}}
-    <div class="absolute right-4 top-1/2 hidden -translate-y-1/2 font-display text-[13rem] font-bold leading-none text-white/[0.05] lg:block" aria-hidden="true">DC</div>
+    {{-- El monograma gigante que había aquí se retiró al entrar la ilustración:
+         dos motivos de fondo en la misma banda se estorban, y el dibujo ya dice
+         de qué casa es la página. Queda la greca —el hombro escalonado de la
+         «C» de «Cultura»— cerrando la banda por abajo. --}}
     <div class="aurora -bottom-32 left-[-8rem] h-[26rem] w-[26rem]" style="background: rgba(220,193,121,0.14)" aria-hidden="true"></div>
     <div class="greca greca-clara absolute inset-x-0 bottom-0" aria-hidden="true"></div>
 
