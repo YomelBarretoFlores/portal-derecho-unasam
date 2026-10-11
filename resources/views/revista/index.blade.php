@@ -39,7 +39,7 @@
 @section('content')
     <x-revista-hero
         :title="$nombre"
-        :subtitle="$revista?->nombre ?: 'Revista Científica de Derecho y Antropología Jurídica'"
+        :subtitle="$revista?->subtitulo ?: 'Revista Científica de Derecho y Antropología Jurídica'"
     />
 
     @include('revista.partials.numero-actual', ['actual' => $actual])

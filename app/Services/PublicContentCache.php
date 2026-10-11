@@ -281,6 +281,11 @@ class PublicContentCache
                 'revista' => $revista ? [
                     'nombre' => $revista->nombre,
                     'nombre_corto' => $revista->nombre_corto,
+                    // El nombre sin el prefijo que la cabecera ya dice. Es un
+                    // accesor, no una columna, y esta lista es blanca: sin
+                    // nombrarlo aquí la portada recibía un stdClass sin esa
+                    // propiedad y respondía 500.
+                    'subtitulo' => $revista->subtitulo,
                     'presentacion' => $revista->presentacion,
                     'enfoque_alcance' => $revista->enfoque_alcance,
                     'unidad_responsable' => $revista->unidad_responsable,

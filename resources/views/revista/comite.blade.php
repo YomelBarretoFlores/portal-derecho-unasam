@@ -18,7 +18,7 @@
 @endphp
 
 @section('content')
-<x-revista-hero :title="$title" :subtitle="$revista->nombre" :revista="$revista" />
+<x-revista-hero :title="$title" :subtitle="$revista->subtitulo" :revista="$revista" />
 
 @if ($todos->isEmpty())
     <section class="mx-auto max-w-4xl px-6 py-16 md:py-20">

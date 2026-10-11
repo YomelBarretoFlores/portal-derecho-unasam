@@ -7,6 +7,7 @@ use App\Models\Concerns\ResuelveMedios;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -131,6 +132,42 @@ class Revista extends Model implements HasMedia
             (string) $this->resolucion_url_respaldo,
             self::rutaDelRepositorio(self::RESOLUTION_PUBLIC_PATH),
         );
+    }
+
+    /**
+     * El nombre sin la parte que la cabecera ya dice.
+     *
+     * «nombre» es el nombre registral completo —«Derecho y Cultura, Revista
+     * Científica de Derecho y Antropología Jurídica»— y «nombre_corto» es el
+     * que encabeza la portada y va en la pastilla junto al logo. Usar el
+     * completo como subtítulo escribía el nombre de la revista tres veces
+     * seguidas en la misma cabecera, una debajo de la otra. Lo señaló la
+     * editora: «debajo de derecho y cultura otra vez Derecho y Cultura».
+     *
+     * Aquí se quita el prefijo y queda solo lo que añade: «Revista Científica
+     * de Derecho y Antropología Jurídica». Si el nombre completo no empieza
+     * por el corto, no hay nada que quitar y se devuelve entero; si al quitarlo
+     * no queda nada, se devuelve null y la cabecera no dibuja subtítulo, que
+     * es mejor que repetirse.
+     */
+    public function getSubtituloAttribute(): ?string
+    {
+        $completo = trim((string) $this->nombre);
+        $corto = trim((string) $this->nombre_corto);
+
+        if ($completo === '') {
+            return null;
+        }
+
+        if ($corto === '' || ! Str::startsWith(Str::lower($completo), Str::lower($corto))) {
+            return $completo;
+        }
+
+        // Los separadores que de hecho se usan al escribir el nombre largo:
+        // coma, dos puntos, punto y las tres rayas.
+        $resto = ltrim(mb_substr($completo, mb_strlen($corto)), " \t,.:;\u{2013}\u{2014}-");
+
+        return $resto !== '' ? Str::ucfirst($resto) : null;
     }
 
     /**

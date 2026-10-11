@@ -22,14 +22,24 @@
        anterior. Es una consulta, y esta cabecera se pinta una vez por página. */
     $revista ??= app(\App\Services\RevistaService::class)->revistaPublica();
 
+    /*
+     * En la portada de la revista el rastro se mordía la cola: «Revista»
+     * llevaba a esta misma página y el tercer eslabón repetía el título. Allí
+     * son dos eslabones, y el segundo es donde ya estás.
+     */
+    $enLaPortada = request()->routeIs('revista');
+
+    $migas = $enLaPortada
+        ? [['Inicio', route('home')], [$title, url()->current()]]
+        : [['Inicio', route('home')], ['Revista', route('revista')], [$title, url()->current()]];
+
     $breadcrumbSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
-        'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => route('home')],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Revista', 'item' => route('revista')],
-            ['@type' => 'ListItem', 'position' => 3, 'name' => $title, 'item' => url()->current()],
-        ],
+        'itemListElement' => collect($migas)->values()
+            ->map(fn (array $miga, int $i): array => [
+                '@type' => 'ListItem', 'position' => $i + 1, 'name' => $miga[0], 'item' => $miga[1],
+            ])->all(),
     ];
 
     // Tres credenciales como mucho: la banda completa ya vive en la portada de
@@ -68,11 +78,16 @@
 
     <div class="relative mx-auto max-w-7xl px-6 pb-14 pt-10 md:pb-16 md:pt-12">
         <nav class="flex items-center gap-2 text-sm">
-            <a href="{{ route('home') }}" wire:navigate.hover class="text-white/55 transition hover:text-white">Inicio</a>
-            <span class="text-white/25" aria-hidden="true">/</span>
-            <a href="{{ route('revista') }}" wire:navigate.hover class="text-white/55 transition hover:text-white">Revista</a>
-            <span class="text-white/25" aria-hidden="true">/</span>
-            <span class="truncate text-white/80">{{ $title }}</span>
+            @foreach ($migas as $i => [$etiqueta, $destino])
+                @if (! $loop->first)
+                    <span class="text-white/25" aria-hidden="true">/</span>
+                @endif
+                @if ($loop->last)
+                    <span class="truncate text-white/80">{{ $etiqueta }}</span>
+                @else
+                    <a href="{{ $destino }}" wire:navigate.hover class="text-white/55 transition hover:text-white">{{ $etiqueta }}</a>
+                @endif
+            @endforeach
         </nav>
 
         <div class="mt-8 flex flex-col gap-7 md:flex-row md:items-end md:justify-between md:gap-10">
@@ -80,14 +95,23 @@
                 {{-- El logo y el nombre son el masthead: llevan a la portada de
                      la publicación. Es la convención de OJS, y es lo que hace
                      innecesaria una entrada «Presentación» en la tira. --}}
-                <a href="{{ route('revista') }}" wire:navigate.hover
-                   class="reveal group inline-flex items-center gap-4"
-                   aria-label="Portada de {{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}">
+                @if ($enLaPortada)
+                    {{-- En la propia portada la pastilla sobra: dice el nombre
+                         que el título repite justo debajo, y el enlace lleva a
+                         donde ya estás. Queda el logo. --}}
                     <img src="{{ $logo }}" alt="Logo de {{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}"
                          width="56" height="56" loading="eager" decoding="async"
-                         class="h-14 w-14 shrink-0 rounded-[0.9rem] bg-white/95 p-1.5 shadow-card transition group-hover:scale-105">
-                    <span class="chip chip-claro transition group-hover:border-white/50">{{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}</span>
-                </a>
+                         class="reveal h-14 w-14 shrink-0 rounded-[0.9rem] bg-white/95 p-1.5 shadow-card">
+                @else
+                    <a href="{{ route('revista') }}" wire:navigate.hover
+                       class="reveal group inline-flex items-center gap-4"
+                       aria-label="Portada de {{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}">
+                        <img src="{{ $logo }}" alt="Logo de {{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}"
+                             width="56" height="56" loading="eager" decoding="async"
+                             class="h-14 w-14 shrink-0 rounded-[0.9rem] bg-white/95 p-1.5 shadow-card transition group-hover:scale-105">
+                        <span class="chip chip-claro transition group-hover:border-white/50">{{ $revista?->nombre_corto ?: 'Derecho y Cultura' }}</span>
+                    </a>
+                @endif
 
                 <h1 class="reveal hero-title mt-6 max-w-3xl text-4xl text-white md:text-6xl" data-reveal-delay="0.06">{{ $title }}</h1>
 

@@ -27,7 +27,7 @@
 @endphp
 
 @section('content')
-<x-revista-hero :title="$title" :subtitle="$revista->nombre" :revista="$revista" />
+<x-revista-hero :title="$title" :subtitle="$revista->subtitulo" :revista="$revista" />
 
 <section class="mx-auto px-6 py-16 md:py-20 {{ $conColumna ? 'max-w-7xl' : 'max-w-4xl' }}">
     <div class="{{ $conColumna ? 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-14' : '' }}">

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Revista;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -22,6 +23,46 @@ use Tests\TestCase;
 class IdentidadDeLaRevistaTest extends TestCase
 {
     use RefreshDatabase;
+
+    /**
+     * El nombre de la revista no se escribe dos veces seguidas.
+     *
+     * La cabecera de la portada dice el nombre corto tres veces si se la deja:
+     * en la pastilla junto al logo, en el título y otra vez al principio del
+     * subtítulo, porque el nombre registral empieza por el corto. Lo vio la
+     * editora antes que nadie de aquí.
+     */
+    public function test_the_journal_name_is_not_repeated_under_itself(): void
+    {
+        $revista = Revista::query()->create([
+            'nombre' => 'Derecho y Cultura, Revista Científica de Derecho y Antropología Jurídica',
+            'nombre_corto' => 'Derecho y Cultura',
+        ]);
+
+        $this->assertSame('Revista Científica de Derecho y Antropología Jurídica', $revista->subtitulo);
+    }
+
+    /** Sin nada que quitar, el subtítulo es el nombre entero. */
+    public function test_a_name_that_does_not_start_with_the_short_one_is_kept_whole(): void
+    {
+        $revista = Revista::query()->create([
+            'nombre' => 'Revista de Antropología Jurídica',
+            'nombre_corto' => 'Derecho y Cultura',
+        ]);
+
+        $this->assertSame('Revista de Antropología Jurídica', $revista->subtitulo);
+    }
+
+    /** Y si al quitarlo no queda nada, no hay subtítulo: repetirse es peor. */
+    public function test_a_name_equal_to_the_short_one_leaves_no_subtitle(): void
+    {
+        $revista = Revista::query()->create([
+            'nombre' => 'Derecho y Cultura',
+            'nombre_corto' => 'Derecho y Cultura',
+        ]);
+
+        $this->assertNull($revista->subtitulo);
+    }
 
     public function test_revista_pages_carry_the_burgundy_theme(): void
     {
