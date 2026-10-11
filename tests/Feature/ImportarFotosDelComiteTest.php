@@ -38,12 +38,21 @@ class ImportarFotosDelComiteTest extends TestCase
 
     protected function tearDown(): void
     {
-        foreach (glob($this->carpeta.'/*') ?: [] as $archivo) {
-            unlink($archivo);
-        }
-        @rmdir($this->carpeta);
+        // Solo dentro de la carpeta temporal de esta prueba. Nunca public/:
+        // ahí viven los retratos de verdad, y una versión anterior de estas
+        // pruebas borró dos que se llamaban igual que los de sus casos.
+        $this->borra($this->carpeta);
 
         parent::tearDown();
+    }
+
+    private function borra(string $ruta): void
+    {
+        foreach (glob($ruta.'/*') ?: [] as $hijo) {
+            is_dir($hijo) ? $this->borra($hijo) : unlink($hijo);
+        }
+
+        @rmdir($ruta);
     }
 
     private function miembro(string $nombre, string $grupo = 'consejo_cientifico', ?string $pais = 'Perú'): RevistaMiembro
@@ -123,14 +132,14 @@ class ImportarFotosDelComiteTest extends TestCase
             ])],
             '--escribir' => true,
             '--lado' => 120,
+            '--destino' => $this->carpeta,
         ])->assertSuccessful();
 
         $this->assertSame(
             'img/revista/comite/victor-william-rojas-lujan.jpg',
             $miembro->fresh()->foto_path,
         );
-        $this->assertFileExists(public_path($miembro->fresh()->foto_path));
-        unlink(public_path($miembro->fresh()->foto_path));
+        $this->assertFileExists($this->carpeta.'/'.$miembro->fresh()->foto_path);
     }
 
     public function test_one_person_in_two_groups_gets_the_portrait_in_both(): void
@@ -148,11 +157,11 @@ class ImportarFotosDelComiteTest extends TestCase
             ])],
             '--escribir' => true,
             '--lado' => 120,
+            '--destino' => $this->carpeta,
         ])->assertSuccessful();
 
         $this->assertNotNull($fundador->fresh()->foto_path);
         $this->assertSame($fundador->fresh()->foto_path, $cientifico->fresh()->foto_path);
-        unlink(public_path($fundador->fresh()->foto_path));
     }
 
     public function test_it_refuses_to_publish_one_image_as_two_countries(): void
@@ -177,15 +186,12 @@ class ImportarFotosDelComiteTest extends TestCase
             ])],
             '--escribir' => true,
             '--lado' => 120,
+            '--destino' => $this->carpeta,
         ]);
 
         $salida->expectsOutputToContain('Reino Unido lleva la misma bandera que Estados Unidos');
         $salida->assertSuccessful();
 
-        foreach (['carlos-pinacho-candelaria', 'patricia-oliart-sotomayor'] as $slug) {
-            $archivo = public_path("img/revista/comite/{$slug}.jpg");
-            is_file($archivo) && unlink($archivo);
-        }
     }
 
     public function test_without_escribir_it_touches_nothing(): void
@@ -202,7 +208,7 @@ class ImportarFotosDelComiteTest extends TestCase
         ])->assertSuccessful();
 
         $this->assertNull($miembro->fresh()->foto_path);
-        $this->assertFileDoesNotExist(public_path('img/revista/comite/prueba-sin-retrato-previo.jpg'));
+        $this->assertFileDoesNotExist($this->carpeta.'/img/revista/comite/prueba-sin-retrato-previo.jpg');
     }
 
     public function test_a_name_that_is_not_in_the_committee_is_reported_not_invented(): void
@@ -213,6 +219,7 @@ class ImportarFotosDelComiteTest extends TestCase
                 ['texto' => 'Universidad de Ninguna Parte, Perú', 'imagenes' => []],
             ])],
             '--escribir' => true,
+            '--destino' => $this->carpeta,
         ]);
 
         $salida->expectsOutputToContain('Alguien Que No Está');

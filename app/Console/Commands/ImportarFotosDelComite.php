@@ -33,7 +33,8 @@ class ImportarFotosDelComite extends Command
     protected $signature = 'revista:importar-fotos-del-comite
         {documentos* : Rutas de los .docx que mandó la dirección}
         {--escribir : Guarda de verdad; sin esto solo se informa}
-        {--lado=420 : Lado en píxeles del recorte cuadrado}';
+        {--lado=420 : Lado en píxeles del recorte cuadrado}
+        {--destino= : Carpeta donde escribir, si no la del repositorio}';
 
     protected $description = 'Extrae de un .docx los retratos del comité y los conecta con cada miembro';
 
@@ -45,8 +46,16 @@ class ImportarFotosDelComite extends Command
         $escribe = (bool) $this->option('escribir');
         $lado = max(120, (int) $this->option('lado'));
 
-        $carpetaRetratos = public_path('img/revista/comite');
-        $carpetaBanderas = public_path(Banderas::CARPETA);
+        /*
+         * «--destino» existe para las pruebas, y por un motivo que costó una
+         * lección: la primera versión escribía siempre en public/ y las
+         * pruebas borraban después lo que habían creado… incluidos dos
+         * retratos de verdad que ya estaban en el repositorio y se llamaban
+         * igual. Una prueba no puede tener permiso para borrar contenido.
+         */
+        $destino = (string) ($this->option('destino') ?: public_path());
+        $carpetaRetratos = rtrim($destino, '/').'/img/revista/comite';
+        $carpetaBanderas = rtrim($destino, '/').'/'.Banderas::CARPETA;
 
         if ($escribe) {
             foreach ([$carpetaRetratos, $carpetaBanderas] as $carpeta) {
@@ -122,7 +131,7 @@ class ImportarFotosDelComite extends Command
                     $huellas[$huella] = $pais;
 
                     if ($escribe) {
-                        file_put_contents($carpetaBanderas.'/'.Banderas::clave($pais).'.png', $bandera);
+                        $this->banderaPequena($bandera, $carpetaBanderas.'/'.Banderas::clave($pais).'.png');
                         Banderas::olvida();
                     }
 
@@ -334,6 +343,30 @@ class ImportarFotosDelComite extends Command
         $ultimo = trim((string) end($trozos), " .\t");
 
         return count($trozos) > 1 && $ultimo !== '' ? Paises::normaliza($ultimo) : null;
+    }
+
+    /**
+     * La bandera, a 64 px y con su transparencia.
+     *
+     * En el Word vienen a 370 px y pesando cuarenta kilos cada una, para
+     * pintarse a dieciséis. Reducirlas aquí y no a mano después importa: si no,
+     * la siguiente pasada del comando las devuelve a su tamaño original sin que
+     * nadie se dé cuenta.
+     */
+    private function banderaPequena(string $datos, string $destino): void
+    {
+        $origen = imagecreatefromstring($datos);
+        $pequena = imagecreatetruecolor(64, 64);
+
+        imagealphablending($pequena, false);
+        imagesavealpha($pequena, true);
+        imagefill($pequena, 0, 0, imagecolorallocatealpha($pequena, 0, 0, 0, 127));
+        imagecopyresampled(
+            $pequena, $origen, 0, 0, 0, 0,
+            64, 64, imagesx($origen), imagesy($origen),
+        );
+
+        imagepng($pequena, $destino, 9);
     }
 
     /** Recorta en cuadrado desde arriba, que es donde está la cara. */

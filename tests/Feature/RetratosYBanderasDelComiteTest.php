@@ -52,9 +52,13 @@ class RetratosYBanderasDelComiteTest extends TestCase
     {
         $carpeta = public_path('img/revista/comite');
 
+        // Veintisiete, que son los que mandó la dirección. El número solo
+        // puede crecer, y la comprobación tiene motivo: una primera versión de
+        // las pruebas del importador escribía en esta misma carpeta y borraba
+        // después, y se llevó por delante dos retratos de verdad.
         $this->assertDirectoryExists($carpeta);
         $this->assertGreaterThanOrEqual(
-            20,
+            27,
             count(glob($carpeta.'/*.jpg') ?: []),
             'Faltan retratos del comité en el repositorio.',
         );
