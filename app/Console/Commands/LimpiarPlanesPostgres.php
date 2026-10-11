@@ -54,17 +54,30 @@ class LimpiarPlanesPostgres extends Command
 
         $rondas = max(1, (int) $this->option('rondas'));
 
+        /*
+         * Se descarta SIEMPRE, antes de comprobar nada.
+         *
+         * Antes el comando sondeaba primero y solo descartaba si el sondeo
+         * fallaba. No sirve: un plan cacheado lo es por SENTENCIA, no por
+         * tabla, así que un «select * from x where 1 = ?» puede responder
+         * perfectamente mientras la consulta que de verdad hace el portal
+         * sobre esa misma tabla sigue con el plan viejo. Pasó al añadir la
+         * foto al comité: el comando dijo «ya estaban al día» y la siguiente
+         * consulta reventó.
+         *
+         * Un DISCARD ALL de más no cuesta nada —vacía estado de sesión de
+         * conexiones que el pooler va a reutilizar igual— y este comando se
+         * ejecuta después de migrar, no en cada visita.
+         */
         for ($ronda = 1; $ronda <= $rondas; $ronda++) {
+            $descartadas = $this->descartar();
+            $this->line("  Ronda {$ronda}: DISCARD ALL en {$descartadas} conexiones.");
+
             if ($this->planesCorrectos()) {
-                $this->info($ronda === 1
-                    ? 'Los planes de consulta ya estaban al día.'
-                    : "Planes descartados correctamente (ronda {$ronda}).");
+                $this->info("Planes descartados correctamente (ronda {$ronda}).");
 
                 return self::SUCCESS;
             }
-
-            $descartadas = $this->descartar();
-            $this->line("  Ronda {$ronda}: DISCARD ALL en {$descartadas} conexiones.");
         }
 
         if ($this->planesCorrectos()) {
@@ -117,13 +130,14 @@ class LimpiarPlanesPostgres extends Command
      *
      * Se repite varias veces porque cada intento cae en una conexión distinta
      * del pooler: una sola consulta correcta no demuestra que no quede ninguna
-     * obsoleta.
+     * obsoleta. Pocas vueltas, eso sí: ahora se recorren TODAS las tablas, y
+     * cada vuelta son tantas consultas como tablas haya.
      */
     private function planesCorrectos(): bool
     {
         $tablas = $this->tablasConColumnasRecientes();
 
-        for ($i = 0; $i < 25; $i++) {
+        for ($i = 0; $i < 6; $i++) {
             foreach ($tablas as $tabla) {
                 try {
                     DB::connection('pgsql')->select("select * from \"{$tabla}\" where 1 = ? limit 1", [1]);
@@ -139,15 +153,25 @@ class LimpiarPlanesPostgres extends Command
     }
 
     /**
-     * Tablas que conviene comprobar: las que las migraciones tocan de verdad.
+     * Todas las tablas, no una lista escrita a mano.
+     *
+     * Esto era antes una lista de siete nombres, «las que las migraciones
+     * tocan de verdad». Envejeció, como envejecen esas listas: cuando se
+     * añadió una columna a revista_miembros el comando dijo que los planes
+     * estaban al día —porque esa tabla no estaba en la lista— y la siguiente
+     * consulta al comité reventaba con «cached plan must not change result
+     * type». Es decir, el comando que existe para evitar que el portal se
+     * caiga daba el visto bueno con el portal roto.
+     *
+     * Preguntarle al esquema cuesta una consulta y no se le olvida ninguna.
      *
      * @return array<int, string>
      */
     private function tablasConColumnasRecientes(): array
     {
-        return array_values(array_filter(
-            ['revistas', 'comunicados', 'blog_posts', 'docentes', 'organigrama', 'revista_numeros', 'articulos'],
-            fn (string $tabla): bool => DB::connection('pgsql')->getSchemaBuilder()->hasTable($tabla),
-        ));
+        return array_map(
+            fn (array $tabla): string => $tabla['name'],
+            DB::connection('pgsql')->getSchemaBuilder()->getTables(),
+        );
     }
 }
