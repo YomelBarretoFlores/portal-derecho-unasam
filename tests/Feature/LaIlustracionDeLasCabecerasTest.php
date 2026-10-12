@@ -140,4 +140,80 @@ class LaIlustracionDeLasCabecerasTest extends TestCase
         $this->assertStringNotContainsString('(', $limpia);
         $this->assertStringNotContainsString(')', $limpia);
     }
+
+    /**
+     * El piso de contraste de la cabecera ilustrada.
+     *
+     * Multiplicar garantiza que la banda nunca sale más clara que su propio
+     * degradado, así que el caso peor para el texto es el extremo claro de ese
+     * degradado con la imagen en blanco puro. Es un punto que existe: la
+     * ilustración llega a 255.
+     *
+     * Se aclaró a propósito —con granate-700 el dibujo no se notaba— y eso
+     * gasta margen. Esta prueba fija cuánto queda, para que el siguiente que
+     * quiera «que se vea un poco más» vea el número antes de tocarlo.
+     */
+    public function test_the_lightest_possible_band_still_carries_the_text(): void
+    {
+        $hoja = file_get_contents(resource_path('css/app.css'));
+
+        preg_match(
+            '/\.cabecera-ilustrada::before\b.*?linear-gradient\(\s*155deg,\s*var\(--(color-granate-\d+)\)/s',
+            $hoja,
+            $extremo,
+        );
+        $this->assertNotEmpty($extremo, 'No se encontró el extremo claro del degradado de la cabecera.');
+
+        preg_match('/--'.$extremo[1].':\s*(#[0-9a-f]{6})/i', $hoja, $valor);
+        $this->assertNotEmpty($valor, "El token --{$extremo[1]} no está declarado en @theme.");
+
+        $banda = $valor[1];
+
+        // Titular en blanco y subtítulo en blanco al 75 %, que es el más débil
+        // de los dos y el que de verdad marca el límite.
+        $this->assertGreaterThanOrEqual(7.0, $this->contraste('#ffffff', $banda));
+        $this->assertGreaterThanOrEqual(4.5, $this->contraste($this->sobre('#ffffff', $banda, 0.75), $banda));
+    }
+
+    /** Blanco translúcido resuelto contra el fondo, como lo compone el navegador. */
+    private function sobre(string $frente, string $fondo, float $alfa): string
+    {
+        [$fr, $fg, $fb] = $this->canales($frente);
+        [$dr, $dg, $db] = $this->canales($fondo);
+
+        return sprintf(
+            '#%02x%02x%02x',
+            (int) round($fr * $alfa + $dr * (1 - $alfa)),
+            (int) round($fg * $alfa + $dg * (1 - $alfa)),
+            (int) round($fb * $alfa + $db * (1 - $alfa)),
+        );
+    }
+
+    /** Contraste WCAG 2.1 entre dos colores opacos. */
+    private function contraste(string $a, string $b): float
+    {
+        $la = $this->luminancia($a);
+        $lb = $this->luminancia($b);
+
+        return (max($la, $lb) + 0.05) / (min($la, $lb) + 0.05);
+    }
+
+    private function luminancia(string $hex): float
+    {
+        $lineal = array_map(function (int $canal): float {
+            $c = $canal / 255;
+
+            return $c <= 0.04045 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4;
+        }, $this->canales($hex));
+
+        return 0.2126 * $lineal[0] + 0.7152 * $lineal[1] + 0.0722 * $lineal[2];
+    }
+
+    /** @return array{0: int, 1: int, 2: int} */
+    private function canales(string $hex): array
+    {
+        $hex = ltrim($hex, '#');
+
+        return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+    }
 }

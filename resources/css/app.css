@@ -1425,13 +1425,22 @@
        el negro levantado. El resultado es un duotono: el dibujo se lee como
        relieve granate, de la columna casi negra al pergamino encendido.
 
+       El primer montaje apenas se notaba, y la dirección lo dijo. La causa
+       eran dos compresiones sumadas: el archivo subía el negro hasta 92 —de
+       los 255 niveles usaba solo los 163 de arriba— y encima multiplicaba por
+       granate-700, cuyo canal rojo tope es 117. Al dibujo le quedaban 75
+       niveles, y de un solo canal: multiplicar por un rojo saturado deja el
+       verde y el azul casi en cero. Ahora el negro sube solo hasta 38 y el
+       degradado arranca en granate-600 (rojo 140): le quedan 119, un 59 %
+       más de recorrido.
+
        Multiplicar tiene la propiedad que aquí lo decide todo: el resultado no
        puede ser más claro que el granate del degradado. El punto más claro
-       posible de la banda es granate-700, y sobre él el blanco conserva 10:1 y
-       el blanco al 75 % —el subtítulo— 6,5:1; AA pide 4,5:1. Dicho de otro
-       modo: el contraste no empeora respecto de la banda de color plano que
-       había antes, mida lo que mida la imagen, incluida una que suba la
-       dirección desde el panel.
+       posible de la banda es granate-600, y sobre él el blanco conserva 8,1:1
+       y el blanco al 75 % —el subtítulo— 5,3:1; AA pide 4,5:1. Aclarar el
+       degradado gasta parte del margen que había, pero no lo agota, y el piso
+       sigue sin depender de la imagen: mida lo que mida, incluida una que
+       suba la dirección desde el panel.
 
        La dirección de la imagen la escribe el componente, no esta regla: un
        url() dentro del CSS se resuelve contra el origen de la HOJA, y en
@@ -1441,7 +1450,7 @@
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(155deg, var(--color-granate-700), var(--color-granate-900) 88%),
+            linear-gradient(155deg, var(--color-granate-600), var(--color-granate-900) 88%),
             var(--fondo-cabecera, none);
         background-position: center;
         background-size: cover;
