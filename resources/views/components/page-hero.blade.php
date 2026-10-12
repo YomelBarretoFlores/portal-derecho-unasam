@@ -14,14 +14,14 @@
             ['@type' => 'ListItem', 'position' => 3, 'name' => $title, 'item' => url()->current()],
         ],
     ];
-    // La revista lleva cabecera oscura en todas sus secciones: es una
-    // publicación con identidad propia dentro del sitio, como hacen Harvard Law
-    // Review o la propia Derecho PUCP con su cabecera de color.
-    $variant ??= match ($seccion) {
-        'Revista' => 'publication',
-        'Estudiantes' => 'academic',
-        default => 'institutional',
-    };
+    // Dos casas, dos cabeceras. La revista lleva la suya oscura en todas sus
+    // secciones: es una publicación con identidad propia dentro del sitio,
+    // como hacen Harvard Law Review o la propia Derecho PUCP.
+    //
+    // Hubo una tercera variante, «academic», para las páginas de estudiantes:
+    // la misma cabecera de papel pero con una cuadrícula de fondo. Desde que
+    // el grabado va en todas, eran dos texturas una encima de la otra.
+    $variant ??= $seccion === 'Revista' ? 'publication' : 'institutional';
 @endphp
 @push('schema')
     <script type="application/ld+json">
@@ -42,25 +42,53 @@
     @if ($variant !== 'publication')
         <div class="aurora -top-40 right-[-8rem] h-[34rem] w-[34rem] aurora-oro" aria-hidden="true"></div>
         <div class="aurora -bottom-40 left-[-6rem] h-[28rem] w-[28rem] aurora-navy" aria-hidden="true"></div>
-    @endif
 
-    @if ($variant === 'institutional')
-        <div class="absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+        {{-- La ilustración de la dirección de la revista, también aquí.
+
+             «en todas las cabeceras», dijo. En la revista va multiplicada por
+             el granate y se lee como relieve; sobre este papel esa técnica no
+             sirve —multiplicar medios tonos sobre un fondo claro no dibuja
+             nada, solo baja el papel entero a un gris sucio— así que lo que se
+             pone aquí es un GRABADO de la misma imagen: solo sus líneas, en
+             marino, sobre el papel intacto. Lo fabrica
+             `scripts/graba_la_cabecera.py`, que explica la resta.
+
+             Sustituye a la fotografía del campus que ocupaba el 42 % derecho y
+             a la cuadrícula de las páginas de estudiantes: la ilustración ya
+             trae dentro el propio edificio con su fuente, y dos texturas
+             encima la una de la otra solo hacen ruido. --}}
+        <div class="absolute inset-0" aria-hidden="true">
             <picture>
-                {{-- Aquí va al 20 % de opacidad como textura de fondo, así que
-                     basta con la versión pequeña en cualquier pantalla. --}}
-                <source srcset="{{ asset('img/campus-derecho-800.webp') }}" type="image/webp">
-                <img src="{{ asset('img/campus-derecho.jpg') }}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-20" aria-hidden="true">
+                <source srcset="{{ asset('img/cabecera-grabado.webp') }}" type="image/webp">
+                {{-- Sin «lazy»: esto es lo primero de la página y llegaría
+                     tarde, a la vista. Con prioridad baja, eso sí, que es un
+                     fondo y no puede competir con el contenido. --}}
+                <img src="{{ asset('img/cabecera-grabado.png') }}" alt="" decoding="async" fetchpriority="low"
+                     class="h-full w-full object-cover opacity-55">
             </picture>
-            {{-- El degradado tiene que fundirse con el color de la banda, no con el
-                     del lienzo. Cuando el body pasó de blanco a papel y la banda a
-                     papel hondo, este degradado siguió apuntando al papel: el lado
-                     derecho de todas las cabeceras interiores quedaba más claro que
-                     el izquierdo, con una costura vertical a media página. --}}
-                <div class="absolute inset-0 bg-gradient-to-r from-paper-deep via-paper-deep/80 to-paper-deep/20"></div>
+
+            {{-- El velo de papel que deja el texto limpio.
+
+                 El grabado se pinta al 55 % de tinta, y bajo el texto eso es
+                 demasiado: el velo lo devuelve al 14 %, donde el titular
+                 conserva 8,3:1 y los rótulos en stone-600 5,0:1 —AA pide
+                 4,5—. El color del velo es el de la banda (#f2ece1), no el del
+                 lienzo: cuando no coincidían, el lado derecho de todas las
+                 cabeceras quedaba más claro que el izquierdo con una costura
+                 vertical a media página.
+
+                 Plano por defecto y en degradado solo desde xl. Por debajo de
+                 1280 px el titular, que es «max-w-3xl», llega casi al borde
+                 del contenedor, así que no hay ninguna franja derecha libre
+                 que descubrir; desde xl el texto no pasa del 62 % y el velo
+                 puede abrirse a partir del 66 %. --}}
+            <div class="absolute inset-0 xl:hidden" style="background: rgba(242, 236, 225, 0.74)"></div>
+            <div class="absolute inset-0 hidden xl:block" style="background: linear-gradient(to right,
+                     rgba(242, 236, 225, 0.74) 0%,
+                     rgba(242, 236, 225, 0.74) 66%,
+                     rgba(242, 236, 225, 0.30) 82%,
+                     rgba(242, 236, 225, 0) 100%)"></div>
         </div>
-    @elseif ($variant === 'academic')
-        <div class="paper-grid absolute inset-0 opacity-70" aria-hidden="true"></div>
     @else
         {{-- La cabecera de la revista lleva su propio motivo: el monograma al
              fondo y la greca del logo cerrando la banda por abajo. Antes la
