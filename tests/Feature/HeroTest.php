@@ -178,4 +178,76 @@ class HeroTest extends TestCase
         $this->assertStringNotContainsString('hidden', $bloque, 'La mascota vuelve a estar oculta en móvil.');
         $this->assertStringContainsString('pb-40', $html, 'Sin ese espacio, las cifras del hero se solapan con la mascota.');
     }
+
+    /**
+     * El hero no lleva vidrio esmerilado, y no es cuestión de gusto.
+     *
+     * DESIGN.md lo prohíbe con todas las letras —«Prohibido translateY en
+     * hover, sombras difusas o glassmorphism decorativo»— y aun así las cifras
+     * del hero vivieron dentro de dos baldosas «bg-white/10 backdrop-blur».
+     * Las puse yo. Es además el gesto que más delata una portada generada: una
+     * cifra enorme dentro de un cristal sobre una fotografía.
+     *
+     * Lo que las sostiene ahora es un filete de oro, que es como el sistema
+     * separa las cosas en el resto del sitio.
+     */
+    public function test_the_hero_figures_stand_on_a_rule_and_not_on_frosted_glass(): void
+    {
+        $hero = file_get_contents(resource_path('views/sections/hero.blade.php'));
+
+        // El bloque de las cifras, desde su reveal hasta el cierre del bucle.
+        $bloque = Str::before(Str::after($hero, 'data-reveal-delay="0.34"'), '@endforeach');
+        $this->assertNotSame('', $bloque, 'No se encontró el bloque de cifras del hero.');
+
+        $this->assertStringNotContainsString('backdrop-blur', $bloque);
+        $this->assertStringNotContainsString('bg-white/', $bloque);
+        $this->assertStringContainsString('bg-gold-300', $bloque, 'Las cifras se quedaron sin el filete que las sostiene.');
+
+        // Y siguen siendo los campos del panel, no números escritos a mano.
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('data-count=', $html);
+    }
+
+    /**
+     * El antetítulo del hero va con filete, no en píldora.
+     *
+     * El «.chip» existe porque un eyebrow suelto se perdía sobre las bandas de
+     * color, pero sobre una FOTOGRAFÍA la cápsula es justo lo que hace que la
+     * portada parezca una plantilla. La variante clara resuelve el contraste
+     * por color —blanco y oro— en vez de por caja.
+     */
+    public function test_the_hero_eyebrow_is_a_rule_and_not_a_pill(): void
+    {
+        $this->get('/')->assertOk()->assertSee('eyebrow eyebrow-claro', false);
+
+        // Acotado al hero a propósito: el chip sigue siendo correcto en las
+        // secciones que van sobre una BANDA de color —stats, cierre, el bloque
+        // de la revista—, que es para lo que se inventó. Lo que no cabe es
+        // encima de una fotografía.
+        $hero = file_get_contents(resource_path('views/sections/hero.blade.php'));
+        $this->assertStringNotContainsString('chip-claro', $hero, 'Volvió la píldora sobre la fotografía.');
+
+        // La variante tiene que existir en la hoja: sin ella el antetítulo se
+        // queda en navy sobre una foto oscura, que es ilegible.
+        $hoja = file_get_contents(resource_path('css/app.css'));
+        $this->assertStringContainsString('.eyebrow-claro', $hoja);
+    }
+
+    /**
+     * El encuadre de la fotografía del portal aparta el escudo del titular.
+     *
+     * La imagen del repositorio lleva el escudo de la UNASAM pegado encima, en
+     * el centro del archivo. Centrada, caía detrás de «Políticas». Esto fija
+     * el recorte para que nadie lo devuelva al 50 % sin saber por qué estaba.
+     */
+    public function test_the_repository_photo_is_framed_away_from_the_headline(): void
+    {
+        $hero = file_get_contents(resource_path('views/sections/hero.blade.php'));
+
+        $foto = Str::before(Str::after($hero, "asset('img/campus-derecho.jpg')"), '>');
+        preg_match('/object-position:\s*(\d+)%/', $foto, $recorte);
+
+        $this->assertNotEmpty($recorte, 'La fotografía del repositorio perdió su encuadre.');
+        $this->assertLessThanOrEqual(25, (int) $recorte[1], 'Centrada, el escudo del archivo cae detrás del titular.');
+    }
 }

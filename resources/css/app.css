@@ -399,6 +399,22 @@
         background: var(--color-gold-500);
         flex: none;
     }
+    /* El mismo antetítulo sobre fotografía o banda de tinta.
+
+       El «.chip» nació porque el eyebrow suelto se perdía sobre las bandas de
+       color, y la salida fue meterlo en una caja. Sobre una FOTOGRAFÍA esa
+       caja es justo lo que delata la plantilla: una píldora flotando encima de
+       una imagen es vocabulario de landing generada, no de portada
+       institucional. Esta variante conserva el guion —que es el gesto de la
+       casa, «el detalle más barato que existe»— y resuelve el contraste por
+       color en vez de por fondo: blanco para el texto y gold-300 para el
+       filete, que es el token reservado a fondos de tinta. */
+    .eyebrow-claro {
+        @apply text-white;
+    }
+    .eyebrow-claro::before {
+        background: var(--color-gold-300);
+    }
     /* ---- Reglas decorativas (hairlines 1px) ---- */
     .rule {
         @apply h-px w-10 bg-stone-300;

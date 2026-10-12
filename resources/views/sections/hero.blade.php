@@ -34,10 +34,18 @@
             <source type="image/webp"
                     srcset="{{ asset('img/campus-derecho-800.webp') }} 1200w, {{ asset('img/campus-derecho.webp') }} 2400w"
                     sizes="100vw">
+            {{-- El encuadre está corrido a la izquierda a propósito, y solo
+                 vale para ESTA fotografía: lleva el escudo de la UNASAM
+                 pegado encima, en el centro exacto del archivo, y centrada
+                 caía justo detrás del titular. Con el 18 % el escudo se va al
+                 60 % del ancho, fuera de la columna de texto, y al titular le
+                 queda debajo la fachada, que es la parte tranquila de la
+                 imagen. La fotografía que suba la facultad desde el panel
+                 sigue centrada: ese recorte no se puede adivinar. --}}
             <img src="{{ asset('img/campus-derecho.jpg') }}"
                  alt="Patio de la Facultad de Derecho y Ciencias Políticas de la UNASAM: los tres niveles del claustro alrededor de la fuente, con la Cordillera Blanca al fondo"
                  fetchpriority="high" decoding="async"
-                 class="zoom-scroll h-full w-full object-cover" style="object-position: 50% 42%">
+                 class="zoom-scroll h-full w-full object-cover" style="object-position: 18% 42%">
         </picture>
         @endif
     </div>
@@ -53,8 +61,10 @@
              Ahora es un solo degradado que aguanta el 82 % hasta donde termina
              la columna de texto y cae en picado después. Medido contra el píxel
              más claro que hay detrás del texto, el subtítulo —que es el color
-             más débil, blanco al 75 %— queda en 6,0:1, por encima del 4,5:1 que
-             exige la AA. A la derecha, donde está la mascota, la fotografía se
+             más débil, blanco al 80 %— queda en 6,5:1 y el titular en 9,1:1,
+             por encima del 4,5:1 que exige la AA. Ese píxel no lo pone la
+             fotografía sino el halo de oro de más abajo, así que reencuadrar
+             la imagen no mueve la medida. A la derecha, donde está la mascota, la fotografía se
              ve al 75-90 %.
 
              En pantallas pequeñas el texto ocupa el ancho entero, así que ahí
@@ -110,8 +120,12 @@
              sube y se apaga mientras la cabecera sale de pantalla, de modo que
              la sección siguiente la releva en vez de empujarla. --}}
         <div class="hero-se-aparta relative z-10 max-w-2xl">
+            {{-- Antetítulo con filete de oro, no píldora. Una cápsula con
+                 borde flotando sobre una fotografía es de las cosas que hacen
+                 que una portada parezca generada; el guion dice lo mismo y es
+                 el gesto que el sistema ya usa en todas las secciones. --}}
             <p class="reveal">
-                <span class="chip chip-claro">UNASAM · Huaraz, Áncash</span>
+                <span class="eyebrow eyebrow-claro">UNASAM · Huaraz, Áncash</span>
             </p>
 
             <h1 class="reveal hero-title mt-6 text-display text-white" data-reveal-delay="0.08">
@@ -145,13 +159,22 @@
                 </x-button>
             </div>
 
-            {{-- Las cifras pasan de dos columnas separadas por una raya a dos
-                 baldosas de vidrio. Son los mismos dos campos del panel; lo
-                 único que cambia es cómo se pintan. --}}
-            <div class="reveal mt-11 grid max-w-md grid-cols-2 gap-3" data-reveal-delay="0.34">
+            {{-- Las cifras, sin la baldosa de vidrio que llevaban.
+
+                 Eran dos recuadros esmerilados —«bg-white/10» con
+                 «backdrop-blur»— y los puse yo saltándome la regla del
+                 sistema: DESIGN.md prohíbe el «glassmorphism decorativo» con
+                 esas palabras. Además es el gesto que más delata una portada
+                 generada: cifra enorme dentro de un cristal sobre una foto.
+
+                 Lo que las sostiene ahora es un filete de oro encima de cada
+                 una, que es como el sistema separa las cosas en todas partes.
+                 Son los mismos dos campos del panel. --}}
+            <div class="reveal mt-11 flex max-w-md flex-wrap gap-x-14 gap-y-7" data-reveal-delay="0.34">
                 @foreach ([['stat1', $home['home_hero_stat1_label'], $home['home_hero_stat1_valor'], $home['home_hero_stat1_sufijo']], ['stat2', $home['home_hero_stat2_label'], $home['home_hero_stat2_valor'], $home['home_hero_stat2_sufijo']]] as [$clave, $etiqueta, $valor, $sufijo])
-                    <div class="rounded-[1.5rem] border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-sm">
-                        <div class="stat-outline font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl"
+                    <div>
+                        <span class="block h-0.5 w-10 bg-gold-300" aria-hidden="true"></span>
+                        <div class="stat-outline mt-3.5 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl"
                              data-count="{{ $valor }}" data-count-suffix="{{ $sufijo }}">{{ $valor }}{{ $sufijo }}</div>
                         <div class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300">{{ $etiqueta }}</div>
                     </div>
