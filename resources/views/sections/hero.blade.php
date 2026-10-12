@@ -84,7 +84,18 @@
              style="background: radial-gradient(circle, rgba(174,117,31,0.30), transparent 62%)"></div>
     </div>
 
-    <div class="relative mx-auto max-w-7xl px-6 pb-40 pt-16 sm:pb-44 sm:pt-20 lg:pb-20 lg:pt-28">
+    {{-- El colchón de abajo depende de la mascota, que es para lo que estaba.
+         Con ella hace falta «pb-40»: en móvil se apoya en el borde inferior
+         derecho y sin ese hueco el contenido se le mete debajo. Sin mascota
+         ese hueco no lo ocupa nadie, y con el hero reducido a titular,
+         subtítulo y una llamada dejaba una franja vacía antes de la tira de
+         noticias. --}}
+    @php $conMascota = filled($home['home_hero_mascota_url'] ?? ''); @endphp
+    <div @class([
+        'relative mx-auto max-w-7xl px-6 pt-16 sm:pt-20 lg:pt-28',
+        'pb-40 sm:pb-44 lg:pb-20' => $conMascota,
+        'pb-20 sm:pb-24 lg:pb-20' => ! $conMascota,
+    ])>
 
         @if (filled($home['home_hero_mascota_url'] ?? ''))
             {{-- Mascota de la facultad, de pie sobre el patio.
@@ -153,33 +164,58 @@
                     {{ $home['home_hero_cta1'] }}
                     <svg class="flecha-avanza h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </x-button>
-                <x-button :href="route('plan-2023')" variant="ghost-light" class="group w-full sm:w-auto">
-                    {{ $home['home_hero_cta2'] }}
-                    <svg class="flecha-avanza h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </x-button>
+                {{-- El segundo botón solo sale si el panel le pone texto.
+                     Está vacío a propósito: apuntaba al plan de estudios, y la
+                     sección de accesos que empieza 400 px más abajo abre con
+                     una tarjeta que lleva a lo mismo. Dos puertas al mismo
+                     sitio visibles casi a la vez. Los referentes del sector
+                     ponen UNA llamada por encima del pliegue. --}}
+                @if (filled($home['home_hero_cta2'] ?? ''))
+                    <x-button :href="route('plan-2023')" variant="ghost-light" class="group w-full sm:w-auto">
+                        {{ $home['home_hero_cta2'] }}
+                        <svg class="flecha-avanza h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </x-button>
+                @endif
             </div>
 
-            {{-- Las cifras, sin la baldosa de vidrio que llevaban.
+            {{-- Las cifras del hero, hoy vacías y por una razón de fondo.
 
-                 Eran dos recuadros esmerilados —«bg-white/10» con
-                 «backdrop-blur»— y los puse yo saltándome la regla del
+                 Llevaban «40+ años» y «8 áreas» tecleados a mano, y más abajo
+                 en esta misma portada está la sección de cifras: matriculados,
+                 titulados y una serie histórica, con su año y administrados
+                 desde el panel. El hero repetía la idea con el dato peor, en
+                 el espacio más caro del sitio. En un portal cuyo primer
+                 principio es «autoridad por sustancia, no por adorno», un
+                 número redondo escrito a mano es justo lo contrario.
+
+                 No se borra el bloque: los campos siguen en el panel y basta
+                 con rellenarlos para que vuelva, igual que la mascota. Cada
+                 cifra se cae sola si no tiene ni valor ni etiqueta.
+
+                 Cuando están, el filete de oro es lo que las sostiene. Antes
+                 vivían en dos baldosas esmeriladas —«bg-white/10» con
+                 «backdrop-blur»— que escribí yo saltándome la regla del
                  sistema: DESIGN.md prohíbe el «glassmorphism decorativo» con
-                 esas palabras. Además es el gesto que más delata una portada
-                 generada: cifra enorme dentro de un cristal sobre una foto.
-
-                 Lo que las sostiene ahora es un filete de oro encima de cada
-                 una, que es como el sistema separa las cosas en todas partes.
-                 Son los mismos dos campos del panel. --}}
-            <div class="reveal mt-11 flex max-w-md flex-wrap gap-x-14 gap-y-7" data-reveal-delay="0.34">
-                @foreach ([['stat1', $home['home_hero_stat1_label'], $home['home_hero_stat1_valor'], $home['home_hero_stat1_sufijo']], ['stat2', $home['home_hero_stat2_label'], $home['home_hero_stat2_valor'], $home['home_hero_stat2_sufijo']]] as [$clave, $etiqueta, $valor, $sufijo])
-                    <div>
-                        <span class="block h-0.5 w-10 bg-gold-300" aria-hidden="true"></span>
-                        <div class="stat-outline mt-3.5 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl"
-                             data-count="{{ $valor }}" data-count-suffix="{{ $sufijo }}">{{ $valor }}{{ $sufijo }}</div>
-                        <div class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300">{{ $etiqueta }}</div>
-                    </div>
-                @endforeach
-            </div>
+                 esas palabras, y es además el gesto que más delata una portada
+                 generada. --}}
+            @php
+                $cifras = collect([
+                    [$home['home_hero_stat1_label'] ?? '', $home['home_hero_stat1_valor'] ?? '', $home['home_hero_stat1_sufijo'] ?? ''],
+                    [$home['home_hero_stat2_label'] ?? '', $home['home_hero_stat2_valor'] ?? '', $home['home_hero_stat2_sufijo'] ?? ''],
+                ])->reject(fn ($cifra) => blank($cifra[0]) && blank($cifra[1]));
+            @endphp
+            @if ($cifras->isNotEmpty())
+                <div class="reveal mt-11 flex max-w-md flex-wrap gap-x-14 gap-y-7" data-reveal-delay="0.34">
+                    @foreach ($cifras as [$etiqueta, $valor, $sufijo])
+                        <div>
+                            <span class="block h-0.5 w-10 bg-gold-300" aria-hidden="true"></span>
+                            <div class="stat-outline mt-3.5 font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl"
+                                 data-count="{{ $valor }}" data-count-suffix="{{ $sufijo }}">{{ $valor }}{{ $sufijo }}</div>
+                            <div class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-300">{{ $etiqueta }}</div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </div>
 

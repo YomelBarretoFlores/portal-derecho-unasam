@@ -31,12 +31,24 @@ class HomeController extends Controller
             'home_hero_titulo' => 'Derecho y Ciencias Políticas',
             'home_hero_subtitulo' => 'Formación jurídica de excelencia con responsabilidad social, al servicio de Áncash y el país desde 1986.',
             'home_hero_cta1' => 'Conoce el programa',
-            'home_hero_cta2' => 'Plan de Estudios',
-            'home_hero_stat1_label' => 'Años de trayectoria',
-            'home_hero_stat1_valor' => '40',
-            'home_hero_stat1_sufijo' => '+',
-            'home_hero_stat2_label' => 'Áreas del Derecho',
-            'home_hero_stat2_valor' => '8',
+
+            // El segundo botón y las dos cifras quedan VACÍOS por defecto, por
+            // la misma razón que la mascota de más abajo: este método trata el
+            // valor vacío como «usa el valor por defecto», así que si aquí
+            // hubiera texto, vaciar el campo en el panel no serviría de nada.
+            //
+            // Y están vacíos porque sobraban. El botón llevaba al plan de
+            // estudios, que es también la primera tarjeta de la sección de
+            // accesos, 400 px más abajo. Las cifras eran «40+ años» y «8
+            // áreas» escritas a mano, mientras la sección «Cifras» de esta
+            // misma portada da matriculados y titulados con su año. El hero
+            // repetía dos cosas, y con el dato peor de las dos.
+            'home_hero_cta2' => '',
+            'home_hero_stat1_label' => '',
+            'home_hero_stat1_valor' => '',
+            'home_hero_stat1_sufijo' => '',
+            'home_hero_stat2_label' => '',
+            'home_hero_stat2_valor' => '',
             'home_hero_stat2_sufijo' => '',
             // Fotografía de fondo del hero. Vacío = la que viaja con la
             // aplicación, servida en dos anchos y con respaldo JPEG. Al poner

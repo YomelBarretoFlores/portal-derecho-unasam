@@ -147,8 +147,14 @@ class AjustesSitio extends Page
                         TextInput::make('home_hero_titulo')->label('Título')->columnSpanFull(),
                         Textarea::make('home_hero_subtitulo')->label('Subtítulo')->rows(2)->columnSpanFull(),
                         TextInput::make('home_hero_cta1')->label('Botón 1'),
-                        TextInput::make('home_hero_cta2')->label('Botón 2'),
-                        TextInput::make('home_hero_stat1_label')->label('Cifra 1 — etiqueta'),
+                        TextInput::make('home_hero_cta2')->label('Botón 2')
+                            ->helperText('Lleva al plan de estudios. Está vacío a propósito: la sección de '
+                                .'accesos, justo debajo, ya abre con una tarjeta que va al mismo sitio. '
+                                .'Déjelo vacío para dejar una sola llamada en la cabecera.'),
+                        TextInput::make('home_hero_stat1_label')->label('Cifra 1 — etiqueta')
+                            ->helperText('Las dos cifras están vacías a propósito: la sección «Cifras» de la '
+                                .'portada ya da matriculados y titulados con su año, y el hero repetía la '
+                                .'idea con números escritos a mano. Rellene etiqueta y valor para recuperarlas.'),
                         TextInput::make('home_hero_stat1_valor')->label('Cifra 1 — valor')
                             ->helperText('Debe ser un número; se anima al cargar.'),
                         TextInput::make('home_hero_stat1_sufijo')->label('Cifra 1 — sufijo')

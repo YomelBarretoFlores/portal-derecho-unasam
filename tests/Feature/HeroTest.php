@@ -62,7 +62,11 @@ class HeroTest extends TestCase
 
         $this->assertStringContainsString('Derecho y Ciencias Políticas', $html);
         $this->assertStringContainsString('Conoce el programa', $html);
-        $this->assertStringContainsString('Años de trayectoria', $html);
+        $this->assertStringContainsString('al servicio de Áncash y el país desde 1986', $html);
+
+        // Las cifras ya no van aquí; viven en la sección «Cifras» de más
+        // abajo, con su año y administradas. Lo cubre
+        // test_the_hero_carries_no_figures_unless_the_panel_asks_for_them.
     }
 
     public function test_the_hero_strip_disappears_when_there_is_nothing_published(): void
@@ -203,9 +207,76 @@ class HeroTest extends TestCase
         $this->assertStringNotContainsString('bg-white/', $bloque);
         $this->assertStringContainsString('bg-gold-300', $bloque, 'Las cifras se quedaron sin el filete que las sostiene.');
 
-        // Y siguen siendo los campos del panel, no números escritos a mano.
+        // Y cuando el panel las rellena, siguen saliendo de esos campos.
+        Setting::set('home_hero_stat1_label', 'Años de trayectoria');
+        Setting::set('home_hero_stat1_valor', '40');
+        Setting::set('home_hero_stat1_sufijo', '+');
+
+        $this->get('/')->assertOk()
+            ->assertSee('data-count="40"', false)
+            ->assertSee('Años de trayectoria');
+    }
+
+    /**
+     * Las cifras del hero están vacías por defecto, y es una decisión.
+     *
+     * Llevaban «40+ años» y «8 áreas» escritos a mano mientras la sección
+     * «Cifras» de la misma portada da matriculados y titulados con su año.
+     * El hero repetía la idea con el dato peor en el sitio más caro.
+     *
+     * Lo que esta prueba protege de verdad es el camino de vuelta: el campo
+     * sigue en el panel y rellenarlo tiene que bastar. Si alguien devuelve un
+     * valor por defecto a HomeController, vaciarlo desde el panel dejaría de
+     * funcionar —textosInicio() trata el vacío como «usa el defecto»— y el
+     * texto de ayuda del panel pasaría a ser mentira.
+     */
+    public function test_the_hero_carries_no_figures_unless_the_panel_asks_for_them(): void
+    {
+        $this->get('/')->assertOk()->assertDontSee('Años de trayectoria');
+
+        Setting::set('home_hero_stat2_label', 'Áreas del Derecho');
+        Setting::set('home_hero_stat2_valor', '8');
+
+        $this->get('/')->assertOk()->assertSee('Áreas del Derecho');
+    }
+
+    /**
+     * Una sola llamada en la cabecera.
+     *
+     * El segundo botón llevaba al plan de estudios, que es también la primera
+     * tarjeta de la sección de accesos, 400 px más abajo: dos puertas al mismo
+     * sitio visibles casi a la vez.
+     */
+    public function test_the_hero_offers_one_call_to_action(): void
+    {
         $html = $this->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('data-count=', $html);
+        $hero = Str::before(Str::after($html, 'hero-se-aparta'), '</section>');
+
+        $this->assertStringContainsString('Conoce el programa', $hero);
+        $this->assertSame(1, substr_count($hero, 'flecha-avanza'), 'El hero debería tener una sola llamada.');
+
+        // Y vuelve si el panel le pone texto.
+        Setting::set('home_hero_cta2', 'Plan de Estudios');
+        $this->get('/')->assertOk()->assertSee('Plan de Estudios');
+    }
+
+    /**
+     * Sin mascota, el hero no deja una franja vacía antes de la tira.
+     *
+     * El «pb-40» existe por la mascota: en móvil se apoya en el borde inferior
+     * y sin ese hueco el contenido se le mete debajo. Con el hero reducido y
+     * sin mascota, ese colchón no lo ocupaba nadie.
+     */
+    public function test_the_bottom_cushion_only_exists_when_the_mascot_does(): void
+    {
+        // Ojo con la premisa: en pruebas SÍ hay mascota de salida, porque la
+        // migración 000015 la escribe en «settings» y RefreshDatabase la
+        // ejecuta. Hay que vaciarla a mano, que es lo que hace el panel.
+        $this->get('/')->assertOk()->assertSee('pb-40', false);
+
+        Setting::set('home_hero_mascota_url', '');
+
+        $this->get('/')->assertOk()->assertDontSee('pb-40', false);
     }
 
     /**
