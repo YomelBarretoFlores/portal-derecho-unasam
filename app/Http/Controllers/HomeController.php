@@ -32,17 +32,17 @@ class HomeController extends Controller
             'home_hero_subtitulo' => 'Formación jurídica de excelencia con responsabilidad social, al servicio de Áncash y el país desde 1986.',
             'home_hero_cta1' => 'Conoce el programa',
 
-            // El segundo botón y las dos cifras quedan VACÍOS por defecto, por
-            // la misma razón que la mascota de más abajo: este método trata el
-            // valor vacío como «usa el valor por defecto», así que si aquí
-            // hubiera texto, vaciar el campo en el panel no serviría de nada.
+            // Estos quedan VACÍOS aquí aunque se vean en la portada, y es a
+            // propósito. Este método trata el valor vacío como «usa el valor
+            // por defecto», así que un texto escrito aquí no se podría quitar
+            // nunca desde el panel: al vaciar el campo volvería solo. Es la
+            // misma trampa que explica el comentario de la mascota, más
+            // abajo. Lo que se ve en la portada lo siembra SettingSeeder en
+            // «settings», y a partir de ahí manda el panel.
             //
-            // Y están vacíos porque sobraban. El botón llevaba al plan de
-            // estudios, que es también la primera tarjeta de la sección de
-            // accesos, 400 px más abajo. Las cifras eran «40+ años» y «8
-            // áreas» escritas a mano, mientras la sección «Cifras» de esta
-            // misma portada da matriculados y titulados con su año. El hero
-            // repetía dos cosas, y con el dato peor de las dos.
+            // El segundo botón además está vacío en la siembra: llevaba al
+            // plan de estudios, que es también la primera tarjeta de la
+            // sección de accesos, 400 px más abajo.
             'home_hero_cta2' => '',
             'home_hero_stat1_label' => '',
             'home_hero_stat1_valor' => '',

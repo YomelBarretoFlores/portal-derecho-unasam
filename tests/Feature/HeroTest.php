@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\BlogPost;
 use App\Models\Comunicado;
 use App\Models\Setting;
+use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -218,26 +219,35 @@ class HeroTest extends TestCase
     }
 
     /**
-     * Las cifras del hero están vacías por defecto, y es una decisión.
+     * Las cifras del hero las manda el panel, no el código.
      *
-     * Llevaban «40+ años» y «8 áreas» escritos a mano mientras la sección
-     * «Cifras» de la misma portada da matriculados y titulados con su año.
-     * El hero repetía la idea con el dato peor en el sitio más caro.
+     * Se ven en la portada —«40+ años» y «8 áreas»— y salen de la siembra de
+     * SettingSeeder, no de los valores por defecto de HomeController. La
+     * diferencia no es cosmética: textosInicio() trata el valor vacío como
+     * «usa el valor por defecto», así que si alguien mueve estos textos allí,
+     * vaciar el campo en el panel dejará de retirarlos y el texto de ayuda
+     * pasará a ser mentira. Es la misma trampa que ya documenta la mascota.
      *
-     * Lo que esta prueba protege de verdad es el camino de vuelta: el campo
-     * sigue en el panel y rellenarlo tiene que bastar. Si alguien devuelve un
-     * valor por defecto a HomeController, vaciarlo desde el panel dejaría de
-     * funcionar —textosInicio() trata el vacío como «usa el defecto»— y el
-     * texto de ayuda del panel pasaría a ser mentira.
+     * Esta prueba recorre el camino entero: sembrar las pone, vaciar las
+     * quita.
      */
-    public function test_the_hero_carries_no_figures_unless_the_panel_asks_for_them(): void
+    public function test_the_panel_decides_whether_the_hero_carries_figures(): void
     {
-        $this->get('/')->assertOk()->assertDontSee('Años de trayectoria');
+        $this->seed(SettingSeeder::class);
 
-        Setting::set('home_hero_stat2_label', 'Áreas del Derecho');
-        Setting::set('home_hero_stat2_valor', '8');
+        $this->get('/')->assertOk()
+            ->assertSee('Años de trayectoria')
+            ->assertSee('data-count="40"', false)
+            ->assertSee('Áreas del Derecho');
 
-        $this->get('/')->assertOk()->assertSee('Áreas del Derecho');
+        Setting::set('home_hero_stat1_label', '');
+        Setting::set('home_hero_stat1_valor', '');
+        Setting::set('home_hero_stat2_label', '');
+        Setting::set('home_hero_stat2_valor', '');
+
+        $this->get('/')->assertOk()
+            ->assertDontSee('Años de trayectoria')
+            ->assertDontSee('Áreas del Derecho');
     }
 
     /**

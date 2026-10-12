@@ -55,16 +55,20 @@ class SettingSeeder extends Seeder
             'home_hero_titulo' => 'Derecho y Ciencias Políticas',
             'home_hero_subtitulo' => 'Formación jurídica de excelencia con responsabilidad social, al servicio de Áncash y el país desde 1986.',
             'home_hero_cta1' => 'Conoce el programa',
-            // Vacíos a propósito; el hero se queda con una sola llamada y sin
-            // cifras. El porqué está en HomeController::textosInicio(). Se
-            // siembran igualmente para que la clave exista y el panel la
-            // ofrezca: quien quiera recuperarlas solo tiene que escribirlas.
+            // El segundo botón se siembra vacío: llevaba al plan de estudios,
+            // que es también la primera tarjeta de la sección de accesos, 400
+            // px más abajo. La clave existe igualmente para que el panel la
+            // ofrezca a quien la quiera de vuelta.
             'home_hero_cta2' => '',
-            'home_hero_stat1_label' => '',
-            'home_hero_stat1_valor' => '',
-            'home_hero_stat1_sufijo' => '',
-            'home_hero_stat2_label' => '',
-            'home_hero_stat2_valor' => '',
+
+            // Las cifras del hero. Van aquí y NO en los valores por defecto
+            // de HomeController a propósito: así el panel puede retirarlas
+            // vaciándolas, que con un default relleno sería imposible.
+            'home_hero_stat1_label' => 'Años de trayectoria',
+            'home_hero_stat1_valor' => '40',
+            'home_hero_stat1_sufijo' => '+',
+            'home_hero_stat2_label' => 'Áreas del Derecho',
+            'home_hero_stat2_valor' => '8',
             'home_hero_stat2_sufijo' => '',
             'home_about_eyebrow' => 'El programa',
             'home_about_titulo' => 'Formando profesionales del derecho desde 1986',

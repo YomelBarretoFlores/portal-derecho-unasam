@@ -152,9 +152,9 @@ class AjustesSitio extends Page
                                 .'accesos, justo debajo, ya abre con una tarjeta que va al mismo sitio. '
                                 .'Déjelo vacío para dejar una sola llamada en la cabecera.'),
                         TextInput::make('home_hero_stat1_label')->label('Cifra 1 — etiqueta')
-                            ->helperText('Las dos cifras están vacías a propósito: la sección «Cifras» de la '
-                                .'portada ya da matriculados y titulados con su año, y el hero repetía la '
-                                .'idea con números escritos a mano. Rellene etiqueta y valor para recuperarlas.'),
+                            ->helperText('Vacíe la etiqueta y el valor para que la cifra no aparezca en la '
+                                .'portada. Tenga en cuenta que la sección «Cifras», más abajo, ya da '
+                                .'matriculados y titulados con su año.'),
                         TextInput::make('home_hero_stat1_valor')->label('Cifra 1 — valor')
                             ->helperText('Debe ser un número; se anima al cargar.'),
                         TextInput::make('home_hero_stat1_sufijo')->label('Cifra 1 — sufijo')
