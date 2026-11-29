@@ -231,19 +231,56 @@ class PublicContentCache
         return $this->paginate($items, 9, $page, ['fecha_publicacion']);
     }
 
-    public function docentes(int $page = 1): LengthAwarePaginator
+    /** Every published teacher, cached, with what the listing needs. */
+    private function plantaDocente(): array
     {
-        $items = $this->remember('docentes', fn (): array => Docente::query()->activos()->with('media')->get()
+        return $this->remember('docentes', fn (): array => Docente::query()->activos()->with('media')->get()
             ->map(fn (Docente $docente): array => [
                 'slug' => $docente->slug,
                 'name' => $docente->name,
                 'area' => $docente->area,
                 'grado' => $docente->grado,
                 'iniciales' => $docente->iniciales,
+                'cargo' => $docente->cargo,
+                'orden_autoridad' => $docente->orden_autoridad,
+                'consejo_facultad' => (bool) $docente->consejo_facultad,
+                'categoria_clave' => $docente->categoria_clave,
                 '_foto_url' => $docente->fotoPublicaUrl('thumb'),
             ])->all());
+    }
+
+    /**
+     * Teachers page by page, optionally filtered by category key
+     * (principal / asociado / auxiliar). An unknown key shows everyone.
+     */
+    public function docentes(int $page = 1, ?string $categoria = null): LengthAwarePaginator
+    {
+        $items = $this->plantaDocente();
+
+        if ($categoria !== null && array_key_exists($categoria, Docente::CATEGORIAS)) {
+            $items = array_values(array_filter($items, fn (array $d): bool => $d['categoria_clave'] === $categoria));
+        }
 
         return $this->paginate($items, 12, $page);
+    }
+
+    /** Faculty authorities (teachers with a post), in their order. */
+    public function autoridades(): Collection
+    {
+        return collect($this->plantaDocente())
+            ->filter(fn (array $d): bool => filled($d['cargo']))
+            ->sortBy(fn (array $d): int => $d['orden_autoridad'] ?? PHP_INT_MAX)
+            ->map(fn (array $d): object => (object) $d)
+            ->values();
+    }
+
+    /** @return array<string, int> teachers per category key, plus 'todos' */
+    public function conteoPorCategoria(): array
+    {
+        $items = collect($this->plantaDocente());
+
+        return ['todos' => $items->count()]
+            + collect(Docente::CATEGORIAS)->map(fn (string $_, string $clave): int => $items->where('categoria_clave', $clave)->count())->all();
     }
 
     /** @return array{revista: object|null, numeros: LengthAwarePaginator} */

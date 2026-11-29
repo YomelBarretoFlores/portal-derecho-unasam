@@ -30,6 +30,9 @@ class Docente extends Model implements HasMedia
         'categoria',
         'dedicacion',
         'condicion',
+        'cargo',
+        'orden_autoridad',
+        'consejo_facultad',
         'fecha_ingreso',
         'grados_academicos',
         'resena',
@@ -54,6 +57,15 @@ class Docente extends Model implements HasMedia
         'publicaciones' => 'array',
         'grados_academicos' => 'array',
         'fecha_ingreso' => 'date',
+        'orden_autoridad' => 'integer',
+        'consejo_facultad' => 'boolean',
+    ];
+
+    /** Category keys used by the public filter and the panel. */
+    public const CATEGORIAS = [
+        'principal' => 'Principales',
+        'asociado' => 'Asociados',
+        'auxiliar' => 'Auxiliares',
     ];
 
     public function scopeActivos(Builder $query): Builder
@@ -77,6 +89,30 @@ class Docente extends Model implements HasMedia
      * Iniciales para el avatar: 1ª letra del nombre + 1ª del último apellido,
      * descartando el título (Dr./Dra./Mg.).
      */
+    /**
+     * Category key from the free-text category: "Docente principal
+     * nombrado" -> principal, "Docente asociada" -> asociado, "Docente
+     * ordinaria auxiliar" -> auxiliar. Null when none applies.
+     */
+    public static function claveDeCategoria(?string $categoria): ?string
+    {
+        $texto = Str::of((string) $categoria)->ascii()->lower();
+
+        foreach (['principal', 'asociad' => 'asociado', 'auxiliar'] as $raiz => $clave) {
+            $raiz = is_int($raiz) ? $clave : $raiz;
+            if ($texto->contains($raiz)) {
+                return $clave;
+            }
+        }
+
+        return null;
+    }
+
+    public function getCategoriaClaveAttribute(): ?string
+    {
+        return self::claveDeCategoria($this->categoria);
+    }
+
     public function getInicialesAttribute(): string
     {
         $sinTitulo = Str::of($this->name ?? '')

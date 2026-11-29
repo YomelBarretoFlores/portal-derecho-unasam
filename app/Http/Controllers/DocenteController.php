@@ -11,8 +11,14 @@ class DocenteController extends Controller
 {
     public function index(Request $request, PublicContentCache $content): View
     {
+        $categoria = $request->string('categoria')->toString();
+        $categoria = array_key_exists($categoria, Docente::CATEGORIAS) ? $categoria : null;
+
         return view('docentes.index', [
-            'docentes' => $content->docentes($request->integer('page', 1))->withQueryString(),
+            'docentes' => $content->docentes($request->integer('page', 1), $categoria)->withQueryString(),
+            'autoridades' => $content->autoridades(),
+            'conteos' => $content->conteoPorCategoria(),
+            'categoria' => $categoria,
         ]);
     }
 

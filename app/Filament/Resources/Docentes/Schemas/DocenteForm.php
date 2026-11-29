@@ -11,6 +11,7 @@ use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -56,6 +57,17 @@ class DocenteForm
                             ->placeholder('Nombrado'),
                         DatePicker::make('fecha_ingreso')
                             ->label('Docente desde'),
+                        TextInput::make('cargo')
+                            ->label('Cargo en la Facultad')
+                            ->placeholder('Decano de la Facultad')
+                            ->helperText('Si tiene un cargo, aparece entre las Autoridades de la Facultad.'),
+                        TextInput::make('orden_autoridad')
+                            ->label('Orden entre autoridades')
+                            ->numeric()
+                            ->minValue(1)
+                            ->helperText('1 aparece primero.'),
+                        Toggle::make('consejo_facultad')
+                            ->label('Integra el Consejo de Facultad'),
                         TextInput::make('area')
                             ->label('Área / especialidad'),
                         TagsInput::make('grados_academicos')

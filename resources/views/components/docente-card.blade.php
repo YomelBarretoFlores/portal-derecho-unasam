@@ -34,6 +34,12 @@
          ocupa una o tres líneas según el docente, y sin esto el enlace bailaba
          de altura entre las cuatro tarjetas de la fila. --}}
     <div class="flex grow flex-col p-5">
+        {{-- Faculty post or council membership, as the UNASAM page shows it. --}}
+        @if (filled($docente->cargo ?? null) || ($docente->consejo_facultad ?? false))
+            <p class="mb-2 inline-flex self-start rounded-md bg-navy-950 px-2 py-1 text-[11px] font-semibold leading-tight text-white">
+                {{ filled($docente->cargo ?? null) ? $docente->cargo : 'Consejo de Facultad' }}
+            </p>
+        @endif
         {{-- El área puede ser una lista larga («Derecho civil, familia, sucesiones y gestión pública»): como píldora de una línea se desbordaría, así que se queda como antetítulo. --}}
         <p class="text-xs font-semibold uppercase tracking-wide text-gold-600">{{ $docente->area }}</p>
         <h{{ $nivel }} class="mt-1 text-lg font-semibold leading-snug text-navy-900">

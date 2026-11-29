@@ -75,6 +75,16 @@
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Personal docente</p>
                 <h1 class="mt-3 text-4xl leading-tight text-navy-900 md:text-6xl">{{ $docente->name }}</h1>
+                @if ($docente->cargo || $docente->consejo_facultad)
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        @if ($docente->cargo)
+                            <span class="rounded-md bg-navy-950 px-3 py-1.5 text-sm font-semibold text-white">{{ $docente->cargo }}</span>
+                        @endif
+                        @if ($docente->consejo_facultad)
+                            <span class="rounded-md border border-navy-950 px-3 py-1.5 text-sm font-semibold text-navy-950">Consejo de Facultad</span>
+                        @endif
+                    </div>
+                @endif
 
                 <dl class="mt-8 grid gap-px border border-stone-200 bg-stone-200 sm:grid-cols-2">
                     @foreach ([
