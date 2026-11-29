@@ -3,62 +3,47 @@
 
 @php
     /**
-     * Páginas de texto de la revista.
+     * Journal text pages (about, indexing, privacy, preservation).
      *
-     * Ninguna llega a 600 caracteres —indexación 132, privacidad 173,
-     * preservación 157, sobre la revista 570—, así que el problema no es
-     * presentar texto largo: es que un párrafo suelto en una hoja de 1400 px
-     * parece un descuido.
-     *
-     * Dos tratamientos según la página:
-     *
-     *  · las cortas se meten en un bloque de color, que convierte el párrafo en
-     *    una declaración en vez de en un resto;
-     *  · «Sobre la revista», que es la más larga y la que un autor consulta
-     *    antes de enviar, gana la columna del autor.
-     *
-     * A las legales —privacidad, preservación— NO se les ofrece «Formatos y
-     * plantillas» al lado: desentona ofrecer una descarga junto a una
-     * declaración de privacidad.
+     * Plain text on the left and the journal sidebar on the right, on every
+     * page, as Llalliq does. The coloured block that dressed up short pages
+     * and the "Continuar en la revista" cards (which repeated the bar and the
+     * sidebar) were removed as visual noise.
      */
-    $texto = trim(strip_tags(\Filament\Forms\Components\RichEditor\RichContentRenderer::make($content)->toText()));
-    $esCorta = mb_strlen($texto) < 300;
-    $conColumna = $title === 'Sobre la revista';
+    $esSobre = request()->routeIs('revista.sobre');
 @endphp
 
 @section('content')
 <x-revista-hero :title="$title" :subtitle="$revista->subtitulo" :revista="$revista" />
 
-<section class="mx-auto px-6 py-16 md:py-20 {{ $conColumna ? 'max-w-7xl' : 'max-w-4xl' }}">
-    <div class="{{ $conColumna ? 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-14' : '' }}">
-        <div>
-            @if ($esCorta)
-                <div class="reveal bloque-color banda-revista overflow-hidden p-8 md:p-12">
-                    <div class="greca greca-clara absolute inset-x-0 bottom-0" aria-hidden="true"></div>
-                    <p class="chip chip-claro">{{ $title }}</p>
-                    <div class="prose-editorial mt-6 max-w-2xl text-lg text-white/85 [&_a]:text-white [&_h2]:text-white [&_h3]:text-white">
-                        {{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($content) }}
-                    </div>
-                </div>
-            @else
-                <div class="prose-editorial reveal">{{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($content) }}</div>
-            @endif
+<section class="bg-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+        <div class="min-w-0">
+            <div class="prose-editorial max-w-3xl">{{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($content) }}</div>
 
             @if ($title === 'Indexación' && $revista->issn)
-                <dl class="dato reveal baldosa baldosa-oro mt-8 p-7">
-                    <dt>ISSN en línea</dt>
-                    <dd class="!text-navy-900 !text-lg font-semibold">{{ $revista->issn }}</dd>
-                </dl>
+                <p class="mt-8 text-stone-700"><span class="font-semibold text-navy-950">ISSN en línea:</span> {{ $revista->issn }}</p>
+            @endif
+
+            {{-- What the creation resolution approves. It used to sit on the
+                 journal home sidebar; it lives here so the home stays short
+                 and the text is still one click away. --}}
+            @if ($esSobre && ($revista->resolucion_numero || $revista->resolucion_resumen))
+                <div class="mt-12 max-w-3xl border-t border-stone-200 pt-10">
+                    <h2 class="text-2xl text-navy-950">Resolución de creación</h2>
+                    @if ($revista->resolucion_numero)
+                        <p class="mt-3 font-semibold text-stone-700">{{ $revista->resolucion_numero }}@if ($revista->resolucion_fecha), {{ $revista->resolucion_fecha->translatedFormat('d \d\e F \d\e Y') }}@endif</p>
+                    @endif
+                    @if ($revista->resolucion_resumen)
+                        <p class="mt-2 leading-relaxed text-stone-600">{{ $revista->resolucion_resumen }}</p>
+                    @endif
+                </div>
             @endif
         </div>
 
-        @if ($conColumna)
-            <aside class="lg:sticky lg:top-[calc(var(--alto-barra,4rem)_+_5rem)] lg:self-start" aria-label="Información de la revista">
-                <x-revista-lateral :revista="$revista" :presentacion="false" />
-            </aside>
-        @endif
+        <aside aria-label="Información de la revista">
+            <x-revista-lateral :revista="$revista" :presentacion="false" />
+        </aside>
     </div>
 </section>
-
-@include('revista.partials.continuar')
 @endsection

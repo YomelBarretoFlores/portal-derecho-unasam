@@ -7,49 +7,46 @@
     subtitle="Cómo se evalúa, se publica y se conserva lo que aparece en {{ $revista->nombre_corto }}."
     :revista="$revista" />
 
-<section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-14">
-        <div>
+<section class="bg-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+        <div class="min-w-0">
             @if ($intro)
-                <div class="prose-editorial reveal max-w-3xl">
+                <div class="prose-editorial max-w-3xl">
                     {{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($intro) }}
                 </div>
             @endif
 
             @if ($grupos->isEmpty())
-                {{-- Estado vacío honesto: no se inventa una política de ética en
-                     nombre de la facultad. Redactarlas es del comité editorial. --}}
-                <x-empty-state class="mt-10"
+                {{-- Honest empty state: no ethics policy is invented on behalf of
+                     the faculty. Writing them is up to the editorial committee. --}}
+                <x-revista-vacio class="mt-10"
                     title="Las políticas se publicarán en esta sección"
                     description="El comité editorial está redactando las políticas de acceso abierto, ética, revisión por pares y derechos de autor."
                     action="Consultar las normas para autores" :href="route('revista.normas')" />
             @else
-                <div class="mt-12 space-y-12">
+                <div class="mt-10 max-w-3xl space-y-10">
                     @foreach ($grupos as $clave => $politicas)
-                        <section class="reveal">
-                            <p class="eyebrow">{{ \App\Models\RevistaPolitica::GRUPOS[$clave] ?? 'Otras políticas' }}</p>
-                            <div class="stagger-children mt-6 grid gap-5 sm:grid-cols-2">
+                        <section class="border-t border-stone-200 pt-10 first:border-t-0 first:pt-0">
+                            <h2 class="text-2xl text-navy-950">{{ \App\Models\RevistaPolitica::GRUPOS[$clave] ?? 'Otras políticas' }}</h2>
+                            <ul class="mt-5 divide-y divide-stone-200 border-y border-stone-200">
                                 @foreach ($politicas as $politica)
-                                    <a href="{{ route('revista.politica', $politica->slug) }}" wire:navigate.hover
-                                       class="reveal tarjeta group flex flex-col p-6 transition hover:-translate-y-0.5">
-                                        <h2 class="font-display text-lg leading-snug text-navy-900">{{ $politica->titulo }}</h2>
+                                    <li class="py-4">
+                                        <h3 class="text-base font-semibold">
+                                            <a href="{{ route('revista.politica', $politica->slug) }}" wire:navigate.hover class="enlace-acento">{{ $politica->titulo }}</a>
+                                        </h3>
                                         @if ($politica->resumen)
-                                            <p class="mt-2 grow text-sm leading-relaxed text-stone-600">{{ $politica->resumen }}</p>
+                                            <p class="mt-1 text-sm leading-relaxed text-stone-600">{{ $politica->resumen }}</p>
                                         @endif
-                                        <span class="link-arrow mt-4 inline-flex items-center gap-1.5 text-sm font-medium" style="color: var(--acento)">
-                                            Consultar
-                                            <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                                        </span>
-                                    </a>
+                                    </li>
                                 @endforeach
-                            </div>
+                            </ul>
                         </section>
                     @endforeach
                 </div>
             @endif
         </div>
 
-        <aside class="lg:sticky lg:top-[calc(var(--alto-barra,4rem)_+_5rem)] lg:self-start" aria-label="Información de la revista">
+        <aside aria-label="Información de la revista">
             <x-revista-lateral :revista="$revista" :presentacion="false" />
         </aside>
     </div>

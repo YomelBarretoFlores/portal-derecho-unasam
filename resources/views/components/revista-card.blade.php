@@ -2,40 +2,38 @@
 
 @php
     $numeroSlug = $numero?->slug ?? (isset($articulo->numero) ? $articulo->numero?->slug : null);
+    $pdfUrl = $articulo->_pdf_url ?? '';
+    if (! $pdfUrl && $articulo instanceof \App\Models\Articulo) {
+        $pdfUrl = $articulo->pdf_url;
+    }
 @endphp
 
-<article class="reveal tarjeta flex h-full flex-col p-7">
-    <span class="chip">
-        {{ $articulo->categoria }}
-    </span>
-    <h3 class="mt-4 text-xl font-semibold leading-snug text-navy-900">
-        @if ($numeroSlug)
-            <a href="{{ route('revista.articulo', [$numeroSlug, $articulo->slug]) }}" wire:navigate.hover class="transition hover:opacity-80">{{ $articulo->titulo }}</a>
-        @else
-            {{ $articulo->titulo }}
-        @endif
-    </h3>
-    <p class="mt-3 grow text-sm leading-relaxed text-stone-500">{{ Str::limit($articulo->resumen, 180) }}</p>
+{{-- One article in a plain list, as Llalliq draws its table of contents.
+     The caller wraps these in a divided <ul>. --}}
+<li class="py-5">
+    <article>
+        <p class="text-sm text-stone-500">{{ $articulo->categoria }}</p>
+        <h3 class="mt-1 text-lg font-semibold leading-snug text-navy-950">
+            @if ($numeroSlug)
+                <a href="{{ route('revista.articulo', [$numeroSlug, $articulo->slug]) }}" wire:navigate.hover class="hover:underline">{{ $articulo->titulo }}</a>
+            @else
+                {{ $articulo->titulo }}
+            @endif
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-600">{{ Str::limit($articulo->resumen, 180) }}</p>
 
-    <div class="mt-5 text-xs text-stone-500">
-        <p class="font-medium text-stone-600">{{ implode(' · ', $articulo->autores) }}</p>
-        <p class="mt-1">pp. {{ $articulo->paginas }}</p>
-        <p class="mt-0.5">DOI: {{ $articulo->doi }}</p>
-    </div>
-
-    @php
-        $pdfUrl = $articulo->_pdf_url ?? '';
-        if (! $pdfUrl && $articulo instanceof \App\Models\Articulo) {
-            $pdfUrl = $articulo->pdf_url;
-        }
-    @endphp
-    @if ($pdfUrl)
-        <div class="mt-5 flex gap-2">
-            <a href="{{ $pdfUrl }}" target="_blank" rel="noopener"
-               class="btn btn-ghost btn-sm">PDF</a>
+        <div class="mt-2 text-sm text-stone-500">
+            <p class="font-medium text-stone-600">{{ implode(' · ', $articulo->autores) }}</p>
+            <p class="mt-0.5">pp. {{ $articulo->paginas }} · DOI: {{ $articulo->doi }}</p>
         </div>
-    @endif
-    @if ($numeroSlug)
-        <a href="{{ route('revista.articulo', [$numeroSlug, $articulo->slug]) }}" wire:navigate.hover class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-granate-700">Ver artículo <x-ui-icon name="arrow-right" /></a>
-    @endif
-</article>
+
+        <div class="mt-3 flex flex-wrap gap-4 text-sm">
+            @if ($numeroSlug)
+                <a href="{{ route('revista.articulo', [$numeroSlug, $articulo->slug]) }}" wire:navigate.hover class="enlace-acento">Ver artículo</a>
+            @endif
+            @if ($pdfUrl)
+                <a href="{{ $pdfUrl }}" target="_blank" rel="noopener" class="enlace-acento">PDF</a>
+            @endif
+        </div>
+    </article>
+</li>

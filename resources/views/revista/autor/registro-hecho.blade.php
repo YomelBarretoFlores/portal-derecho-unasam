@@ -12,7 +12,7 @@
     <x-marco-cuenta titulo="Revisa tu correo"
         entradilla="Si la dirección es válida, te hemos enviado un mensaje con un enlace para confirmar tu cuenta.">
 
-        <div class="tarjeta p-7 md:p-8">
+        <div class="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
             <p class="leading-relaxed">
                 El enlace caduca en una hora. Cuando lo abras, tu cuenta quedará confirmada y podrás entrar para
                 enviar tu manuscrito.
@@ -22,8 +22,8 @@
             </p>
 
             <div class="mt-7 flex flex-wrap gap-3">
-                <a class="btn btn-primary" href="{{ route('revista.autor.acceso') }}" wire:navigate.hover>Ir a entrar</a>
-                <a class="btn btn-ghost" href="{{ route('revista.autor.reenviar') }}" wire:navigate.hover>Pedir otro correo</a>
+                <a class="boton-revista" href="{{ route('revista.autor.acceso') }}" wire:navigate.hover>Ir a entrar</a>
+                <a class="boton-revista" href="{{ route('revista.autor.reenviar') }}" wire:navigate.hover>Pedir otro correo</a>
             </div>
         </div>
 

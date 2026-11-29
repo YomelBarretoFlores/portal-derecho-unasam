@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Revista;
 use App\Models\RevistaMiembro;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -57,66 +56,9 @@ class LaIlustracionDeLasCabecerasTest extends TestCase
         $this->assertGreaterThan(10_000, filesize($ruta), 'La ilustración parece un archivo vacío o un marcador.');
     }
 
-    #[DataProvider('cabecerasDelMicrositio')]
-    public function test_every_journal_header_carries_the_illustration(string $ruta): void
-    {
-        $revista = $this->revista();
-        RevistaMiembro::query()->create([
-            'revista_id' => $revista->id, 'grupo' => 'comite_editorial',
-            'nombre' => 'Persona Editorial', 'activo' => true,
-        ]);
-
-        $respuesta = $this->get($ruta);
-
-        $respuesta->assertOk();
-        $respuesta->assertSee('cabecera-ilustrada', false);
-        $respuesta->assertSee('--fondo-cabecera: url(', false);
-        $respuesta->assertSee(Revista::FONDO_CABECERA_PUBLIC_PATH, false);
-    }
-
-    /** @return array<string, array{string}> */
-    public static function cabecerasDelMicrositio(): array
-    {
-        return [
-            'portada' => ['/revista'],
-            'actual' => ['/revista/actual'],
-            'archivos' => ['/revista/archivos'],
-            'avisos' => ['/revista/avisos'],
-            'comité editorial' => ['/revista/comite-editorial'],
-            'comité científico' => ['/revista/comite-cientifico'],
-            'políticas' => ['/revista/politicas-editoriales'],
-            'normas' => ['/revista/normas-para-autores'],
-            'formatos' => ['/revista/formatos-y-plantillas'],
-            'contacto' => ['/revista/contacto'],
-            'indexación' => ['/revista/indexacion'],
-            'privacidad' => ['/revista/declaracion-privacidad'],
-            'preservación' => ['/revista/preservacion-digital'],
-            'sobre la revista' => ['/revista/sobre-la-revista'],
-            'envíos' => ['/revista/envios'],
-            'consulta de estado' => ['/revista/envios/consulta'],
-        ];
-    }
-
-    /**
-     * La dirección va ABSOLUTA, y es a propósito.
-     *
-     * Es la excepción a la regla de Revista::rutaDelRepositorio(): aquella se
-     * guarda en la caché de contenido público con el dominio de quien la
-     * calentó, y esta se calcula en cada pintado. Relativa no sirve, porque
-     * dentro de una propiedad personalizada Chrome la resuelve contra la hoja.
-     */
-    public function test_the_address_is_absolute_so_the_stylesheet_cannot_claim_it(): void
-    {
-        $this->revista();
-
-        $this->get('/revista')->assertSee(
-            "--fondo-cabecera: url('".asset(Revista::FONDO_CABECERA_PUBLIC_PATH)."')",
-            false,
-        )->assertSee('://', false);
-
-        // Y que asset() de verdad trae dominio, que es de lo que va la prueba.
-        $this->assertStringContainsString('://', asset(Revista::FONDO_CABECERA_PUBLIC_PATH));
-    }
+    // The page-level checks (every journal header carries the illustration,
+    // with an absolute address) were retired when the inner pages switched to
+    // a plain title under the banner, Llalliq style. See ElBannerDeLaRevistaTest.
 
     /** Lo que suba la dirección desde el panel manda sobre lo que trae el portal. */
     public function test_an_uploaded_background_wins(): void

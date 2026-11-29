@@ -6,7 +6,7 @@
     <x-marco-cuenta titulo="Elige una contraseña nueva"
         entradilla="Al menos 12 caracteres, con letras y números, y que no aparezca en filtraciones conocidas.">
 
-        <form method="post" action="{{ route('revista.autor.restablecer.guardar') }}" class="tarjeta p-7 md:p-8">
+        <form method="post" action="{{ route('revista.autor.restablecer.guardar') }}" class="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
             @csrf
             <input type="hidden" name="token" value="{{ $token }}">
 
@@ -36,7 +36,7 @@
                        autocomplete="new-password" class="campo mt-2">
             </label>
 
-            <button class="btn btn-primary mt-7 w-full" type="submit">Guardar la contraseña</button>
+            <button class="boton-revista mt-7 w-full justify-center" type="submit">Guardar la contraseña</button>
         </form>
     </x-marco-cuenta>
 @endsection

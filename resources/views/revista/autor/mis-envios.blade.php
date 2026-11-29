@@ -7,18 +7,18 @@
         entradilla="Cada manuscrito que has presentado, con la fase en la que se encuentra.">
 
         @if ($envios->isEmpty())
-            <x-empty-state :nivel="2" title="Todavía no has enviado ningún manuscrito"
+            <x-revista-vacio :nivel="2" title="Todavía no has enviado ningún manuscrito"
                 description="Cuando presentes tu primer trabajo aparecerá aquí, con su expediente y las fechas de cada fase."
                 action="Enviar un manuscrito" :href="route('revista.envios')" />
         @else
-            <ul class="stagger-children space-y-4">
+            <ul class="space-y-4">
                 @foreach ($envios as $envio)
                     @php($fase = \App\Models\RevistaEnvio::fasePublica($envio->estado))
-                    <li class="reveal">
+                    <li>
                         <a href="{{ route('revista.autor.envio', $envio->codigo_seguimiento) }}" wire:navigate.hover
-                           class="card-hover block tarjeta p-6 md:p-7">
-                            <p class="eyebrow">{{ $envio->codigo_seguimiento }}</p>
-                            <h2 class="mt-3 text-xl leading-snug text-navy-900 md:text-2xl">{{ $envio->titulo }}</h2>
+                           class="block rounded-lg border border-stone-200 bg-white p-5 hover:border-navy-700 md:p-6">
+                            <p class="font-mono text-sm text-stone-600">{{ $envio->codigo_seguimiento }}</p>
+                            <h2 class="mt-2 text-xl leading-snug text-navy-950">{{ $envio->titulo }}</h2>
 
                             <dl class="mt-5 grid gap-4 sm:grid-cols-3">
                                 <div class="dato">

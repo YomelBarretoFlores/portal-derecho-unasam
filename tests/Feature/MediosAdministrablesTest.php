@@ -96,10 +96,9 @@ class MediosAdministrablesTest extends TestCase
     {
         $this->revista();
 
-        // La portada pinta el logo en 80x80, así que enseña la versión
-        // reducida. El archivo grande sigue siendo la red de seguridad de la
-        // que sale, y sigue viajando como og:image al compartir la revista.
-        $this->get(route('revista'))->assertOk()->assertSee(Revista::LOGO_MINIATURA_PUBLIC_PATH);
+        // With nothing uploaded, the journal home falls back to the logo that
+        // travels in the repository (now drawn large, so the full file).
+        $this->get(route('revista'))->assertOk()->assertSee(Revista::LOGO_PUBLIC_PATH);
     }
 
     public function test_the_creation_resolution_can_be_replaced_from_the_panel(): void

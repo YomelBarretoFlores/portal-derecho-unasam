@@ -115,7 +115,11 @@
         @yield('content')
     </main>
 
-    @include('sections.marquee')
+    {{-- Decorative band of law branches: not inside the journal, which keeps
+         to the plain Llalliq look its direction asked for. --}}
+    @unless (request()->routeIs('revista', 'revista.*'))
+        @include('sections.marquee')
+    @endunless
     <x-footer />
 
     @livewireScripts

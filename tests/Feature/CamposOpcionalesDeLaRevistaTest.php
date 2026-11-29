@@ -48,8 +48,10 @@ class CamposOpcionalesDeLaRevistaTest extends TestCase
     {
         $this->revista(['resolucion_resumen' => 'Aprueba la creación de la revista y su equipo editorial.']);
 
-        $this->get(route('revista'))->assertOk()
-            ->assertSee('N.° 063-2026-UNASAM-FDCCPP/D.')
+        // The home page keeps only the number; the summary moved to "Sobre la
+        // revista" so the home sidebar stays short.
+        $this->get(route('revista'))->assertOk()->assertSee('N.° 063-2026-UNASAM-FDCCPP/D.');
+        $this->get(route('revista.sobre'))->assertOk()
             ->assertSee('Aprueba la creación de la revista y su equipo editorial.');
     }
 

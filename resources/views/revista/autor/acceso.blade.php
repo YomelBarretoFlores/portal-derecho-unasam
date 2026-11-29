@@ -20,7 +20,7 @@
             <div class="aviso aviso-exito mb-6" role="status">Tu contraseña quedó cambiada. Entra con la nueva.</div>
         @endif
 
-        <form method="post" action="{{ route('revista.autor.acceso.entrar') }}" class="tarjeta p-7 md:p-8">
+        <form method="post" action="{{ route('revista.autor.acceso.entrar') }}" class="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
             @csrf
             <input name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
@@ -44,7 +44,7 @@
                        autocomplete="current-password" class="campo mt-2">
             </label>
 
-            <button class="btn btn-primary mt-7 w-full" type="submit">Entrar</button>
+            <button class="boton-revista mt-7 w-full justify-center" type="submit">Entrar</button>
 
             <p class="mt-5 text-center text-sm">
                 <a class="enlace-acento" href="{{ route('revista.autor.recuperar') }}" wire:navigate.hover>He olvidado mi contraseña</a>

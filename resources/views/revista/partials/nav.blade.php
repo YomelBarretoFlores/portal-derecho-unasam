@@ -94,7 +94,7 @@
      JavaScript midiendo la cabecera de verdad, porque esa cabecera encoge al
      hacer scroll (de py-3 a py-1.5) y un valor fijo dejaría un hueco o un
      solape. El valor por defecto cubre el caso de que el script no llegue. --}}
-<nav class="barra-secciones border-b border-granate-100 bg-granate-50/95" aria-label="Navegación de la revista">
+<nav class="barra-secciones border-b border-stone-200 bg-white/95" aria-label="Navegación de la revista">
 
     {{-- Móvil: lista plegable.
 
@@ -136,15 +136,11 @@
     </div>
 
     {{-- Escritorio: la tira. --}}
-    <div class="mx-auto hidden max-w-7xl items-center gap-1 px-6 py-3 text-sm lg:flex">
+    <div class="mx-auto hidden max-w-7xl items-center gap-2 px-6 py-3 text-sm lg:flex">
         @foreach ($sueltos as [$routeName, $label])
             <a href="{{ route($routeName) }}" wire:navigate.hover
                @if (request()->routeIs($routeName)) aria-current="page" @endif
-               @class([
-                   'shrink-0 rounded-full border px-4 py-2 font-medium transition-colors',
-                   'border-granate-800 bg-granate-800 text-white' => request()->routeIs($routeName),
-                   'border-transparent text-stone-600 hover:border-granate-200 hover:bg-white hover:text-granate-800' => ! request()->routeIs($routeName),
-               ])>{{ $label }}</a>
+               @class(['boton-seccion', 'esta-activo' => request()->routeIs($routeName)])>{{ $label }}</a>
         @endforeach
 
         @foreach ($grupos as $titulo => $items)
@@ -168,11 +164,7 @@
                 <button x-ref="trigger{{ $loop->index }}" type="button" @click="open = ! open"
                         aria-haspopup="true" :aria-expanded="open"
                         @if ($grupoActivo) aria-current="true" @endif
-                        @class([
-                            'flex items-center gap-1.5 rounded-full border px-4 py-2 font-medium transition-colors',
-                            'border-granate-800 bg-granate-800 text-white' => $grupoActivo,
-                            'border-transparent text-stone-600 hover:border-granate-200 hover:bg-white hover:text-granate-800' => ! $grupoActivo,
-                        ])>
+                        @class(['boton-seccion', 'esta-activo' => $grupoActivo])>
                     {{ $titulo }}
                     <x-ui-icon name="chevron-down" class="h-3.5 w-3.5 transition" ::class="open && 'rotate-180'" />
                 </button>

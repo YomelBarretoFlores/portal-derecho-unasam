@@ -27,7 +27,7 @@
             </div>
         @endif
 
-        <form method="post" action="{{ route('revista.autor.perfil.guardar') }}" class="tarjeta p-7 md:p-8">
+        <form method="post" action="{{ route('revista.autor.perfil.guardar') }}" class="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
             @csrf
 
             @if ($errors->getBag('default')->any())
@@ -80,12 +80,12 @@
                 <a class="enlace-acento" href="mailto:{{ $revista->contacto_email }}">{{ $revista->contacto_email }}</a>.
             </p>
 
-            <button class="btn btn-primary mt-7" type="submit">Guardar mis datos</button>
+            <button class="boton-revista mt-7" type="submit">Guardar mis datos</button>
         </form>
 
-        <form method="post" action="{{ route('revista.autor.perfil.contrasena') }}" class="tarjeta mt-8 p-7 md:p-8">
+        <form method="post" action="{{ route('revista.autor.perfil.contrasena') }}" class="mt-8 rounded-lg border border-stone-200 bg-white p-6 md:p-8">
             @csrf
-            <h2 class="text-2xl">Cambiar mi contraseña</h2>
+            <h2 class="text-2xl text-navy-950">Cambiar mi contraseña</h2>
 
             @if ($errors->getBag('contrasena')->any())
                 <div class="aviso aviso-error mt-6" role="alert" tabindex="-1" x-data x-init="$el.focus()">
@@ -114,7 +114,7 @@
                 </label>
             </div>
 
-            <button class="btn btn-ghost mt-7" type="submit">Cambiar la contraseña</button>
+            <button class="boton-revista mt-7" type="submit">Cambiar la contraseña</button>
         </form>
 
         <x-slot:pie>

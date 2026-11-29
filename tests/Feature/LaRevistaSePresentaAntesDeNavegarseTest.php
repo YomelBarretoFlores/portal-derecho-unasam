@@ -30,7 +30,7 @@ class LaRevistaSePresentaAntesDeNavegarseTest extends TestCase
 
         $html = $this->get(route('revista'))->assertOk()->getContent();
 
-        $cabecera = strpos($html, 'banda-revista');
+        $cabecera = strpos($html, 'cabecera-revista');
         $barra = strpos($html, 'barra-secciones');
 
         $this->assertNotFalse($cabecera, 'No se pinta la cabecera de la revista.');

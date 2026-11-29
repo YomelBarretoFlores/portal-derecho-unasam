@@ -5,46 +5,42 @@
 @section('content')
 <x-revista-hero :title="$politica->titulo" :subtitle="$politica->resumen" :revista="$revista" />
 
-<section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
-        <div>
-            <a href="{{ route('revista.politicas') }}" wire:navigate.hover
-               class="link-arrow inline-flex items-center gap-2 text-sm font-semibold" style="color: var(--acento)">
+<section class="bg-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+        <div class="min-w-0">
+            <a href="{{ route('revista.politicas') }}" wire:navigate.hover class="enlace-acento inline-flex items-center gap-2 text-sm">
                 <x-ui-icon name="arrow-left" /> Todas las políticas
             </a>
 
-            <p class="eyebrow reveal mt-8">{{ $politica->nombre_grupo }}</p>
+            <h2 class="mt-8 text-2xl text-navy-950">{{ $politica->nombre_grupo }}</h2>
 
-            <div class="prose-editorial reveal mt-6 max-w-3xl" data-reveal-delay="0.06">
+            <div class="prose-editorial mt-5 max-w-3xl">
                 {{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($politica->contenido) }}
             </div>
         </div>
 
-        {{-- Las hermanas de grupo, no la columna del autor: quien lee una
-             política de ética suele querer la siguiente, no una plantilla. --}}
-        @if ($hermanas->isNotEmpty())
-            <aside class="lg:sticky lg:top-[calc(var(--alto-barra,4rem)_+_5rem)] lg:self-start"
-                   aria-label="Otras políticas de {{ $politica->nombre_grupo }}">
-                <div class="reveal tarjeta p-7">
-                    <p class="chip">{{ $politica->nombre_grupo }}</p>
-                    <ul class="mt-5 space-y-px">
-                        @foreach ($hermanas as $hermana)
-                            <li>
-                                <a href="{{ route('revista.politica', $hermana->slug) }}" wire:navigate.hover
-                                   class="block rounded-[0.9rem] px-3 py-2.5 text-sm leading-snug text-stone-600 transition-colors hover:bg-paper-deep hover:text-navy-900">
-                                    {{ $hermana->titulo }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                    <a href="{{ route('revista.politicas') }}" wire:navigate.hover
-                       class="link-arrow group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-granate-800">
-                        Ver todas
-                        <svg class="h-4 w-4 transition group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                </div>
+        <div class="space-y-6">
+            {{-- Group siblings, not the author column: someone reading an ethics
+                 policy usually wants the next one, not a template. --}}
+            @if ($hermanas->isNotEmpty())
+                <aside aria-label="Otras políticas de {{ $politica->nombre_grupo }}">
+                    <x-revista-bloque :titulo="$politica->nombre_grupo">
+                        <ul class="space-y-2">
+                            @foreach ($hermanas as $hermana)
+                                <li>
+                                    <a href="{{ route('revista.politica', $hermana->slug) }}" wire:navigate.hover class="enlace-acento">{{ $hermana->titulo }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <a href="{{ route('revista.politicas') }}" wire:navigate.hover class="enlace-acento mt-4 inline-block">Ver todas</a>
+                    </x-revista-bloque>
+                </aside>
+            @endif
+
+            <aside aria-label="Información de la revista">
+                <x-revista-lateral :revista="$revista" :presentacion="false" />
             </aside>
-        @endif
+        </div>
     </div>
 </section>
 @endsection

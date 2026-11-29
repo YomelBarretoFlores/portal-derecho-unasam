@@ -7,7 +7,7 @@
     <x-marco-cuenta ancho="max-w-3xl" titulo="Crear tu cuenta de autor"
         entradilla="Estos son los datos que hoy se piden en cada envío. Los escribes una vez y ya no vuelven a pedírsete: a partir de ahora tus manuscritos se envían con ellos.">
 
-        <form method="post" action="{{ route('revista.autor.registro.crear') }}" class="tarjeta p-7 md:p-8">
+        <form method="post" action="{{ route('revista.autor.registro.crear') }}" class="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
             @csrf
             <input name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
@@ -75,7 +75,7 @@
                 </span>
             </label>
 
-            <button class="btn btn-primary mt-7 w-full" type="submit">Crear mi cuenta</button>
+            <button class="boton-revista mt-7 w-full justify-center" type="submit">Crear mi cuenta</button>
         </form>
 
         <x-slot:pie>

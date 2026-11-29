@@ -27,7 +27,10 @@
     };
 @endphp
 <x-revista-hero title="Envíos" :subtitle="$subtituloEnvios" />
-<section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+<section class="bg-white">
+<div class="mx-auto max-w-7xl px-6 py-12 md:py-14">
+<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+<div class="min-w-0">
     @if($revista->introduccion_envios)<div class="prose-editorial max-w-3xl">{{ \Filament\Forms\Components\RichEditor\RichContentRenderer::make($revista->introduccion_envios) }}</div>@endif
     {{-- Qué acepta la revista. Sale del panel («Política editorial › Tipos de
          contribución») y no salía en ninguna parte: el autor solo lo descubría
@@ -35,25 +38,16 @@
          rellenar. Latindex pide además que esta lista esté publicada. --}}
     @php $tiposAceptados = collect($revista->tipos_contribucion ?? [])->map(fn (string $t): string => \App\Models\Revista::TIPOS_CONTRIBUCION[$t] ?? $t)->filter(); @endphp
     @if ($tiposAceptados->isNotEmpty())
-        <div class="reveal mt-10 max-w-3xl">
-            <p class="eyebrow">Qué se puede enviar</p>
-            <ul class="stagger-children mt-4 flex flex-wrap gap-2">
-                @foreach ($tiposAceptados as $tipo)
-                    <li class="reveal pill border border-granate-200 bg-white text-granate-800">{{ $tipo }}</li>
-                @endforeach
-            </ul>
-        </div>
+        <p class="mt-8 max-w-3xl text-stone-700"><span class="font-semibold text-navy-950">Qué se puede enviar:</span> {{ $tiposAceptados->implode(', ') }}.</p>
     @endif
 
-    {{-- El camino del manuscrito DESPUÉS de enviarlo. Va en baldosas y no como
-         línea de avance a propósito: la línea numerada es, en esta página, el
-         índice de los pasos del formulario, y dos líneas numeradas juntas se
-         confunden entre sí («¿voy por el 1 de 6 o el 1 de 4?»). La misma tira,
-         en «Consultar mi envío», sí se dibuja como línea, porque allí marca la
-         fase real del manuscrito y no compite con nada. --}}
-    <ol class="stagger-children mt-12 grid gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label="Flujo editorial">
-        @foreach(array_keys(\App\Models\RevistaEnvio::FASES_PUBLICAS) as $step)<li class="reveal baldosa baldosa-papel relative p-5"><span class="num-editorial text-2xl">{{ str_pad((string)$loop->iteration,2,'0',STR_PAD_LEFT) }}</span><p class="mt-2 font-semibold text-navy-900">{{ $step }}</p>@unless($loop->last)<x-ui-icon name="arrow-right" class="absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 bg-white lg:block" style="color: var(--acento)" />@endunless</li>@endforeach
-    </ol>
+    {{-- The manuscript's path after sending: a plain numbered list. --}}
+    <div class="mt-10 max-w-3xl border-t border-stone-200 pt-10">
+        <h2 class="text-2xl text-navy-950">Qué pasa después de enviar</h2>
+        <ol class="mt-4 list-decimal space-y-1 pl-6 text-stone-700" aria-label="Flujo editorial">
+            @foreach (array_keys(\App\Models\RevistaEnvio::FASES_PUBLICAS) as $step)<li>{{ $step }}</li>@endforeach
+        </ol>
+    </div>
     {{-- El portal no manda avisos automáticos: las respuestas las escribe el
          equipo editorial desde su propio correo. Decirlo evita que un autor se
          quede esperando un mensaje que quizá tarde, y le señala el único canal
@@ -78,21 +72,21 @@
             así que puedes consultar tu envío con el código de seguimiento siempre que quieras saber en qué fase está.
         @endif
     </p>
-    <div class="mt-12 flex flex-wrap gap-3"><a class="btn btn-primary" href="{{ route('revista.normas') }}">Normas para autores</a><a class="btn btn-ghost" href="{{ route('revista.formatos') }}">Formatos y plantillas</a><a class="btn btn-ghost" href="{{ route('revista.envios.consulta') }}">Consultar mi envío</a></div>
+    <div class="mt-10 flex flex-wrap gap-3"><a class="boton-revista" href="{{ route('revista.normas') }}">Normas para autores</a><a class="boton-revista" href="{{ route('revista.formatos') }}">Formatos y plantillas</a><a class="boton-revista" href="{{ route('revista.envios.consulta') }}">Consultar mi envío</a></div>
     @if(session('envio_codigo_reciente'))
-        <div class="tarjeta mt-10 overflow-hidden" role="status" x-data="{ copiado: false, sinPortapapeles: false }">
-            <div class="border-b border-stone-200 bg-paper-deep px-7 py-5">
-                <p class="eyebrow">Envío recibido correctamente</p>
-                <h2 class="mt-2 text-2xl">Guarda tu código de seguimiento</h2>
+        <div class="mt-10 overflow-hidden rounded-lg border border-stone-200 bg-white" role="status" x-data="{ copiado: false, sinPortapapeles: false }">
+            <div class="bg-navy-950 px-6 py-3 text-white">
+                <h2 class="text-lg font-semibold">Envío recibido correctamente</h2>
             </div>
-            <div class="px-7 py-7">
+            <div class="px-6 py-6">
+                <p class="text-2xl text-navy-950">Guarda tu código de seguimiento</p>
                 {{-- «break-all» y un cuerpo menor en móvil: son 16 caracteres en monoespaciada
                              con letra espaciada, y a 320 px no caben ni partiéndolos por el
                              único guion que tienen. Se salían de la tarjeta. --}}
-                        <p class="break-all font-mono text-2xl font-bold tracking-wider text-navy-900 sm:text-3xl md:text-4xl" id="codigo-seguimiento">{{ session('envio_codigo_reciente') }}</p>
+                        <p class="mt-3 break-all font-mono text-2xl font-bold tracking-wider text-navy-950 sm:text-3xl" id="codigo-seguimiento">{{ session('envio_codigo_reciente') }}</p>
                 <div class="mt-5 flex flex-wrap gap-3 print:hidden">
                     {{-- Sin el catch, un portapapeles bloqueado dejaba el botón mudo. --}}
-                    <button type="button" class="btn btn-primary"
+                    <button type="button" class="boton-revista"
                             x-on:click="navigator.clipboard?.writeText('{{ session('envio_codigo_reciente') }}')
                                 .then(() => { copiado = true; sinPortapapeles = false; setTimeout(() => copiado = false, 2500) })
                                 .catch(() => { sinPortapapeles = true }) ?? (sinPortapapeles = true)">
@@ -100,8 +94,8 @@
                         <span x-show="copiado" x-cloak>Copiado</span>
                         <span x-show="sinPortapapeles" x-cloak>Cópialo a mano</span>
                     </button>
-                    <button type="button" class="btn btn-ghost" x-on:click="window.print()">Imprimir</button>
-                    <a class="btn btn-ghost" href="{{ route('revista.envios.consulta') }}">Consultar estado</a>
+                    <button type="button" class="boton-revista" x-on:click="window.print()">Imprimir</button>
+                    <a class="boton-revista" href="{{ route('revista.envios.consulta') }}">Consultar estado</a>
                 </div>
                 <p class="mt-6 border-t border-stone-200 pt-5 leading-relaxed">
                     <strong>Sin este código no podrás enviar tu versión corregida</strong> ni consultar el estado de tu manuscrito. Anótalo o imprímelo antes de cerrar esta página.
@@ -117,26 +111,30 @@
         </div>
     @endif
     @if(session('correction_success'))<div class="aviso aviso-exito mt-10" role="status">La versión corregida fue recibida correctamente.</div>@endif
+</div>
+<aside aria-label="Información de la revista">
+    <x-revista-lateral :revista="$revista" :presentacion="false" />
+</aside>
+</div>
     @if(!$submissionsEnabled)
-        <div class="editorial-empty mt-12"><p class="eyebrow">Recepción de manuscritos</p><h2 class="mt-3 text-3xl">Recepción en línea cerrada</h2><p class="mt-4 max-w-3xl leading-relaxed">Actualmente no se reciben manuscritos mediante el portal. Consulta las normas para autores y los formatos oficiales antes de preparar una propuesta editorial.</p></div>
+        <div class="mt-12 border-t border-stone-200 pt-10"><h2 class="text-2xl text-navy-950">Recepción en línea cerrada</h2><p class="mt-4 max-w-3xl leading-relaxed text-stone-700">Actualmente no se reciben manuscritos mediante el portal. Consulta las normas para autores y los formatos oficiales antes de preparar una propuesta editorial.</p></div>
     @elseif($conCuentas && ! $autor)
         {{-- Con cuentas, enviar exige identificarse. La página sigue siendo
              pública —las normas y las fases se leen sin sesión, que es lo que
              mira un evaluador de indexación—; lo que pide cuenta es el envío. --}}
-        <div class="editorial-empty mt-12">
-            <p class="eyebrow">Recepción de manuscritos</p>
-            <h2 class="mt-3 text-3xl">Para enviar tu manuscrito, identifícate</h2>
-            <p class="mt-4 max-w-3xl leading-relaxed">
+        <div class="mt-12 border-t border-stone-200 pt-10">
+            <h2 class="text-2xl text-navy-950">Para enviar tu manuscrito, identifícate</h2>
+            <p class="mt-4 max-w-3xl leading-relaxed text-stone-700">
                 Con una cuenta no vuelves a escribir tus datos en cada envío, y puedes seguir en qué fase está
                 cada manuscrito: las fechas, las observaciones que recibas y quién tomó cada decisión.
             </p>
             <div class="mt-7 flex flex-wrap gap-3">
-                <a class="btn btn-primary" href="{{ route('revista.autor.registro') }}" wire:navigate.hover>Crear una cuenta</a>
-                <a class="btn btn-ghost" href="{{ route('revista.autor.acceso') }}" wire:navigate.hover>Ya tengo cuenta</a>
+                <a class="boton-revista" href="{{ route('revista.autor.registro') }}" wire:navigate.hover>Crear una cuenta</a>
+                <a class="boton-revista" href="{{ route('revista.autor.acceso') }}" wire:navigate.hover>Ya tengo cuenta</a>
             </div>
         </div>
     @else
-        <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div class="mt-12 grid gap-12 border-t border-stone-200 pt-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
             {{-- Formulario por pasos.
 
                  Son 25 controles —17 cuando hay sesión, porque los datos del
@@ -189,9 +187,9 @@
                          nombre de otra persona. Se leen de la cuenta en el
                          servidor. Aquí solo se enseñan, para que quien envía vea
                          exactamente lo que va a quedar escrito en su expediente. --}}
-                    <div class="tarjeta p-7 md:p-8">
-                        <p class="eyebrow">Envías como</p>
-                        <h2 class="mt-3 text-2xl">{{ $autor->nombre_completo }}</h2>
+                    <div class="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
+                        <p class="text-sm text-stone-600">Envías como</p>
+                        <h2 class="mt-1 text-2xl text-navy-950">{{ $autor->nombre_completo }}</h2>
                         <dl class="mt-5 grid gap-4 sm:grid-cols-2">
                             <div class="dato"><dt>Correo institucional</dt><dd class="mt-1">{{ $autor->email }}</dd></div>
                             <div class="dato"><dt>Afiliación</dt><dd class="mt-1">{{ $autor->afiliacion }}</dd></div>
@@ -207,14 +205,14 @@
                     </div>
                 @else
                     <div data-paso>
-                        <fieldset class="tarjeta grid gap-5 p-7 md:grid-cols-2 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-900">Datos del autor</legend>
+                        <fieldset class="rounded-lg border border-stone-200 bg-white grid gap-5 p-6 md:grid-cols-2 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-950">Datos del autor</legend>
                             @foreach([['nombres','Nombres','text'],['apellidos','Apellidos','text'],['documento_identidad','DNI o pasaporte','text'],['afiliacion','Afiliación institucional','text'],['ciudad','Ciudad','text'],['pais','País','pais'],['email_institucional','Correo institucional','email'],['whatsapp','WhatsApp con código de país','tel'],['orcid','ORCID (opcional)','text']] as [$name,$label,$type])@if($type==='pais')<x-campo-pais :etiqueta="$label" />@else<label class="block"><span class="campo-etiqueta">{{ $label }}</span><input type="{{ $type }}" name="{{ $name }}" value="{{ old($name) }}" @required($name!=='orcid') class="campo mt-2"></label>@endif@endforeach
                         </fieldset>
                     </div>
                 @endif
 
                 <div data-paso>
-                    <fieldset class="tarjeta grid gap-5 p-7 md:grid-cols-2 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-900">Manuscrito</legend>
+                    <fieldset class="rounded-lg border border-stone-200 bg-white grid gap-5 p-6 md:grid-cols-2 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-950">Manuscrito</legend>
                         <label><span class="campo-etiqueta">Tipo de contribución</span><select name="tipo_contribucion" required class="campo mt-2"><option value="">Selecciona</option>@foreach(\App\Models\RevistaEnvio::TIPOS as $value=>$label)<option value="{{ $value }}" @selected(old('tipo_contribucion')===$value)>{{ $label }}</option>@endforeach</select></label>
                         <label><span class="campo-etiqueta">Línea de investigación</span><select name="revista_linea_investigacion_id" required class="campo mt-2"><option value="">Selecciona</option>@foreach($lineas as $linea)<option value="{{ $linea->id }}" @selected(old('revista_linea_investigacion_id')==$linea->id)>{{ $linea->nombre }}</option>@endforeach</select></label>
                         <label class="md:col-span-2"><span class="campo-etiqueta">Título (máximo 15 palabras)</span><input name="titulo" value="{{ old('titulo') }}" required maxlength="255" class="campo mt-2"></label>
@@ -224,13 +222,13 @@
                 </div>
 
                 <div data-paso>
-                    <fieldset class="tarjeta grid gap-5 p-7 md:grid-cols-2 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-900">Archivos requeridos</legend>
+                    <fieldset class="rounded-lg border border-stone-200 bg-white grid gap-5 p-6 md:grid-cols-2 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-950">Archivos requeridos</legend>
                         @foreach([['manuscrito','Manuscrito DOCX','.docx'],['carta','Carta DOCX o PDF','.docx,.pdf'],['declaracion','Declaración DOCX o PDF','.docx,.pdf'],['constancia_estilo','Constancia de estilo PDF','.pdf']] as [$name,$label,$accept])<label><span class="campo-etiqueta">{{ $label }}</span><input type="file" name="{{ $name }}" accept="{{ $accept }}" required class="campo-archivo mt-2"></label>@endforeach
                     </fieldset>
                 </div>
 
                 <div data-paso>
-                    <fieldset class="tarjeta p-7 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-900">Revisión y envío</legend>
+                    <fieldset class="rounded-lg border border-stone-200 bg-white p-6 md:p-8"><legend class="mb-5 float-none text-2xl font-semibold text-navy-950">Revisión y envío</legend>
                         {{-- El repaso lo escribe el guion leyendo los campos ya
                              rellenados: sin JavaScript no hay nada que repasar
                              porque el autor tiene el formulario entero delante. --}}
@@ -244,9 +242,9 @@
                      formulario largo. Los dos de moverse entre pasos sí nacen
                      ocultos, porque sin guion no hay pasos entre los que ir. --}}
                 <div class="pasos-botonera" data-botonera-pasos>
-                    <button type="button" class="btn btn-ghost" data-paso-atras hidden>Atrás</button>
-                    <button type="button" class="btn btn-primary" data-paso-siguiente hidden>Continuar</button>
-                    <button class="btn btn-primary" type="submit" data-paso-enviar>Enviar manuscrito</button>
+                    <button type="button" class="boton-revista [&[hidden]]:hidden" data-paso-atras hidden>Atrás</button>
+                    <button type="button" class="boton-revista [&[hidden]]:hidden" data-paso-siguiente hidden>Continuar</button>
+                    <button class="boton-revista [&[hidden]]:hidden" type="submit" data-paso-enviar>Enviar manuscrito</button>
                 </div>
             </form>
 
@@ -256,18 +254,19 @@
                      formulario de código y correo sobraba —era pedir que te
                      identificaras dos veces— y además invitaba a teclear un
                      código que ya no hace falta guardar. --}}
-                <aside id="correccion" class="tarjeta h-fit p-7">
-                    <h2 class="text-2xl">Enviar una corrección</h2>
+                <aside id="correccion" class="h-fit rounded-lg border border-stone-200 bg-white p-6">
+                    <h2 class="text-2xl text-navy-950">Enviar una corrección</h2>
                     <p class="mt-3 leading-relaxed text-stone-600">
                         Si el equipo editorial ha observado tu manuscrito, encontrarás el botón para subir tu versión
                         corregida en su expediente. No necesitas ningún código.
                     </p>
-                    <a class="btn btn-ghost mt-6 w-full" href="{{ route('revista.autor.mis-envios') }}" wire:navigate.hover>Ir a mis envíos</a>
+                    <a class="boton-revista mt-6 w-full justify-center" href="{{ route('revista.autor.mis-envios') }}" wire:navigate.hover>Ir a mis envíos</a>
                 </aside>
             @else
-            <aside id="correccion" class="tarjeta h-fit p-7"><h2 class="text-2xl">Enviar corrección</h2><p class="mt-3 text-sm leading-relaxed">Usa el código recibido y el mismo correo institucional.</p><form method="post" action="{{ route('revista.envios.correction') }}" enctype="multipart/form-data" class="mt-6 space-y-4">@csrf<input name="website_correction" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true"><label class="block">Código<input name="codigo_seguimiento" required class="campo mt-2"></label><label class="block">Correo institucional<input type="email" name="email_institucional_correccion" required class="campo mt-2"></label><label class="block">DOCX corregido<input type="file" name="manuscrito_corregido" accept=".docx" required class="campo-archivo mt-2"></label><label class="block">Nota opcional<textarea name="nota_autor" rows="3" class="campo mt-2"></textarea></label>@if($errors->getBag('correccion')->any())<div class="aviso aviso-error" role="alert" tabindex="-1" x-data x-init="$el.focus()"><p class="text-sm font-semibold">Revisa la corrección:</p><ul class="mt-2 list-disc pl-5 text-sm">@foreach($errors->getBag('correccion')->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif<button class="btn btn-ghost w-full" type="submit">Enviar corrección</button></form></aside>
+            <aside id="correccion" class="h-fit rounded-lg border border-stone-200 bg-white p-6"><h2 class="text-2xl text-navy-950">Enviar corrección</h2><p class="mt-3 text-sm leading-relaxed">Usa el código recibido y el mismo correo institucional.</p><form method="post" action="{{ route('revista.envios.correction') }}" enctype="multipart/form-data" class="mt-6 space-y-4">@csrf<input name="website_correction" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true"><label class="block">Código<input name="codigo_seguimiento" required class="campo mt-2"></label><label class="block">Correo institucional<input type="email" name="email_institucional_correccion" required class="campo mt-2"></label><label class="block">DOCX corregido<input type="file" name="manuscrito_corregido" accept=".docx" required class="campo-archivo mt-2"></label><label class="block">Nota opcional<textarea name="nota_autor" rows="3" class="campo mt-2"></textarea></label>@if($errors->getBag('correccion')->any())<div class="aviso aviso-error" role="alert" tabindex="-1" x-data x-init="$el.focus()"><p class="text-sm font-semibold">Revisa la corrección:</p><ul class="mt-2 list-disc pl-5 text-sm">@foreach($errors->getBag('correccion')->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif<button class="boton-revista w-full justify-center" type="submit">Enviar corrección</button></form></aside>
             @endif
         </div>
     @endif
+</div>
 </section>
 @endsection

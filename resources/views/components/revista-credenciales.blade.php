@@ -30,16 +30,16 @@
     {{-- «claro» es para cuando la ficha se pinta sobre un bloque de color: allí
          el antetítulo granate y las reglas grises no se ven, y las celdas se
          separan con hueco real en vez de con hairlines de 1px. --}}
-    <div {{ $attributes->class(['reveal mt-12 pt-8', 'border-t border-stone-200' => ! $claro, 'border-t border-white/20' => $claro]) }}>
+    <div {{ $attributes->class(['mt-12 pt-8', 'border-t border-stone-200' => ! $claro, 'border-t border-white/20' => $claro]) }}>
         <p @class(['eyebrow', 'text-white' => $claro])>Credenciales académicas</p>
         {{-- Antes la rama clara dibujaba sus reglas con «gap-px» sobre un fondo
              gris, lo que además obligaba a rellenar las celdas sobrantes de la
              última fila para que no asomara ese gris. Ahora las dos ramas son
              baldosas con hueco real: el relleno deja de hacer falta. --}}
-        <dl class="stagger-children mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <dl class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($credenciales as [$etiqueta, $valor])
                 <div @class([
-                    'reveal rounded-[1.25rem] p-5',
+                    'rounded-[1.25rem] p-5',
                     'border border-stone-200 bg-white shadow-card' => ! $claro,
                     'border border-white/15 bg-white/10 backdrop-blur-sm' => $claro,
                 ])>

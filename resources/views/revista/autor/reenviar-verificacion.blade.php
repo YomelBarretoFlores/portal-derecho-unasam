@@ -12,7 +12,7 @@
             </div>
         @endif
 
-        <form method="post" action="{{ route('revista.autor.reenviar.enviar') }}" class="tarjeta p-7 md:p-8">
+        <form method="post" action="{{ route('revista.autor.reenviar.enviar') }}" class="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
             @csrf
             <input name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
@@ -30,7 +30,7 @@
                        autocomplete="username" class="campo mt-2">
             </label>
 
-            <button class="btn btn-primary mt-7 w-full" type="submit">Enviar el enlace</button>
+            <button class="boton-revista mt-7 w-full justify-center" type="submit">Enviar el enlace</button>
         </form>
 
         <x-slot:pie>

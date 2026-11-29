@@ -18,66 +18,57 @@
 @endphp
 
 @if ($actual)
-    <section class="relative overflow-hidden border-b border-stone-200 bg-paper-deep">
-        <div class="aurora -top-32 right-[-6rem] h-[26rem] w-[26rem] aurora-granate" aria-hidden="true"></div>
-        <div class="relative mx-auto max-w-7xl px-6 py-14 md:py-16">
-            {{-- La columna de portada solo se reserva cuando hay portada: sin
-                 imagen dejaba dieciséis rems en blanco a la izquierda del número. --}}
-            <div @class(['grid gap-10 lg:gap-16', 'lg:grid-cols-[16rem_minmax(0,1fr)]' => (bool) $portadaActual])>
+    {{-- Inside the left column, as Llalliq shows its current issue: cover on
+         one side, data and table of contents on the other. --}}
+    <div class="border-t border-stone-200 pt-10">
+        <h2 class="text-3xl text-navy-950">Número actual</h2>
+        <p class="mt-2 text-stone-600">
+            Vol. {{ $actual->volumen }} · Núm. {{ $actual->numero }}@if ($actual->fecha_publicacion) · {{ $actual->fecha_publicacion->translatedFormat('F \d\e Y') }}@endif
+        </p>
 
-                @if ($portadaActual)
-                    <div>
-                        <img src="{{ $portadaActual }}" alt="Portada de {{ $actual->titulo }}"
-                             class="w-full rounded-[1.25rem] border border-stone-200 object-cover shadow-card" style="aspect-ratio: 4/5">
-                        <a href="{{ route('revista.numero', $actual->slug) }}" wire:navigate.hover
-                           class="btn btn-primary mt-5 w-full justify-center">Ver el número completo</a>
-                    </div>
+        <div @class(['mt-6 grid gap-8', 'sm:grid-cols-[10rem_minmax(0,1fr)]' => (bool) $portadaActual])>
+            @if ($portadaActual)
+                <a href="{{ route('revista.numero', $actual->slug) }}" wire:navigate.hover class="block">
+                    <img src="{{ $portadaActual }}" alt="Portada de {{ $actual->titulo }}"
+                         class="w-full border border-stone-200 object-cover" style="aspect-ratio: 4/5">
+                </a>
+            @endif
+
+            <div class="min-w-0">
+                <h3 class="text-xl font-semibold leading-snug text-navy-950">
+                    <a href="{{ route('revista.numero', $actual->slug) }}" wire:navigate.hover class="hover:underline">{{ $actual->titulo }}</a>
+                </h3>
+                @if ($actual->descripcion)
+                    <p class="mt-3 leading-relaxed text-stone-600">{{ $actual->descripcion }}</p>
                 @endif
-
-                <div>
-                    <p class="eyebrow reveal">Número actual</p>
-                    <p class="mt-3 font-display text-lg" style="color: var(--acento)">
-                        Vol. {{ $actual->volumen }} · Núm. {{ $actual->numero }}@if ($actual->fecha_publicacion)
-                            <span class="text-stone-500"> · {{ $actual->fecha_publicacion->translatedFormat('F \d\e Y') }}</span>
-                        @endif
-                    </p>
-                    <h2 class="reveal mt-2 text-3xl leading-tight md:text-4xl" data-reveal-delay="0.06">
-                        <a href="{{ route('revista.numero', $actual->slug) }}" wire:navigate.hover>{{ $actual->titulo }}</a>
-                    </h2>
-                    @if ($actual->descripcion)
-                        <p class="mt-4 max-w-2xl leading-relaxed text-stone-600">{{ $actual->descripcion }}</p>
-                    @endif
-
-                    @if ($articulosActual->isNotEmpty())
-                        <div class="mt-9 border-t border-stone-200 pt-7">
-                            <p class="eyebrow">Tabla de contenidos</p>
-                            <ol class="stagger-children mt-5 -mx-4">
-                                @foreach ($articulosActual as $i => $articulo)
-                                    <li class="reveal group flex gap-5 rounded-[1.25rem] px-4 py-4 transition-colors hover:bg-white">
-                                        <span class="num-editorial shrink-0 pt-1 text-sm leading-none" aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                        <div class="min-w-0">
-                                            @if ($articulo->categoria)
-                                                <p class="chip">{{ $articulo->categoria }}</p>
-                                            @endif
-                                            <h3 class="mt-1 text-lg font-semibold leading-snug text-navy-900">
-                                                <a href="{{ route('revista.articulo', [$actual->slug, $articulo->slug]) }}" wire:navigate.hover>{{ $articulo->titulo }}</a>
-                                            </h3>
-                                            <p class="mt-1 text-sm text-stone-500">
-                                                {{ implode(' · ', $articulo->autores) }}@if ($articulo->paginas)<span class="text-stone-500"> — pp. {{ $articulo->paginas }}</span>@endif
-                                            </p>
-                                        </div>
-                                    </li>
-                                @endforeach
-                            </ol>
-                        </div>
-                    @endif
-
-                    @unless ($portadaActual)
-                        <a href="{{ route('revista.numero', $actual->slug) }}" wire:navigate.hover
-                           class="btn btn-primary mt-9">Ver el número completo</a>
-                    @endunless
-                </div>
             </div>
         </div>
-    </section>
+
+        @if ($articulosActual->isNotEmpty())
+            <h3 class="mt-8 border-b border-stone-200 pb-2 text-lg text-stone-500">Tabla de contenidos</h3>
+            <ol class="divide-y divide-stone-200">
+                @foreach ($articulosActual as $articulo)
+                    <li class="py-4">
+                        @if ($articulo->categoria)
+                            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">{{ $articulo->categoria }}</p>
+                        @endif
+                        <h4 class="mt-1 font-semibold leading-snug text-navy-950">
+                            <a href="{{ route('revista.articulo', [$actual->slug, $articulo->slug]) }}" wire:navigate.hover class="hover:underline">{{ $articulo->titulo }}</a>
+                        </h4>
+                        <p class="mt-1 text-sm text-stone-500">
+                            {{ implode(', ', $articulo->autores) }}@if ($articulo->paginas) — pp. {{ $articulo->paginas }}@endif
+                        </p>
+                    </li>
+                @endforeach
+            </ol>
+        @endif
+
+        <a href="{{ route('revista.numero', $actual->slug) }}" wire:navigate.hover class="boton-revista mt-6">Ver el número completo</a>
+    </div>
+@else
+    {{-- No issue yet: one line, not a pretend "Número actual". --}}
+    <div class="border-t border-stone-200 pt-10">
+        <h2 class="text-3xl text-navy-950">Primera edición</h2>
+        <p class="mt-3 text-stone-600">El primer número de {{ $revista?->nombre_corto ?: 'Derecho y Cultura' }} está en preparación. Consulta las <a href="{{ route('revista.normas') }}" wire:navigate.hover class="enlace-acento font-semibold">normas para autores</a> para enviar tu artículo.</p>
+    </div>
 @endif

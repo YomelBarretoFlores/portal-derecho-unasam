@@ -5,39 +5,34 @@
 ])
 
 {{--
-    El marco común de las pantallas de cuenta.
-
-    Son siete y todas tienen la misma forma: un título, un párrafo corto y una
-    tarjeta estrecha con un formulario. Repetirlo siete veces es siete sitios
-    donde el espaciado se desvía. Aquí no hay ni una clase nueva: todo sale del
-    sistema que ya usa el resto del micrositio.
+    Shared frame for the account screens: a plain heading, one short paragraph
+    and the content (usually a form in a bordered box) on a white page.
+    No decoration and no reveal animation, as on the rest of the journal.
 --}}
 {{--
-    La barra de la revista también aquí.
-
-    Estas pantallas no llevan la cabecera grande del micrositio —un autor que
-    viene a escribir su contraseña no necesita el ISSN ni la periodicidad
-    delante—, pero sin ella se perdía además la barra de secciones, que es la
-    navegación de la revista: quien entraba a «Entrar» se quedaba sin forma de
-    volver a Archivos, Normas o Avisos salvo con el botón de atrás.
+    The journal bar is kept here too. These screens skip the big journal header
+    (someone typing a password does not need the ISSN), but without the bar
+    they would lose the section navigation (Archivos, Normas, Avisos).
 --}}
 @include('revista.partials.nav')
 
-<section class="mx-auto {{ $ancho }} px-6 py-16 md:py-20">
-    <div class="reveal">
-        <h1 class="text-3xl leading-tight md:text-4xl">{{ $titulo }}</h1>
-        @if ($entradilla)
-            <p class="mt-4 leading-relaxed text-stone-600">{{ $entradilla }}</p>
-        @endif
-    </div>
-
-    <div class="reveal mt-8" data-reveal-delay="0.05">
-        {{ $slot }}
-    </div>
-
-    @isset($pie)
-        <div class="reveal mt-8 border-t border-stone-200 pt-6 text-sm leading-relaxed text-stone-600" data-reveal-delay="0.1">
-            {{ $pie }}
+<section class="bg-white">
+    <div class="mx-auto {{ $ancho }} px-6 py-12 md:py-14">
+        <div>
+            <h1 class="text-3xl leading-tight text-navy-950">{{ $titulo }}</h1>
+            @if ($entradilla)
+                <p class="mt-3 leading-relaxed text-stone-600">{{ $entradilla }}</p>
+            @endif
         </div>
-    @endisset
+
+        <div class="mt-8">
+            {{ $slot }}
+        </div>
+
+        @isset($pie)
+            <div class="mt-8 border-t border-stone-200 pt-6 text-sm leading-relaxed text-stone-600">
+                {{ $pie }}
+            </div>
+        @endisset
+    </div>
 </section>

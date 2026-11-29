@@ -81,7 +81,7 @@ class LaBarraDeLaRevistaNoPierdeSeccionesTest extends TestCase
 
         // Y son CINCO, no ocho: si alguien saca una entrada de su grupo «para
         // que se vea más», la tira vuelve a crecer sin que nadie lo note.
-        preg_match_all('/<(?:a|button)[^>]*class="[^"]*(?:shrink-0 rounded-full|rounded-full border px-4)[^"]*"/', $tira, $m);
+        preg_match_all('/<(?:a|button)[^>]*class="[^"]*boton-seccion[^"]*"/', $tira, $m);
 
         $this->assertCount(5, $m[0],
             'La tira de la revista ya no tiene cinco entradas visibles: se reagrupó de ocho a '.

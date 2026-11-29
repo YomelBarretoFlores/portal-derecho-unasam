@@ -21,32 +21,15 @@
 <x-revista-hero :title="$title" :subtitle="$revista->subtitulo" :revista="$revista" />
 
 @if ($todos->isEmpty())
-    <section class="mx-auto max-w-4xl px-6 py-16 md:py-20">
-        <x-empty-state title="El equipo se publicará en esta sección"
+    <section class="mx-auto max-w-4xl bg-white px-6 py-12 md:py-14">
+        <x-revista-vacio title="El equipo se publicará en esta sección"
             description="Los nombres, grados y afiliaciones de quienes componen el {{ mb_strtolower($title) }} se cargan desde el panel de la revista."
             action="Sobre la revista" :href="route('revista.sobre')" />
     </section>
 @else
-    {{-- Banda de cifras. Va en granate sobre la greca: es la primera prueba de
-         que detrás de la revista hay un equipo y no una intención. --}}
-    <section class="px-4 pt-12 md:px-6">
-        <div class="bloque-color banda-revista mx-auto max-w-7xl overflow-hidden px-6 py-12 md:px-12">
-            <div class="greca greca-clara absolute inset-x-0 bottom-0" aria-hidden="true"></div>
-            <dl class="stagger-children grid gap-8 sm:grid-cols-3">
-                {{-- Los rótulos concuerdan: el comité editorial es local y da
-                     «1 país», y en singular no chirría. --}}
-                {{-- Concordancia a mano: Str::plural pluraliza en inglés y con
-                     «Institución» devolvería un invento. Y el comité editorial
-                     es local, así que «1 país» en singular ocurre de verdad. --}}
-                <x-stat class="reveal" :value="$todos->count()" :label="$todos->count() === 1 ? 'Miembro' : 'Miembros'" />
-                <x-stat class="reveal" :value="$instituciones" :label="$instituciones === 1 ? 'Institución' : 'Instituciones'" />
-                <x-stat class="reveal" :value="$paises" :label="$paises === 1 ? 'País' : 'Países'" />
-            </dl>
-        </div>
-    </section>
-
-    <section class="mx-auto max-w-7xl px-6 py-16 md:py-20">
-        <div class="space-y-16">
+    <section class="bg-white">
+      <div class="mx-auto max-w-7xl px-6 py-12 md:py-14">
+        <div class="space-y-12">
             @foreach (\App\Models\RevistaMiembro::GRUPOS as $clave => $tituloGrupo)
                 {{-- En bloque, no en una línea: la forma corta con paréntesis
                      anidados —el collect() de dentro— se compila mal y se traga
@@ -58,18 +41,12 @@
                 @endphp
                 @if ($integrantes->isNotEmpty())
                     <section>
-                        <div class="reveal flex flex-wrap items-baseline gap-4">
-                            <h2 class="text-3xl md:text-4xl">{{ $tituloGrupo }}</h2>
-                            <span class="chip">{{ $integrantes->count() }}</span>
-                        </div>
-                        <span class="reveal mt-5 block w-20" aria-hidden="true"><span class="subrayado-vivo"></span></span>
+                        <h2 class="border-b-2 border-navy-950 pb-3 text-3xl text-navy-950">{{ $tituloGrupo }}</h2>
 
-                        {{-- Cada persona en su ficha, no como una regla de 1px. Con
-                             su retrato, que mandó la dirección de la revista en dos
-                             documentos de Word; quien no lo tenga sigue con el
-                             monograma de sus iniciales, igual que en las fichas de
-                             docentes. --}}
-                        <div class="stagger-children mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {{-- Plain bordered rows, like an OJS editorial board. Portrait
+                             sent by the journal management; members without one keep
+                             a monogram of their initials. --}}
+                        <div class="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach ($integrantes as $item)
                                 @php
                                     $iniciales = collect(preg_split('/\s+/', trim((string) $item->nombre)))
@@ -77,7 +54,7 @@
                                     $retrato = $item->foto_url;
                                     $bandera = $item->bandera_url;
                                 @endphp
-                                <article class="reveal tarjeta flex gap-4 p-6">
+                                <article class="flex gap-4 border-b border-stone-200 py-5">
                                     @if ($retrato)
                                         {{-- Decorativa: el nombre va escrito al lado,
                                              así que un alt con el nombre lo diría dos
@@ -94,8 +71,8 @@
                                              width="48" height="48"
                                              class="h-12 w-12 shrink-0 rounded-full object-cover">
                                     @else
-                                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-granate-50 text-sm font-semibold"
-                                              style="color: var(--acento)" aria-hidden="true">{{ $iniciales }}</span>
+                                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-stone-100 text-sm font-semibold text-navy-900"
+                                              aria-hidden="true">{{ $iniciales }}</span>
                                     @endif
                                     <div class="min-w-0">
                                         <h3 class="font-semibold leading-snug text-navy-900">{{ trim($item->grado.' '.$item->nombre) }}</h3>
@@ -106,7 +83,7 @@
                                             {{-- La bandera es decorativa y el país va
                                                  escrito al lado: así el dato se lee
                                                  igual sin imágenes y sin color. --}}
-                                            <p class="mt-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-stone-500">
+                                            <p class="mt-2 flex items-center gap-2 text-xs text-stone-500">
                                                 @if ($bandera)
                                                     <img src="{{ $bandera }}" alt="" aria-hidden="true" decoding="async"
                                                          width="16" height="16" class="h-4 w-4 shrink-0 rounded-full">
@@ -115,7 +92,7 @@
                                             </p>
                                         @endif
                                         @if ($item->email)
-                                            <a class="link-arrow mt-3 inline-flex text-sm font-semibold" style="color: var(--acento)"
+                                            <a class="enlace-acento mt-3 inline-flex text-sm"
                                                href="mailto:{{ $item->email }}">Correo institucional</a>
                                         @endif
                                     </div>
@@ -126,8 +103,8 @@
                 @endif
             @endforeach
         </div>
+      </div>
     </section>
 @endif
 
-@include('revista.partials.continuar')
 @endsection

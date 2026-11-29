@@ -67,6 +67,13 @@ class Revista extends Model implements HasMedia
      */
     public const FONDO_CABECERA_PUBLIC_PATH = 'img/revista/fondo-cabecera.jpg';
 
+    /**
+     * Masthead banner shown on top of every journal page. Its text (logo,
+     * accreditation, peer review, frequency) is drawn into the image, so the
+     * header repeats it as alt text.
+     */
+    public const BANNER_PUBLIC_PATH = 'img/revista/banner-derecho-y-cultura.jpg';
+
     protected $fillable = [
         'nombre', 'nombre_corto', 'presentacion', 'enfoque_alcance', 'unidad_responsable',
         'resolucion_numero', 'resolucion_fecha', 'resolucion_resumen',
