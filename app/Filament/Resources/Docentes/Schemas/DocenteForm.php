@@ -5,8 +5,10 @@ namespace App\Filament\Resources\Docentes\Schemas;
 use App\Filament\Forms\EditorialStatusSelect;
 use App\Filament\Forms\UrlDeRespaldo;
 use App\Rules\SafeUrl;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -49,8 +51,18 @@ class DocenteForm
                         TextInput::make('dedicacion')
                             ->label('Dedicación')
                             ->placeholder('Tiempo completo'),
+                        TextInput::make('condicion')
+                            ->label('Condición')
+                            ->placeholder('Nombrado'),
+                        DatePicker::make('fecha_ingreso')
+                            ->label('Docente desde'),
                         TextInput::make('area')
                             ->label('Área / especialidad'),
+                        TagsInput::make('grados_academicos')
+                            ->label('Grados académicos')
+                            ->placeholder('Maestría en Derecho, mención en Ciencias Penales')
+                            ->helperText('Uno por línea: escribe el grado y pulsa Enter.')
+                            ->columnSpanFull(),
                         Textarea::make('resena')
                             ->label('Reseña académica')
                             ->rows(7)

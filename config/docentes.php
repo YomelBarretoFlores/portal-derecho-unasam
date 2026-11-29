@@ -21,5 +21,10 @@ return [
         'lola-aurora-solorzano-vidal' => 'img/docentes/lola-aurora-solorzano-vidal.webp',
         'raul-alfredo-rosario-roldan' => 'img/docentes/raul-alfredo-rosario-roldan.webp',
         'jose-antonio-becerra-ruiz' => 'img/docentes/jose-antonio-becerra-ruiz.webp',
+        // From the UNASAM faculty page (unasam.edu.pe/facultad/docentes).
+        'ursula-rosalia-aniceto-norabuena' => 'img/docentes/ursula-rosalia-aniceto-norabuena.webp',
+        'armando-coral-rodriguez' => 'img/docentes/armando-coral-rodriguez.webp',
+        'urpy-gail-del-carmen-espinoza-silva' => 'img/docentes/urpy-gail-del-carmen-espinoza-silva.webp',
+        'felix-claudio-julca-guerrero' => 'img/docentes/felix-claudio-julca-guerrero.webp',
     ],
 ];

@@ -18,15 +18,13 @@
 @endphp
 
 <article class="tarjeta group flex h-full flex-col overflow-hidden">
-    {{-- Foto / fallback iniciales --}}
+    {{-- Portrait, or the generic avatar --}}
     <div class="aspect-[4/5] overflow-hidden bg-stone-50 p-2 [.piel-suave_&]:p-3">
         @if ($foto)
             <img src="{{ $foto }}" alt="Retrato de {{ $docente->name }}" loading="lazy" decoding="async"
                  class="h-full w-full object-contain object-top grayscale-[12%] transition duration-500 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 [.piel-suave_&]:rounded-[1.25rem]">
         @else
-            <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy-800 to-navy-950 [.piel-suave_&]:rounded-[1.25rem]">
-                <span class="text-4xl font-semibold tracking-tight text-white/90">{{ $docente->iniciales }}</span>
-            </div>
+            <x-avatar-docente :nombre="$docente->name" class="[.piel-suave_&]:rounded-[1.25rem]" />
         @endif
     </div>
 

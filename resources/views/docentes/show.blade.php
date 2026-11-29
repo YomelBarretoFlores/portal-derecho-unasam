@@ -46,7 +46,7 @@
                     @if ($fotoPublica)
                         <img src="{{ $fotoPublica }}" alt="Retrato de {{ $docente->name }}" class="h-full w-full object-contain object-top" decoding="async">
                     @else
-                        <div class="flex h-full items-center justify-center text-5xl font-semibold text-white/90">{{ $docente->iniciales }}</div>
+                        <x-avatar-docente :nombre="$docente->name" />
                     @endif
                 </div>
 
@@ -80,6 +80,8 @@
                     @foreach ([
                         'Categoría' => $docente->categoria,
                         'Dedicación' => $docente->dedicacion,
+                        'Condición' => $docente->condicion,
+                        'Docente desde' => $docente->fecha_ingreso?->translatedFormat('d \\d\\e F \\d\\e Y'),
                         'Grado académico' => $docente->grado,
                         'Área de especialidad' => $docente->area,
                     ] as $label => $value)
@@ -91,6 +93,17 @@
                         @endif
                     @endforeach
                 </dl>
+
+                @if (filled($docente->grados_academicos))
+                    <section class="mt-12">
+                        <h2 class="text-3xl text-navy-900">Grados académicos</h2>
+                        <ul class="mt-5 list-disc space-y-2 pl-6 text-lg leading-8 text-stone-600">
+                            @foreach ($docente->grados_academicos as $gradoAcademico)
+                                <li>{{ $gradoAcademico }}</li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
 
                 <section class="mt-12">
                     <h2 class="text-3xl text-navy-900">Reseña académica</h2>

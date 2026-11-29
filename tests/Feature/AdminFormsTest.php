@@ -260,9 +260,11 @@ class AdminFormsTest extends TestCase
             'estado_editorial' => 'draft',
         ]);
         Docente::query()->create([
-            'name' => 'Ursula Rosalia Aniceto Norabuena',
-            'slug' => 'ursula-rosalia-aniceto-norabuena',
-            'grado' => 'Magíster en Derecho',
+            // A teacher without a portrait (Úrsula Aniceto got hers from the
+            // UNASAM faculty page), so the table falls back to initials.
+            'name' => 'Teodorico Claudio Cristobal Tamara',
+            'slug' => 'teodorico-claudio-cristobal-tamara',
+            'grado' => 'Doctorado en Derecho y Ciencias Políticas',
             'categoria' => 'Docente auxiliar',
             'dedicacion' => 'Tiempo completo',
             'resena' => 'Reseña académica documentada.',
@@ -271,7 +273,7 @@ class AdminFormsTest extends TestCase
 
         Livewire::test(ListDocentes::class)
             ->assertSee('img/docentes/fabel-bernabe-robles-espinoza.webp', escape: false)
-            ->assertSee('UN');
+            ->assertSee('TT');
     }
 
     public function test_magazine_forms_create_and_edit_the_complete_relationship_chain(): void

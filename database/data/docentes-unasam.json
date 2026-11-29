@@ -1,0 +1,527 @@
+[
+  {
+    "nombre_fuente": "ANICETO NORABUENA URSULA ROSALIA",
+    "nombre": "Ursula Rosalia Aniceto Norabuena",
+    "slug": "ursula-rosalia-aniceto-norabuena",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1tDQFAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2018-10-01",
+    "grado": "Doctorado en Derecho, mención en Derecho Civil y Comercial",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Comercial",
+      "Doctorado en Derecho, mención en Derecho Civil y Comercial"
+    ],
+    "email": "uaniceton@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "BECERRA RUIZ JOSE ANTONIO",
+    "nombre": "Jose Antonio Becerra Ruiz",
+    "slug": "jose-antonio-becerra-ruiz",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjYDAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Principal",
+    "dedicacion": "Dedicación exclusiva",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "1993-12-01",
+    "grado": "Posdoctorado en Derecho",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Comercial",
+      "Posdoctorado en Derecho"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "BULEJE AYALA LUCIA",
+    "nombre": "Lucia Buleje Ayala",
+    "slug": "lucia-buleje-ayala",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1tDQDAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo parcial",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2013-04-15",
+    "grado": "Doctorado en Derecho, mención en Derecho y Ciencias Políticas",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Comercial",
+      "Doctorado en Derecho, mención en Derecho y Ciencias Políticas"
+    ],
+    "email": "lbulejea@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "CASTRO MENACHO KATHERINE MÓNICA",
+    "nombre": "Katherine Mónica Castro Menacho",
+    "slug": "katherine-monica-castro-menacho",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1tDQHAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2021-07-14",
+    "grado": "Doctorado en Derecho, mención en Derecho y Ciencias Políticas",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Comercial",
+      "Doctorado en Derecho, mención en Derecho y Ciencias Políticas"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "CORAL ALEGRE ARMANDO",
+    "nombre": "Armando Coral Alegre",
+    "slug": "armando-coral-alegre",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1tLQAAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Dedicación exclusiva",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "1994-05-01",
+    "grado": "Doctorado en Derecho",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Comercial",
+      "Doctorado en Derecho"
+    ],
+    "email": "acorala@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "CORAL RODRIGUEZ ARMANDO",
+    "nombre": "Armando Coral Rodriguez",
+    "slug": "armando-coral-rodriguez",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1tLQEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Asociado",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2010-06-22",
+    "grado": "Maestría en Derecho, mención en Ciencias Penales",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales",
+      "Maestría en Derecho, mención en Derecho Constitucional y Derechos Humanos"
+    ],
+    "email": "acoralr@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "CRISTOBAL TAMARA TEODORICO CLAUDIO",
+    "nombre": "Teodorico Claudio Cristobal Tamara",
+    "slug": "teodorico-claudio-cristobal-tamara",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjAAAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2023-02-06",
+    "grado": "Doctorado en Derecho y Ciencias Políticas, mención en Derecho",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales",
+      "Doctorado en Derecho y Ciencias Políticas, mención en Derecho"
+    ],
+    "email": "tcristobalt@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "ESPINOZA SILVA URPY GAIL DEL CARMEN",
+    "nombre": "Urpy Gail del Carmen Espinoza Silva",
+    "slug": "urpy-gail-del-carmen-espinoza-silva",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjAEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2022-07-07",
+    "grado": "Maestría en Derecho, mención en Derecho Civil y Procesal Civil",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Procesal Civil"
+    ],
+    "email": "uespinozas@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "ESPINOZA VALVERDE ELEAZAR MANUEL",
+    "nombre": "Eleazar Manuel Espinoza Valverde",
+    "slug": "eleazar-manuel-espinoza-valverde",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjACAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Asociado",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "1997-04-01",
+    "grado": "Maestría en Derecho, mención en Ciencias Penales",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "GAMARRA BENITES PATRICIA AMALIA",
+    "nombre": "Patricia Amalia Gamarra Benites",
+    "slug": "patricia-amalia-gamarra-benites",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MrYAAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo parcial",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "1995-12-01",
+    "grado": "Doctorado en Derecho",
+    "grados": [
+      "Maestría en Derecho Civil y Comercial",
+      "Doctorado en Derecho"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "GONZALES LUNA GINA HAYDEE",
+    "nombre": "Gina Haydee Gonzales Luna",
+    "slug": "gina-haydee-gonzales-luna",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjAGAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2025-03-29",
+    "grado": "Doctorado en Derecho",
+    "grados": [
+      "Maestría en Derecho Civil y Comercial",
+      "Maestría en Derecho Penal",
+      "Doctorado en Derecho"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "GUZMAN GUERRERO CARLOS JOEL",
+    "nombre": "Carlos Joel Guzman Guerrero",
+    "slug": "carlos-joel-guzman-guerrero",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjABAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2023-07-26",
+    "grado": "Maestría en Derecho, mención en Derecho Procesal y Administración de Justicia",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Procesal y Administración de Justicia"
+    ],
+    "email": "jguzmang@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "HENOSTROZA SUAREZ JESUS EDMUNDO",
+    "nombre": "Jesus Edmundo Henostroza Suarez",
+    "slug": "jesus-edmundo-henostroza-suarez",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MrYEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2003-10-01",
+    "grado": "Estudios de doctorado, mención en Derecho",
+    "grados": [
+      "Estudios de maestría, mención en Derecho Civil y Comercial",
+      "Estudios de doctorado, mención en Derecho"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "JULCA GUERRERO FELIX CLAUDIO",
+    "nombre": "Felix Claudio Julca Guerrero",
+    "slug": "felix-claudio-julca-guerrero",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjAFAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Principal",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2004-04-21",
+    "grado": "Doctorado en Derecho",
+    "grados": [
+      "Maestría en Educación Intercultural Bilingüe, mención en Formador de Formadores",
+      "Master of Arts, mención en Letras",
+      "Doctor of Philosophy (PhD), mención en Linguistics",
+      "Doctorado en Derecho"
+    ],
+    "email": "fjulca@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "MELGAREJO BARRETO PEPE ZENOBIO",
+    "nombre": "Pepe Zenobio Melgarejo Barreto",
+    "slug": "pepe-zenobio-melgarejo-barreto",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjEEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2006-03-13",
+    "grado": "Maestría en Derecho, mención en Ciencias Penales",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "NEIRE ROBLES YUL ALEXANDER",
+    "nombre": "Yul Alexander Neire Robles",
+    "slug": "yul-alexander-neire-robles",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjADAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2022-01-01",
+    "grado": "Maestría en Derecho, mención en Civil y Comercial",
+    "grados": [
+      "Maestría en Derecho, mención en Civil y Comercial"
+    ],
+    "email": "yneirer@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "OBREGON OBREGON FLORENTINO",
+    "nombre": "Florentino Obregon Obregon",
+    "slug": "florentino-obregon-obregon",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjAHAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "1991-08-01",
+    "grado": "Maestría en Derecho, mención en Ciencias Penales",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales"
+    ],
+    "email": "fobregono@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "ORDEANO VARGAS DEMETRIO MOISES",
+    "nombre": "Demetrio Moises Ordeano Vargas",
+    "slug": "demetrio-moises-ordeano-vargas",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MrAEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Asociado",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2008-12-08",
+    "grado": "Maestría en Derecho, mención en Ciencias Penales",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "PALA GARCIA JULIO CESAR",
+    "nombre": "Julio Cesar Pala Garcia",
+    "slug": "julio-cesar-pala-garcia",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjEBAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Asociado",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2004-09-01",
+    "grado": "Maestría en Derecho Civil y Comercial",
+    "grados": [
+      "Maestría en Derecho Civil y Comercial"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "REYES NORABUENA FIDEL MISAEL",
+    "nombre": "Fidel Misael Reyes Norabuena",
+    "slug": "fidel-misael-reyes-norabuena",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjQAAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2018-10-01",
+    "grado": "Maestría en Derecho, mención en Ciencias Penales",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "RIMAC MENDEZ PEDRO",
+    "nombre": "Pedro Rimac Mendez",
+    "slug": "pedro-rimac-mendez",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjQEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2019-04-15",
+    "grado": "Doctorado en Derecho, mención en Derecho y Ciencias Políticas",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales",
+      "Maestría en Educación, mención en Docencia en Educación Superior",
+      "Doctorado en Derecho, mención en Derecho y Ciencias Políticas"
+    ],
+    "email": "primacm@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "ROBLES BLACIDO ELMER",
+    "nombre": "Elmer Robles Blacido",
+    "slug": "elmer-robles-blacido",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjEFAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Principal",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2007-02-09",
+    "grado": "Doctorado en Derecho",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales",
+      "Doctorado en Derecho"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "ROBLES ESPINOZA FABEL BERNABE",
+    "nombre": "Fabel Bernabe Robles Espinoza",
+    "slug": "fabel-bernabe-robles-espinoza",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjEHAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2007-05-20",
+    "grado": "Doctorado en Derecho, mención en Derecho y Ciencias Políticas",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales",
+      "Maestría en Derecho, mención en Derecho Constitucional",
+      "Maestría en Educación, mención en Docencia Superior",
+      "Doctorado en Derecho, mención en Derecho y Ciencias Políticas"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "ROBLES TREJO LUIS WILFREDO",
+    "nombre": "Luis Wilfredo Robles Trejo",
+    "slug": "luis-wilfredo-robles-trejo",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MrEEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Principal",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2005-06-17",
+    "grado": "Doctorado en Educación, mención en Ciencias de la Educación",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Constitucional",
+      "Doctorado en Educación, mención en Ciencias de la Educación"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "ROSALES LEON SERAPIO PETERSON",
+    "nombre": "Serapio Peterson Rosales Leon",
+    "slug": "serapio-peterson-rosales-leon",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjQCAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2013-07-31",
+    "grado": "Maestría en Derecho, mención en Derecho Civil y Comercial",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Comercial",
+      "Maestría en Derecho, mención en Derecho Civil y Procesal Civil"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "ROSARIO ROLDAN RAUL ALFREDO",
+    "nombre": "Raul Alfredo Rosario Roldan",
+    "slug": "raul-alfredo-rosario-roldan",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjUEAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2023-09-11",
+    "grado": "Maestría en Derecho, mención en Ciencias Penales",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "SANCHEZ ESPINOZA RICARDO ROBINSON",
+    "nombre": "Ricardo Robinson Sanchez Espinoza",
+    "slug": "ricardo-robinson-sanchez-espinoza",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjUBAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2012-09-07",
+    "grado": "Doctorado en Derecho, mención en Derecho y Ciencias Políticas",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales",
+      "Maestría en Ciencias de la Educación, mención en Historia",
+      "Doctorado en Derecho, mención en Derecho y Ciencias Políticas",
+      "Doctorado en Educación, mención en Ciencias de la Educación"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "SANDOVAL CASTROMONTE YENIFER LISSEN",
+    "nombre": "Yenifer Lissen Sandoval Castromonte",
+    "slug": "yenifer-lissen-sandoval-castromonte",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjUDAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2024-04-08",
+    "grado": "Doctorado en Derecho",
+    "grados": [
+      "Maestría en Gerencia Pública",
+      "Doctorado en Derecho"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "SEGURA CORDOVA MARIA DEL CARMEN",
+    "nombre": "Maria del Carmen Segura Cordova",
+    "slug": "maria-del-carmen-segura-cordova",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjQGAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Nombrado",
+    "fecha_ingreso": "2022-07-07",
+    "grado": "Doctorado en Derecho y Ciencias Políticas",
+    "grados": [
+      "Maestría en Derecho, mención en Ciencias Penales",
+      "Doctorado en Derecho y Ciencias Políticas"
+    ],
+    "email": "msegurac@unasam.edu.pe"
+  },
+  {
+    "nombre_fuente": "SOLÓRZANO HUAMAN DANTE ALEGUERE",
+    "nombre": "Dante Aleguere Solórzano Huaman",
+    "slug": "dante-aleguere-solorzano-huaman",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjUHAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Auxiliar",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2021-07-06",
+    "grado": "Doctorado en Derecho y Ciencias Políticas",
+    "grados": [
+      "Maestría en Gestión Pública",
+      "Doctorado en Derecho y Ciencias Políticas"
+    ],
+    "email": null
+  },
+  {
+    "nombre_fuente": "VERA GUTIERREZ FANY SOLEDAD",
+    "nombre": "Fany Soledad Vera Gutierrez",
+    "slug": "fany-soledad-vera-gutierrez",
+    "fuente_url": "https://www.unasam.edu.pe/facultad/docente/y0zJyMzKT8lPTs0rSdU1MjQBAA==",
+    "area": "Derecho y Ciencias Políticas",
+    "categoria": "Principal",
+    "dedicacion": "Tiempo completo",
+    "condicion": "Contratado a plazo determinado",
+    "fecha_ingreso": "2007-08-21",
+    "grado": "Doctorado en Derecho",
+    "grados": [
+      "Maestría en Derecho, mención en Derecho Civil y Comercial",
+      "Doctorado en Derecho"
+    ],
+    "email": "fverag@unasam.edu.pe"
+  }
+]

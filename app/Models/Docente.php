@@ -29,6 +29,9 @@ class Docente extends Model implements HasMedia
         'grado',
         'categoria',
         'dedicacion',
+        'condicion',
+        'fecha_ingreso',
+        'grados_academicos',
         'resena',
         'email_institucional',
         'orcid',
@@ -49,6 +52,8 @@ class Docente extends Model implements HasMedia
         'orden' => 'integer',
         'activo' => 'boolean',
         'publicaciones' => 'array',
+        'grados_academicos' => 'array',
+        'fecha_ingreso' => 'date',
     ];
 
     public function scopeActivos(Builder $query): Builder
