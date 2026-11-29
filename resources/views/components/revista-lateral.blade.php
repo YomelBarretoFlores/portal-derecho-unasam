@@ -35,7 +35,7 @@
     $formatos = $ficha
         ? \App\Models\RevistaDocumento::query()->publicos()
             ->where('revista_id', $ficha->id)->where('categoria', 'formato')
-            ->orderBy('orden')->take(3)->get()
+            ->with('media')->orderBy('orden')->take(3)->get()
         : collect();
 
     $convocatoria = $ficha

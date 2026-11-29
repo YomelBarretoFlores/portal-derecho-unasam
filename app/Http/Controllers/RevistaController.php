@@ -52,20 +52,11 @@ class RevistaController extends Controller
         $ficha = $this->ficha($revista);
         $numero = RevistaNumero::query()->publicados()->where('revista_id', $ficha->id)->where('es_actual', true)->with(['media', 'articulos'])->first();
 
-        // La columna de la derecha de «Actual»: presentación, formatos y
-        // convocatoria. Todo sale del panel —la presentación de la ficha de la
-        // revista, los formatos del recurso Documentos y la convocatoria del
-        // recurso Avisos—, así que se administra desde donde ya se administraba
-        // y no hay un solo texto escrito en la plantilla.
+        // The sidebar (presentation, formats, call for papers) loads its own
+        // data in x-revista-lateral; querying it here too ran it twice.
         return view('revista.actual', [
             'revista' => $ficha,
             'numero' => $numero,
-            'formatos' => RevistaDocumento::query()->publicos()
-                ->where('revista_id', $ficha->id)->where('categoria', 'formato')
-                ->orderBy('orden')->take(3)->get(),
-            'convocatoria' => RevistaAviso::query()->publicados()
-                ->where('revista_id', $ficha->id)
-                ->latest('fecha_publicacion')->first(),
         ]);
     }
 
@@ -158,6 +149,8 @@ class RevistaController extends Controller
     public function comiteEditorial(RevistaService $revista): View
     {
         $ficha = $this->ficha($revista);
+        // Every portrait in one query instead of one per member.
+        $ficha->miembros->load('media');
         $groups = ['director_fundador', 'editores', 'comite_editorial', 'correctores_estilo', 'asistentes_editoriales'];
 
         return view('revista.comite', ['revista' => $ficha, 'title' => 'Comité editorial', 'grupos' => $ficha->miembros->whereIn('grupo', $groups)->groupBy('grupo')]);
@@ -166,6 +159,7 @@ class RevistaController extends Controller
     public function comiteCientifico(RevistaService $revista): View
     {
         $ficha = $this->ficha($revista);
+        $ficha->miembros->load('media');
 
         return view('revista.comite', ['revista' => $ficha, 'title' => 'Comité científico', 'grupos' => $ficha->miembros->whereIn('grupo', ['consejo_cientifico', 'consejo_revisores'])->groupBy('grupo')]);
     }
@@ -181,7 +175,7 @@ class RevistaController extends Controller
     public function formatos(RevistaService $revista): View
     {
         $ficha = $this->ficha($revista);
-        $documentos = RevistaDocumento::query()->publicos()->where('revista_id', $ficha->id)->where('categoria', 'formato')->orderBy('orden')->get();
+        $documentos = RevistaDocumento::query()->publicos()->where('revista_id', $ficha->id)->where('categoria', 'formato')->with('media')->orderBy('orden')->get();
 
         return view('revista.formatos', compact('ficha', 'documentos'));
     }
