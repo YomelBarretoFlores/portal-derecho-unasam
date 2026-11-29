@@ -128,6 +128,24 @@ class ElBannerDeLaRevistaTest extends TestCase
         $this->assertStringNotContainsString('border-transparent text-stone-600', $html);
     }
 
+    public function test_the_mobile_menu_and_dropdowns_use_the_bar_colours_not_granate(): void
+    {
+        // Desktop buttons are navy with the current section in gold; the
+        // phone menu and the dropdown panels inherited the journal's granate
+        // accent instead. The bar now sets its own accent.
+        $this->revista();
+
+        $html = $this->get('/revista/normas-para-autores')->assertOk()->getContent();
+        $barra = substr($html, strpos($html, '<nav class="barra-secciones'));
+        $barra = substr($barra, 0, strpos($barra, '</nav>'));
+
+        $this->assertStringNotContainsString('granate', $barra);
+
+        $css = file_get_contents(resource_path('css/app.css'));
+        $this->assertMatchesRegularExpression('/\.barra-secciones\s*\{[^}]*--acento:\s*var\(--color-navy-950\)/', $css);
+        $this->assertMatchesRegularExpression('/\.barra-secciones \.opcion-movil\.esta-activo[^{]*\{[^}]*--color-gold-300/', $css);
+    }
+
     /** @return array<string, array{string}> */
     public static function paginasDeLaRevista(): array
     {

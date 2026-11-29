@@ -936,6 +936,24 @@
         position: sticky;
         top: var(--alto-barra, 4rem);
         z-index: 40;
+        /* The bar keeps the desktop button colours everywhere (phone menu and
+           dropdown panels too): navy, with the current section in gold. It
+           would otherwise inherit the journal's granate accent. */
+        --acento: var(--color-navy-950);
+        --acento-fuerte: var(--color-navy-800);
+        --acento-suave: var(--color-navy-700);
+        --acento-tenue: var(--color-navy-50);
+    }
+    .barra-secciones .enlace-movil,
+    .barra-secciones .opcion-movil,
+    .barra-secciones .opcion-menu {
+        border-radius: 0.5rem;
+    }
+    .barra-secciones .enlace-movil.esta-activo,
+    .barra-secciones .opcion-movil.esta-activo,
+    .barra-secciones .opcion-menu.esta-activo {
+        background-color: var(--color-gold-300);
+        color: var(--color-navy-950);
     }
     @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
         @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {

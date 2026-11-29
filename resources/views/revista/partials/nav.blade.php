@@ -106,7 +106,7 @@
          @keydown.escape.stop="abierto = false; $refs.disparador.focus()">
         <button x-ref="disparador" type="button" @click="abierto = ! abierto"
                 :aria-expanded="abierto" aria-controls="revista-secciones"
-                class="flex w-full items-center justify-between gap-3 px-6 py-3 text-left text-sm font-medium text-granate-800">
+                class="flex w-full items-center justify-between gap-3 px-6 py-3 text-left text-sm font-medium text-navy-950">
             <span class="min-w-0">
                 <span class="eyebrow block text-stone-600">Secciones de la revista</span>
                 <span class="block truncate">{{ $seccionActual }}</span>
