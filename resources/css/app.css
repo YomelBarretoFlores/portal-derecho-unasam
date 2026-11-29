@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+/* Pagination uses the site's own view (resources/views/vendor/pagination),
+   which Tailwind already scans: the Docker asset stage has no vendor/. */
 @source '../../storage/framework/views/*.php';
 
 /* ============================================================================
