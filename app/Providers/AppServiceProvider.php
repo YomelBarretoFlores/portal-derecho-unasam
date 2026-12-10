@@ -220,9 +220,9 @@ class AppServiceProvider extends ServiceProvider
     private function ajustesGlobales(): array
     {
         $defaults = [
-            'seo_title' => 'Derecho y Ciencias Políticas — UNASAM',
-            'seo_description' => 'Programa de Estudios de Derecho y Ciencias Políticas de la Universidad Nacional Santiago Antúnez de Mayolo — Huaraz, Áncash, Perú.',
-            'footer_marca' => 'Derecho y Ciencias Políticas',
+            'seo_title' => 'Derecho y Ciencia Política — UNASAM',
+            'seo_description' => 'Programa de Estudios de Derecho y Ciencia Política de la Universidad Nacional Santiago Antúnez de Mayolo — Huaraz, Áncash, Perú.',
+            'footer_marca' => 'Derecho y Ciencia Política',
             'footer_descripcion' => 'Programa de Estudios de la Universidad Nacional Santiago Antúnez de Mayolo.',
             'contacto_direccion' => 'Ciudad Universitaria, Huaraz, Áncash',
             'contacto_telefono' => '(043) 640-020',

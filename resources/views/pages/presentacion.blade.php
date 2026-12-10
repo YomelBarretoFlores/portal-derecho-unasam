@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
 @section('title', 'Presentación — Derecho UNASAM')
-@section('description', 'Conoce el Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM, en Huaraz, Áncash.')
+@section('description', 'Conoce el Programa de Estudios de Derecho y Ciencia Política de la UNASAM, en Huaraz, Áncash.')
 
 @section('content')
     <x-page-hero
         title="Presentación"
-        subtitle="Conoce el Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM." />
+        subtitle="Conoce el Programa de Estudios de Derecho y Ciencia Política de la UNASAM." />
 
     <section class="relative mx-auto max-w-7xl overflow-hidden px-6 py-20">
         <div class="aurora -top-24 left-[-8rem] h-[30rem] w-[30rem] aurora-oro" aria-hidden="true"></div>
@@ -14,7 +14,7 @@
             {{-- Texto --}}
             <div class="reveal max-w-2xl">
                 <p class="chip">El programa</p>
-                <h2 class="mt-4 text-3xl md:text-4xl">{{ $titulo ?: 'Bienvenido al Programa de Estudio de Derecho y Ciencias Políticas' }}</h2>
+                <h2 class="mt-4 text-3xl md:text-4xl">{{ $titulo ?: 'Bienvenido al Programa de Estudio de Derecho y Ciencia Política' }}</h2>
                 <span class="mt-5 block w-20" aria-hidden="true"><span class="subrayado-vivo"></span></span>
                 <div class="mt-6 space-y-4 font-sans text-[17px] leading-relaxed text-stone-600">
                     @if (filled($cuerpo))
@@ -24,7 +24,7 @@
                     @else
                         <p>Esta carrera forma al profesional liberal competente y capaz de aportar a la sociedad los componentes sociales de justicia, equidad, estado de derecho y paz social, apelando a su actuación como científico social que utiliza tecnología actualizada y humanísticamente pertinente.</p>
                         <p>El abogado forjado en la UNASAM se caracteriza por sus rasgos conductuales coherentes con su formación académica y doctrinaria en función de la calidad de vida justa de todos los ciudadanos.</p>
-                        <p>La Facultad de Derecho y Ciencias Políticas ha cumplido sus «Bodas de Perla» precisamente el año 2016, son 30 años de vida institucional que ha significado evaluar muchos logros en nuestro desarrollo social y físico, habiendo mantenido un estándar de crecimiento en su población estudiantil, dada la gran demanda que existe por la carrera de abogacía en nuestro medio.</p>
+                        <p>La Facultad de Derecho y Ciencia Política ha cumplido sus «Bodas de Perla» precisamente el año 2016, son 30 años de vida institucional que ha significado evaluar muchos logros en nuestro desarrollo social y físico, habiendo mantenido un estándar de crecimiento en su población estudiantil, dada la gran demanda que existe por la carrera de abogacía en nuestro medio.</p>
                     @endif
                 </div>
             </div>

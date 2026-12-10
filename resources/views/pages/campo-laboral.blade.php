@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Campo Laboral — Derecho UNASAM')
-@section('description', 'Campo laboral del abogado UNASAM: las áreas profesionales donde se desempeñan los egresados del Programa de Derecho y Ciencias Políticas.')
+@section('description', 'Campo laboral del abogado UNASAM: las áreas profesionales donde se desempeñan los egresados del Programa de Derecho y Ciencia Política.')
 
 @section('content')
     <x-page-hero title="Campo Laboral"

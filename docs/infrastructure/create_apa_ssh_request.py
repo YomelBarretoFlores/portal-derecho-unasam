@@ -233,12 +233,12 @@ def add_title_page(doc):
     title.paragraph_format.space_after = Pt(0)
     set_run(
         title.add_run(
-            "Informe técnico para la solicitud de alojamiento institucional del Portal Web de la Facultad de Derecho y Ciencias Políticas"
+            "Informe técnico para la solicitud de alojamiento institucional del Portal Web de la Facultad de Derecho y Ciencia Política"
         ),
         bold=True,
     )
     for text in (
-        "Facultad de Derecho y Ciencias Políticas",
+        "Facultad de Derecho y Ciencia Política",
         "Universidad Nacional Santiago Antúnez de Mayolo",
         "Documento dirigido al Área de Tecnologías de la Información",
         "Responsable técnico: ________________________________",
@@ -256,7 +256,7 @@ def add_summary(doc):
     add_heading(doc, "Resumen", 1)
     add_body(
         doc,
-        "El presente informe define los requerimientos mínimos que la Facultad de Derecho y Ciencias Políticas debe solicitar al Área de Tecnologías de la Información para publicar su portal web en la infraestructura de la Universidad. La modalidad propuesta puede consistir en la asignación de un espacio dentro de un servidor Linux institucional, con acceso mediante Secure Shell (SSH) restringido a la red de la UNASAM o a una red privada virtual (VPN). No es indispensable que la Facultad reciba una máquina virtual exclusiva, siempre que el espacio asignado permita ejecutar la aplicación, conectarse a PostgreSQL, conservar archivos de forma persistente y publicar el servicio bajo un subdominio institucional con HTTPS.",
+        "El presente informe define los requerimientos mínimos que la Facultad de Derecho y Ciencia Política debe solicitar al Área de Tecnologías de la Información para publicar su portal web en la infraestructura de la Universidad. La modalidad propuesta puede consistir en la asignación de un espacio dentro de un servidor Linux institucional, con acceso mediante Secure Shell (SSH) restringido a la red de la UNASAM o a una red privada virtual (VPN). No es indispensable que la Facultad reciba una máquina virtual exclusiva, siempre que el espacio asignado permita ejecutar la aplicación, conectarse a PostgreSQL, conservar archivos de forma persistente y publicar el servicio bajo un subdominio institucional con HTTPS.",
     )
     add_body(
         doc,
@@ -276,7 +276,7 @@ def add_main_content(doc):
     add_heading(doc, "Objeto del requerimiento", 2)
     add_body(
         doc,
-        "El objeto del requerimiento es obtener un espacio de producción dentro de la infraestructura tecnológica de la UNASAM para alojar el Portal Web de la Facultad de Derecho y Ciencias Políticas. La solicitud no debe limitarse a pedir una cuenta SSH, porque dicha cuenta constituye únicamente el medio de acceso. El servicio completo debe comprender ejecución de la aplicación, conectividad con PostgreSQL, almacenamiento de archivos, publicación web, seguridad, copias de respaldo y soporte operativo.",
+        "El objeto del requerimiento es obtener un espacio de producción dentro de la infraestructura tecnológica de la UNASAM para alojar el Portal Web de la Facultad de Derecho y Ciencia Política. La solicitud no debe limitarse a pedir una cuenta SSH, porque dicha cuenta constituye únicamente el medio de acceso. El servicio completo debe comprender ejecución de la aplicación, conectividad con PostgreSQL, almacenamiento de archivos, publicación web, seguridad, copias de respaldo y soporte operativo.",
     )
     add_body(
         doc,
@@ -453,13 +453,13 @@ def add_main_content(doc):
     add_heading(doc, "Texto sugerido para el pedido institucional", 2)
     add_body(
         doc,
-        "Asunto: Solicitud de espacio de alojamiento institucional y servicios técnicos para el Portal Web de la Facultad de Derecho y Ciencias Políticas.",
+        "Asunto: Solicitud de espacio de alojamiento institucional y servicios técnicos para el Portal Web de la Facultad de Derecho y Ciencia Política.",
         indent=False,
         bold_lead="Asunto:",
     )
     add_body(
         doc,
-        "Se solicita al Área de Tecnologías de la Información la asignación de un espacio de producción en un servidor Linux institucional para alojar el Portal Web de la Facultad de Derecho y Ciencias Políticas. El espacio podrá formar parte de un servidor compartido, máquina virtual o plataforma institucional equivalente, siempre que permita ejecutar una aplicación desarrollada con Laravel 13.12.0, Filament 5.6.6 y PHP 8.4.1 o superior compatible.",
+        "Se solicita al Área de Tecnologías de la Información la asignación de un espacio de producción en un servidor Linux institucional para alojar el Portal Web de la Facultad de Derecho y Ciencia Política. El espacio podrá formar parte de un servidor compartido, máquina virtual o plataforma institucional equivalente, siempre que permita ejecutar una aplicación desarrollada con Laravel 13.12.0, Filament 5.6.6 y PHP 8.4.1 o superior compatible.",
     )
     add_body(
         doc,
@@ -484,7 +484,7 @@ def build():
     properties = doc.core_properties
     properties.title = "Informe técnico para la solicitud de alojamiento institucional del Portal Web de Derecho"
     properties.subject = "Acceso SSH, PostgreSQL, almacenamiento persistente y subdominio institucional"
-    properties.author = "Facultad de Derecho y Ciencias Políticas - UNASAM"
+    properties.author = "Facultad de Derecho y Ciencia Política - UNASAM"
     properties.keywords = "UNASAM, SSH, Laravel, PostgreSQL, alojamiento institucional"
     properties.comments = "Documento formal con presentación basada en APA 7"
 

@@ -1,4 +1,4 @@
-# Blueprint de Render — Portal Derecho y Ciencias Políticas UNASAM
+# Blueprint de Render — Portal Derecho y Ciencia Política UNASAM
 # Desplegar con: Render Dashboard → New → Blueprint → apuntar a este repo.
 # Las variables con "sync: false" se rellenan en el panel (son secretas/propias del entorno).
 

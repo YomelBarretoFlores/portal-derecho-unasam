@@ -1,6 +1,6 @@
-# Portal de Derecho y Ciencias Políticas — UNASAM
+# Portal de Derecho y Ciencia Política — UNASAM
 
-Portal institucional y CMS para el Programa de Estudios de Derecho y Ciencias Políticas. Incluye páginas académicas, estadísticas, documentos, comunicados, blog, plana docente y la revista “Derecho y Cultura” organizada por volúmenes y números.
+Portal institucional y CMS para el Programa de Estudios de Derecho y Ciencia Política. Incluye páginas académicas, estadísticas, documentos, comunicados, blog, plana docente y la revista “Derecho y Cultura” organizada por volúmenes y números.
 
 ## Stack
 

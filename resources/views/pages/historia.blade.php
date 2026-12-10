@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Historia — Derecho UNASAM')
-@section('description', 'Casi cuatro décadas formando abogados al servicio de Áncash y el Perú: hitos y trayectoria del Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM.')
+@section('description', 'Casi cuatro décadas formando abogados al servicio de Áncash y el Perú: hitos y trayectoria del Programa de Estudios de Derecho y Ciencia Política de la UNASAM.')
 
 @section('content')
     <x-page-hero title="Historia"

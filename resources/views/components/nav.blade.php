@@ -26,7 +26,7 @@
                 <img src="{{ asset('img/escudo-unasam.png') }}" alt="Escudo UNASAM" width="44" height="54" class="h-10 w-auto">
             </picture>
             <span class="min-w-0 text-sm font-semibold leading-tight text-navy-900">
-                Derecho y Ciencias Políticas
+                Derecho y Ciencia Política
                 <span class="block font-sans text-xs font-normal text-navy-500">UNASAM · Huaraz</span>
             </span>
         </a>

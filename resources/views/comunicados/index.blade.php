@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Comunicados — Derecho UNASAM')
-@section('description', 'Avisos y comunicados oficiales del Programa de Estudios de Derecho y Ciencias Políticas.')
+@section('description', 'Avisos y comunicados oficiales del Programa de Estudios de Derecho y Ciencia Política.')
 
 @section('content')
     <x-page-hero title="Comunicados" subtitle="Avisos y comunicados oficiales del Programa de Estudios." />

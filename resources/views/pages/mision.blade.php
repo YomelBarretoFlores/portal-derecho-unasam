@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Misión y Visión — Derecho UNASAM')
-@section('description', 'Misión y visión del Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM: el propósito que nos guía y el horizonte al que aspiramos.')
+@section('description', 'Misión y visión del Programa de Estudios de Derecho y Ciencia Política de la UNASAM: el propósito que nos guía y el horizonte al que aspiramos.')
 
 @section('content')
     <x-page-hero title="Misión y Visión"

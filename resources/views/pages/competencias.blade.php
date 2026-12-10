@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Competencias — Derecho UNASAM')
-@section('description', 'Competencias generales y específicas que desarrolla el Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM.')
+@section('description', 'Competencias generales y específicas que desarrolla el Programa de Estudios de Derecho y Ciencia Política de la UNASAM.')
 
 @section('content')
     <x-page-hero title="Competencias"

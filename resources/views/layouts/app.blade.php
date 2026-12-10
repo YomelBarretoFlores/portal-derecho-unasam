@@ -33,15 +33,15 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="view-transition" content="same-origin">
-    <title>@yield('title', $ajustes['seo_title'] ?? 'Derecho y Ciencias Políticas — UNASAM')</title>
-    <meta name="description" content="@yield('description', $ajustes['seo_description'] ?? 'Programa de Estudios de Derecho y Ciencias Políticas de la Universidad Nacional Santiago Antúnez de Mayolo — Huaraz, Áncash, Perú.')">
+    <title>@yield('title', $ajustes['seo_title'] ?? 'Derecho y Ciencia Política — UNASAM')</title>
+    <meta name="description" content="@yield('description', $ajustes['seo_description'] ?? 'Programa de Estudios de Derecho y Ciencia Política de la Universidad Nacional Santiago Antúnez de Mayolo — Huaraz, Áncash, Perú.')">
     <meta name="robots" content="{{ ($previewMode ?? false) ? 'noindex, nofollow' : trim($__env->yieldContent('robots', 'index, follow')) }}">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:site_name" content="Derecho y Ciencias Políticas — UNASAM">
+    <meta property="og:site_name" content="Derecho y Ciencia Política — UNASAM">
     <meta property="og:locale" content="es_PE">
-    <meta property="og:title" content="@yield('title', $ajustes['seo_title'] ?? 'Derecho y Ciencias Políticas — UNASAM')">
-    <meta property="og:description" content="@yield('description', $ajustes['seo_description'] ?? 'Programa de Estudios de Derecho y Ciencias Políticas de la Universidad Nacional Santiago Antúnez de Mayolo — Huaraz, Áncash, Perú.')">
+    <meta property="og:title" content="@yield('title', $ajustes['seo_title'] ?? 'Derecho y Ciencia Política — UNASAM')">
+    <meta property="og:description" content="@yield('description', $ajustes['seo_description'] ?? 'Programa de Estudios de Derecho y Ciencia Política de la Universidad Nacional Santiago Antúnez de Mayolo — Huaraz, Áncash, Perú.')">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     {{-- url()->to() convierte una ruta relativa en absoluta usando el dominio
          de la petición. Las redes sociales descartan una og:image relativa, y
@@ -58,7 +58,7 @@
         $orgSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'CollegeOrUniversity',
-            'name' => 'Programa de Estudios de Derecho y Ciencias Políticas — UNASAM',
+            'name' => 'Programa de Estudios de Derecho y Ciencia Política — UNASAM',
             'url' => url('/'),
             'logo' => asset('img/escudo-unasam.png'),
             'parentOrganization' => [

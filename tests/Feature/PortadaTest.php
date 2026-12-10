@@ -46,7 +46,7 @@ class PortadaTest extends TestCase
             'estado_revision' => 'verificado',
             'slug' => Str::slug($nombre),
             'categoria' => 'Principal', 'dedicacion' => 'Tiempo completo',
-            'resena' => 'Docente del Programa de Derecho y Ciencias Políticas.',
+            'resena' => 'Docente del Programa de Derecho y Ciencia Política.',
         ]);
     }
 

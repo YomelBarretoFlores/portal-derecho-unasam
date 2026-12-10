@@ -264,7 +264,7 @@ class AdminFormsTest extends TestCase
             // UNASAM faculty page), so the table falls back to initials.
             'name' => 'Teodorico Claudio Cristobal Tamara',
             'slug' => 'teodorico-claudio-cristobal-tamara',
-            'grado' => 'Doctorado en Derecho y Ciencias Políticas',
+            'grado' => 'Doctorado en Derecho y Ciencia Política',
             'categoria' => 'Docente auxiliar',
             'dedicacion' => 'Tiempo completo',
             'resena' => 'Reseña académica documentada.',

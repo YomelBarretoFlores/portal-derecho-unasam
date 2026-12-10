@@ -1,6 +1,6 @@
 ---
 name: Derecho UNASAM — Sitio Público
-description: Sistema visual editorial-institucional para la Facultad de Derecho y Ciencias Políticas de la UNASAM.
+description: Sistema visual editorial-institucional para la Facultad de Derecho y Ciencia Política de la UNASAM.
 colors:
   navy-900: "#17335c"
   navy-800: "#1d3e6e"

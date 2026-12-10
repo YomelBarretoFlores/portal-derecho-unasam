@@ -271,7 +271,7 @@ def configure_page(doc):
     hp = header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.LEFT
     hp.paragraph_format.space_after = Pt(0)
-    set_run_font(hp.add_run("UNASAM  |  FACULTAD DE DERECHO Y CIENCIAS POLÍTICAS"), size=8.5, bold=True, color=GRAY)
+    set_run_font(hp.add_run("UNASAM  |  FACULTAD DE DERECHO Y CIENCIA POLÍTICA"), size=8.5, bold=True, color=GRAY)
 
     footer = section.footer
     fp = footer.paragraphs[0]
@@ -291,7 +291,7 @@ def add_cover(doc):
 
     add_paragraph(doc, "UNIVERSIDAD NACIONAL SANTIAGO ANTÚNEZ DE MAYOLO",
                   size=10, bold=True, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER, after=3)
-    add_paragraph(doc, "Facultad de Derecho y Ciencias Políticas",
+    add_paragraph(doc, "Facultad de Derecho y Ciencia Política",
                   size=13, bold=True, color=NAVY, align=WD_ALIGN_PARAGRAPH.CENTER, after=26)
     add_paragraph(doc, "INFORME TÉCNICO",
                   size=11, bold=True, color=GOLD, align=WD_ALIGN_PARAGRAPH.CENTER, after=9)
@@ -304,7 +304,7 @@ def add_cover(doc):
 
     table = doc.add_table(rows=4, cols=2)
     metadata = [
-        ("Sistema", "Portal de Derecho y Ciencias Políticas - UNASAM"),
+        ("Sistema", "Portal de Derecho y Ciencia Política - UNASAM"),
         ("Dominio propuesto", "derecho.unasam.edu.pe (sujeto a disponibilidad y aprobación)"),
         ("Versión técnica", "Laravel 13.12.0 / PHP 8.4.1+ / PostgreSQL / Filament 5.6.6"),
         ("Fecha", "12 de agosto de 2026"),
@@ -541,7 +541,7 @@ def add_deployment_plan(doc):
         ["Responsable", "Funciones principales"],
         [
             ("Área de TI de la UNASAM", "Infraestructura, red, DNS, TLS, PostgreSQL, almacenamiento, respaldos, monitoreo, parches y custodia de secretos"),
-            ("Facultad de Derecho y Ciencias Políticas", "Aprobación del dominio, designación de administradores, propiedad y validación del contenido institucional"),
+            ("Facultad de Derecho y Ciencia Política", "Aprobación del dominio, designación de administradores, propiedad y validación del contenido institucional"),
             ("Responsable técnico del portal", "Configuración de la aplicación, migración, despliegue, pruebas, documentación y soporte de la lógica del sistema"),
             ("Editores autorizados", "Carga, revisión, publicación y actualización del contenido desde el panel administrativo"),
         ],
@@ -569,13 +569,13 @@ def add_request_text(doc):
     add_callout(
         doc,
         "Asunto sugerido:",
-        "Solicitud de infraestructura y servicios tecnológicos para el despliegue del Portal Web de la Facultad de Derecho y Ciencias Políticas.",
+        "Solicitud de infraestructura y servicios tecnológicos para el despliegue del Portal Web de la Facultad de Derecho y Ciencia Política.",
         fill=LIGHT_BLUE,
         accent="8CA7C5",
     )
     add_paragraph(
         doc,
-        "Se solicita al área competente la asignación y configuración de una plataforma de producción para el Portal Web de la Facultad de Derecho y Ciencias Políticas, desarrollado con Laravel 13.12.0, Filament 5.6.6, PHP 8.4.1 o superior y PostgreSQL. La plataforma deberá contemplar un entorno Linux o servicio de contenedores equivalente, base de datos PostgreSQL exclusiva y respaldada, almacenamiento persistente para documentos e imágenes, publicación bajo un subdominio institucional (propuesto: derecho.unasam.edu.pe), certificado TLS/SSL, monitoreo, registros y copias de seguridad.",
+        "Se solicita al área competente la asignación y configuración de una plataforma de producción para el Portal Web de la Facultad de Derecho y Ciencia Política, desarrollado con Laravel 13.12.0, Filament 5.6.6, PHP 8.4.1 o superior y PostgreSQL. La plataforma deberá contemplar un entorno Linux o servicio de contenedores equivalente, base de datos PostgreSQL exclusiva y respaldada, almacenamiento persistente para documentos e imágenes, publicación bajo un subdominio institucional (propuesto: derecho.unasam.edu.pe), certificado TLS/SSL, monitoreo, registros y copias de seguridad.",
         italic=True,
     )
     add_paragraph(
@@ -698,7 +698,7 @@ def build():
     props = doc.core_properties
     props.title = "Informe técnico de requerimientos para el despliegue del Portal de Derecho UNASAM"
     props.subject = "Infraestructura, PostgreSQL, almacenamiento, dominio y operación"
-    props.author = "Facultad de Derecho y Ciencias Políticas - UNASAM"
+    props.author = "Facultad de Derecho y Ciencia Política - UNASAM"
     props.keywords = "UNASAM, Laravel, PostgreSQL, infraestructura, despliegue, portal web"
     props.comments = "Documento técnico para solicitud institucional"
 

@@ -3,7 +3,7 @@
 @section('title', 'Personal Docente — Derecho UNASAM')
 
 @section('content')
-    <x-page-hero title="Personal Docente" subtitle="Plana docente publicada por el Programa de Derecho y Ciencias Políticas." />
+    <x-page-hero title="Personal Docente" subtitle="Plana docente publicada por el Programa de Derecho y Ciencia Política." />
     <section class="mx-auto max-w-7xl px-6 py-16">
         {{-- Faculty authorities first, as the UNASAM faculty page does. Only
              on the unfiltered first page, so filtering is not cluttered. --}}

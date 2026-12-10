@@ -106,7 +106,7 @@ class PublicUiTest extends TestCase
             'slug' => $slug,
             'extracto' => 'Información institucional verificada para la comunidad universitaria.',
             'contenido' => '<p>Contenido institucional publicado.</p>',
-            'autor' => 'Facultad de Derecho y Ciencias Políticas',
+            'autor' => 'Facultad de Derecho y Ciencia Política',
             'tiempo_lectura' => '2 min',
             'fecha' => now()->toDateString(),
             'estado_editorial' => EditorialStatus::Published->value,

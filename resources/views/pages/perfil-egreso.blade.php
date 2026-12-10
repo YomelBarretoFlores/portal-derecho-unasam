@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Perfil de Egreso — Derecho UNASAM')
-@section('description', 'Perfil de egreso del Programa de Derecho de la UNASAM: el profesional que forma el Programa de Estudios de Derecho y Ciencias Políticas.')
+@section('description', 'Perfil de egreso del Programa de Derecho de la UNASAM: el profesional que forma el Programa de Estudios de Derecho y Ciencia Política.')
 
 @section('content')
     <x-page-hero title="Perfil de Egreso"
-        subtitle="El profesional que forma el Programa de Estudios de Derecho y Ciencias Políticas." />
+        subtitle="El profesional que forma el Programa de Estudios de Derecho y Ciencia Política." />
 
     <section class="relative mx-auto max-w-4xl overflow-hidden px-6 py-20">
         <div class="aurora -top-16 right-[-8rem] h-[28rem] w-[28rem] aurora-navy" aria-hidden="true"></div>

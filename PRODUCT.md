@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-**Audiencia prioritaria: comunidad académica y externa** — otros juristas, investigadores, docentes de otras casas de estudio, autoridades y prensa que evalúan o referencian al Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM (Huaraz, Áncash, Perú). Llegan buscando legitimidad, producción académica (revista jurídica, blog, estadísticas) y datos institucionales verificables; juzgan a la facultad por cómo se presenta.
+**Audiencia prioritaria: comunidad académica y externa** — otros juristas, investigadores, docentes de otras casas de estudio, autoridades y prensa que evalúan o referencian al Programa de Estudios de Derecho y Ciencia Política de la UNASAM (Huaraz, Áncash, Perú). Llegan buscando legitimidad, producción académica (revista jurídica, blog, estadísticas) y datos institucionales verificables; juzgan a la facultad por cómo se presenta.
 
 **Audiencias secundarias:**
 - **Postulantes / futuros estudiantes**: exploran el programa, el plan de estudios 2023 y cómo ingresar.
@@ -16,7 +16,7 @@ El contexto de uso es mayormente de escritorio y móvil, en consulta puntual (no
 
 ## Product Purpose
 
-Sitio web público institucional de la Facultad/Programa de Derecho y Ciencias Políticas de la UNASAM. Existe para **proyectar prestigio y credibilidad institucional**: que una universidad nacional de provincia se vea seria, establecida y a la altura, y para difundir su producción académica e información oficial (historia, plan de estudios, perfiles, docentes, revista jurídica, blog, comunicados, documentos, estadísticas).
+Sitio web público institucional de la Facultad/Programa de Derecho y Ciencia Política de la UNASAM. Existe para **proyectar prestigio y credibilidad institucional**: que una universidad nacional de provincia se vea seria, establecida y a la altura, y para difundir su producción académica e información oficial (historia, plan de estudios, perfiles, docentes, revista jurídica, blog, comunicados, documentos, estadísticas).
 
 El éxito no es conversión ni tráfico: es que un visitante académico o externo cierre la página con la impresión de "esta es una facultad de Derecho seria y vigente". La imagen pesa más que cualquier métrica de embudo.
 

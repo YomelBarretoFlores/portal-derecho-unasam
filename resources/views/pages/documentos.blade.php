@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Documentos Normativos — Derecho UNASAM')
-@section('description', 'Reglamentos, planes y resoluciones del Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM.')
+@section('description', 'Reglamentos, planes y resoluciones del Programa de Estudios de Derecho y Ciencia Política de la UNASAM.')
 
 @section('content')
     <x-page-hero title="Documentos Normativos" subtitle="Reglamentos, planes y resoluciones del Programa de Estudios." />

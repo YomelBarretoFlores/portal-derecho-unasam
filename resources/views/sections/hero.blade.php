@@ -22,7 +22,7 @@
                  optimizadas, así que el aviso de tamaño está en el propio
                  campo del formulario. --}}
             <img src="{{ $home['home_hero_foto_url'] }}"
-                 alt="Fotografía de la Facultad de Derecho y Ciencias Políticas de la UNASAM"
+                 alt="Fotografía de la Facultad de Derecho y Ciencia Política de la UNASAM"
                  fetchpriority="high" decoding="async"
                  class="h-full w-full object-cover" style="object-position: 50% 42%">
         @else
@@ -43,7 +43,7 @@
                  imagen. La fotografía que suba la facultad desde el panel
                  sigue centrada: ese recorte no se puede adivinar. --}}
             <img src="{{ asset('img/campus-derecho.jpg') }}"
-                 alt="Patio de la Facultad de Derecho y Ciencias Políticas de la UNASAM: los tres niveles del claustro alrededor de la fuente, con la Cordillera Blanca al fondo"
+                 alt="Patio de la Facultad de Derecho y Ciencia Política de la UNASAM: los tres niveles del claustro alrededor de la fuente, con la Cordillera Blanca al fondo"
                  fetchpriority="high" decoding="async"
                  class="zoom-scroll h-full w-full object-cover" style="object-position: 18% 42%">
         </picture>

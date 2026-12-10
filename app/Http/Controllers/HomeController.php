@@ -28,7 +28,7 @@ class HomeController extends Controller
     private function textosInicio(): array
     {
         $defaults = [
-            'home_hero_titulo' => 'Derecho y Ciencias Políticas',
+            'home_hero_titulo' => 'Derecho y Ciencia Política',
             'home_hero_subtitulo' => 'Formación jurídica de excelencia con responsabilidad social, al servicio de Áncash y el país desde 1986.',
             'home_hero_cta1' => 'Conoce el programa',
 
@@ -68,7 +68,7 @@ class HomeController extends Controller
             'home_hero_mascota_alt' => '',
             'home_about_eyebrow' => 'El programa',
             'home_about_titulo' => 'Formando profesionales del derecho desde 1986',
-            'home_about_cuerpo' => "El Programa de Estudios de Derecho y Ciencias Políticas de la UNASAM forma abogados con sólida base jurídica, sentido ético y compromiso con el desarrollo de la región Áncash y del país.\n\nNuestro plan de estudios combina la formación teórica con la práctica profesional, la investigación jurídica y la responsabilidad social, preparando a los estudiantes para los desafíos del ejercicio del derecho en el siglo XXI.",
+            'home_about_cuerpo' => "El Programa de Estudios de Derecho y Ciencia Política de la UNASAM forma abogados con sólida base jurídica, sentido ético y compromiso con el desarrollo de la región Áncash y del país.\n\nNuestro plan de estudios combina la formación teórica con la práctica profesional, la investigación jurídica y la responsabilidad social, preparando a los estudiantes para los desafíos del ejercicio del derecho en el siglo XXI.",
             'home_about_cita' => 'Del esfuerzo de sus hijos, depende el progreso de los pueblos.',
             'home_accesos_eyebrow' => 'Accesos directos',
             'home_accesos_titulo' => 'Explora el programa',

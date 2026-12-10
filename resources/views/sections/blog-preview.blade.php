@@ -38,6 +38,6 @@
     </div>
     @endif
     @else
-        <x-empty-state class="mt-10" title="Publicaciones institucionales" description="Consulta los comunicados oficiales del Programa de Derecho y Ciencias Políticas." action="Consultar comunicados" :href="route('comunicados')" />
+        <x-empty-state class="mt-10" title="Publicaciones institucionales" description="Consulta los comunicados oficiales del Programa de Derecho y Ciencia Política." action="Consultar comunicados" :href="route('comunicados')" />
     @endif
 </section>

@@ -61,7 +61,7 @@ class HeroTest extends TestCase
     {
         $html = $this->get(route('home'))->assertOk()->getContent();
 
-        $this->assertStringContainsString('Derecho y Ciencias Políticas', $html);
+        $this->assertStringContainsString('Derecho y Ciencia Política', $html);
         $this->assertStringContainsString('Conoce el programa', $html);
         $this->assertStringContainsString('al servicio de Áncash y el país desde 1986', $html);
 

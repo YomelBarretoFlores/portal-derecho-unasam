@@ -4,7 +4,7 @@
 
 @section('content')
     <x-page-hero title="Estadísticas"
-        subtitle="Indicadores académicos históricos del Programa de Derecho y Ciencias Políticas." />
+        subtitle="Indicadores académicos históricos del Programa de Derecho y Ciencia Política." />
 
     <section class="mx-auto max-w-7xl px-6 py-16"
              x-data="{ active: @js($tipo), change(key, url) { this.active = key; window.history.replaceState({}, '', url); } }">
