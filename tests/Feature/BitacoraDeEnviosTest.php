@@ -282,6 +282,27 @@ class BitacoraDeEnviosTest extends TestCase
         $this->assertSame('correccion_recibida', $envio->refresh()->estado);
     }
 
+    public function test_author_events_have_no_actor_even_with_an_editor_session_open(): void
+    {
+        Storage::fake('local');
+        config(['submissions.disk' => 'local']);
+
+        // The same browser can hold an editor session (panel) and an author
+        // action (public form). The author's events must not inherit the editor.
+        $this->actingAs($this->editor(), 'web');
+
+        $envio = $this->envio('observado');
+        $recepcion = $this->bitacora()->registrarRecepcion($envio);
+        app(RevistaSubmissionService::class)->addCorrection($envio, UploadedFile::fake()->create('v2.docx'), null);
+        $correccion = $envio->eventos()->where('tipo', 'correccion_recibida')->firstOrFail();
+
+        foreach ([$recepcion, $correccion] as $evento) {
+            $this->assertNull($evento->actor_type, $evento->tipo.' was attributed to the editor in session.');
+            $this->assertNull($evento->actor_id);
+            $this->assertNull($evento->actor_nombre);
+        }
+    }
+
     public function test_the_internal_note_never_leaves_the_model_by_accident(): void
     {
         $envio = $this->envio('revision_pares');

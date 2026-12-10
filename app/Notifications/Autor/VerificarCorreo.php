@@ -5,6 +5,7 @@ namespace App\Notifications\Autor;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\URL;
 
 /**
@@ -27,6 +28,22 @@ use Illuminate\Support\Facades\URL;
 class VerificarCorreo extends VerifyEmail implements ShouldQueue
 {
     use Queueable;
+
+    /**
+     * El texto de serie está en inglés y Lang::get no lo traduce sin un
+     * es.json completo: el autor recibía «Verify Email Address».
+     */
+    public function toMail($notifiable): MailMessage
+    {
+        return (new MailMessage)
+            ->subject('Confirma tu correo en la revista')
+            ->greeting('Hola:')
+            ->line('Para terminar de crear tu cuenta de autor, confirma que esta dirección de correo es tuya.')
+            ->action('Confirmar mi correo', $this->verificationUrl($notifiable))
+            ->line('El enlace caduca en '.(int) config('auth.verification.expire', 60).' minutos.')
+            ->line('Si no has creado una cuenta, puedes ignorar este mensaje.')
+            ->salutation('Equipo editorial');
+    }
 
     protected function verificationUrl($notifiable): string
     {

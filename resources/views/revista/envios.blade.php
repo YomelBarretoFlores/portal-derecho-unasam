@@ -110,7 +110,7 @@
             </div>
         </div>
     @endif
-    @if(session('correction_success'))<div class="aviso aviso-exito mt-10" role="status">La versión corregida fue recibida correctamente.</div>@endif
+    @if(session('correction_success'))<div id="correccion-recibida" class="aviso aviso-exito mt-10 scroll-mt-24" role="status" tabindex="-1">La versión corregida fue recibida correctamente.</div>@endif
 </div>
 <aside aria-label="Información de la revista">
     <x-revista-lateral :revista="$revista" :presentacion="false" />

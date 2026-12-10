@@ -53,6 +53,7 @@ class MisEnviosController extends Controller
             // Solo lo que es para el autor: las notas internas del equipo
             // editorial viven en las mismas filas y no salen de aquí.
             'eventos' => $envio->eventosVisibles()->get(),
+            'versiones' => $envio->versiones()->orderBy('numero')->get(),
             'fase' => RevistaEnvio::fasePublica($envio->estado),
             'admiteCorreccion' => in_array($envio->estado, RevistaEnvio::ESTADOS_ADMITEN_CORRECCION, true),
         ]);
@@ -84,6 +85,25 @@ class MisEnviosController extends Controller
         return Storage::disk(config('submissions.disk'))->download(
             $rutas[$tipo],
             $envio->codigo_seguimiento.'-'.$tipo.'.'.pathinfo($rutas[$tipo], PATHINFO_EXTENSION),
+        );
+    }
+
+    /**
+     * Descarga de una versión corregida propia.
+     *
+     * Misma regla que archivo(): la propiedad se comprueba en la consulta y lo
+     * ajeno o inexistente responde 404. La versión se busca dentro del envío,
+     * nunca por su id global, para que no se pueda pedir la de otro manuscrito.
+     */
+    public function version(string $codigo, int $numero): StreamedResponse
+    {
+        $this->exigeQueEsteAbierto();
+        $envio = $this->suyoOCuatrocientosCuatro($codigo);
+        $version = $envio->versiones()->where('numero', $numero)->firstOrFail();
+
+        return Storage::disk(config('submissions.disk'))->download(
+            $version->archivo_path,
+            $envio->codigo_seguimiento.'-version-'.$version->numero.'.docx',
         );
     }
 
