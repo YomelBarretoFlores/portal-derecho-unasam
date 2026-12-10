@@ -33,7 +33,7 @@ class RevistaContentSeeder extends Seeder
                 'tipos_contribucion' => ['articulo_original', 'articulo_revision', 'ensayo_academico', 'resena'],
                 'sistema_arbitraje' => 'Revisión por pares doble ciego',
                 'norma_citacion' => 'APA 7.ª edición',
-                'contacto_email' => 'revistaDC@unasam.edu.pe',
+                'contacto_email' => 'revistadc@unasam.edu.pe',
                 'estado_editorial' => EditorialStatus::Published->value,
             ]);
         }
@@ -47,7 +47,7 @@ class RevistaContentSeeder extends Seeder
             'contenido_indexacion' => $revista->contenido_indexacion ?: '<p>Derecho y Cultura es una revista científica digital de periodicidad semestral de la Universidad Nacional Santiago Antúnez de Mayolo.</p>',
             'contenido_privacidad' => $revista->contenido_privacidad ?: '<p>Derecho y Cultura protege la información de autores y colaboradores durante la gestión editorial. Los datos que se piden en el formulario de envío y, en su caso, al crear una cuenta de autor —nombre, documento de identidad, correo institucional, teléfono y afiliación— se tratan únicamente para gestionar el proceso editorial del manuscrito y no se ceden a terceros. Esta declaración debe ser revisada y aprobada por la Facultad antes de abrir el registro de autores.</p>',
             'contenido_preservacion' => $revista->contenido_preservacion ?: '<p>Los números publicados de Derecho y Cultura se conservan en formato PDF y permanecen disponibles para consulta y descarga en el archivo editorial del portal.</p>',
-            'introduccion_envios' => $revista->introduccion_envios ?: '<p>Los manuscritos se reciben mediante el formulario público. El equipo editorial verifica la documentación y responde por correo institucional.</p>',
+            'introduccion_envios' => $revista->introduccion_envios ?: '<p>Los manuscritos se reciben a través de este portal. El equipo editorial verifica la documentación y responde por correo institucional.</p>',
             'facebook_url' => $revista->facebook_url ?: 'https://www.facebook.com/profile.php?id=61593094042138',
             'whatsapp_url' => $revista->whatsapp_url ?: 'https://chat.whatsapp.com/DVDjf2Yrlqu4V0wL9A0ebJ',
             'estado_editorial' => EditorialStatus::Published->value,
@@ -69,8 +69,7 @@ class RevistaContentSeeder extends Seeder
         $contacts = [
             ['Dra. Katherine Mónica Castro Menacho', 'Editora', 'KCASTROM@UNASAM.EDU.PE', '950061184', 'persona'],
             ['Dr. Teodorico Claudio Cristóbal Támara', 'Editor', null, '920656388', 'persona'],
-            ['Revista Derecho y Cultura', 'Correo editorial', 'revistaDC@unasam.edu.pe', null, 'correo'],
-            ['Revista Derecho y Cultura (correo alternativo)', 'Correo editorial recibido', 'revista-dc@unasam.edu.pe', null, 'correo'],
+            ['Revista Derecho y Cultura', 'Correo editorial', 'revistadc@unasam.edu.pe', null, 'correo'],
             ['Corrección de estilo', 'Consultas sobre corrección de estilo', null, '966184141', 'telefono'],
         ];
         foreach ($contacts as $order => [$nombre, $cargo, $email, $telefono, $tipo]) {

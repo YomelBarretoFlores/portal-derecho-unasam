@@ -6,6 +6,7 @@ use App\Models\Autor;
 use App\Models\Revista;
 use App\Models\RevistaEnvio;
 use App\Models\RevistaLineaInvestigacion;
+use App\Models\User;
 use App\Services\BitacoraDeEnvios;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -381,6 +382,51 @@ class EnvioConCuentaTest extends TestCase
 
         $this->assertSame('correccion_recibida', $envio->refresh()->estado);
         $this->assertSame(1, $envio->versiones()->count());
+    }
+
+    public function test_the_author_can_download_their_own_corrected_versions(): void
+    {
+        $this->conCuentas();
+        $autor = $this->autor();
+        $this->actingAs($autor, 'autor')->post(route('revista.envios.store'), $this->manuscrito());
+        $envio = RevistaEnvio::query()->firstOrFail();
+        app(BitacoraDeEnvios::class)->aplicar($envio, 'observado', notaPublica: 'Ajusta la metodología.');
+        $this->actingAs($autor, 'autor')->post(route('revista.autor.envio.correccion', $envio->codigo_seguimiento), [
+            'manuscrito_corregido' => UploadedFile::fake()->create('v2.docx'),
+        ]);
+
+        $url = route('revista.autor.envio.version', [$envio->codigo_seguimiento, 1]);
+
+        $this->actingAs($autor, 'autor')->get(route('revista.autor.envio', $envio->codigo_seguimiento))
+            ->assertOk()->assertSee($url, false)->assertSee('Versión corregida 1');
+
+        $this->actingAs($autor, 'autor')->get($url)
+            ->assertOk()->assertDownload($envio->codigo_seguimiento.'-version-1.docx');
+
+        $this->actingAs($autor, 'autor')
+            ->get(route('revista.autor.envio.version', [$envio->codigo_seguimiento, 2]))->assertNotFound();
+
+        // A fresh session: «auth.session» would otherwise log the intruder out
+        // (302) for carrying the first author's password hash, hiding the 404.
+        $this->flushSession();
+        $intruso = $this->autor(['email' => 'otro.autor@unasam.edu.pe']);
+        $this->actingAs($intruso, 'autor')->get($url)->assertNotFound();
+    }
+
+    public function test_the_author_sees_the_editorial_team_not_the_editors_name(): void
+    {
+        $this->conCuentas();
+        $autor = $this->autor();
+        $this->actingAs($autor, 'autor')->post(route('revista.envios.store'), $this->manuscrito());
+        $envio = RevistaEnvio::query()->firstOrFail();
+
+        $editor = User::factory()->create(['name' => 'Fernando Ríos', 'role' => User::ROLE_EDITOR]);
+        app(BitacoraDeEnvios::class)->aplicar($envio, 'observado', notaPublica: 'Ajusta la metodología.', actor: $editor);
+
+        $this->actingAs($autor, 'autor')->get(route('revista.autor.envio', $envio->codigo_seguimiento))
+            ->assertOk()
+            ->assertDontSee('Fernando Ríos')
+            ->assertSee('Registrado por el equipo editorial');
     }
 
     public function test_a_correction_cannot_be_smuggled_into_someone_elses_submission(): void

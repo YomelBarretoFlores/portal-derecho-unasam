@@ -162,7 +162,7 @@ class BitacoraDeEnvios
         return $this->escribir($envio, 'envio_recibido', [
             'a_estado' => $envio->estado,
             'visible_para_autor' => true,
-        ]);
+        ], sinActor: true);
     }
 
     public function registrarCorreccionDelAutor(RevistaEnvio $envio, ?string $nota, int $numero, ?string $desde = null): RevistaEnvioEvento
@@ -175,13 +175,13 @@ class BitacoraDeEnvios
             'a_estado' => $envio->estado,
             'nota_publica' => trim('Versión '.$numero.' recibida.'.($nota ? ' Nota del autor: '.$nota : '')),
             'visible_para_autor' => true,
-        ]);
+        ], sinActor: true);
     }
 
     /**
      * @param  array<string, mixed>  $datos
      */
-    private function escribir(RevistaEnvio $envio, string $tipo, array $datos, ?Model $actor = null): RevistaEnvioEvento
+    private function escribir(RevistaEnvio $envio, string $tipo, array $datos, ?Model $actor = null, bool $sinActor = false): RevistaEnvioEvento
     {
         /*
          * El guard, explícito: auth('web'), nunca auth() a secas.
@@ -190,6 +190,16 @@ class BitacoraDeEnvios
          * diría que una decisión editorial la tomó el propio interesado.
          */
         $actor ??= auth('web')->user();
+
+        /*
+         * Los eventos que provoca el autor no tienen actor, ni siquiera cuando
+         * hay un editor con sesión en el mismo navegador —el que prueba el
+         * formulario público con el panel abierto—. Sin esto, la recepción y la
+         * corrección quedaban firmadas por ese editor.
+         */
+        if ($sinActor) {
+            $actor = null;
+        }
 
         $evento = $envio->eventos()->create([
             'tipo' => $tipo,

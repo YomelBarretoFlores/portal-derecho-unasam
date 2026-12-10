@@ -60,8 +60,10 @@
                                 <p class="mt-3 leading-relaxed">{{ $evento->nota_publica }}</p>
                             @endif
 
-                            @if ($evento->actor_para_mostrar)
-                                <p class="mt-3 text-sm text-stone-600">Registrado por {{ $evento->actor_para_mostrar }}</p>
+                            {{-- Al autor se le habla en nombre del equipo, no de la persona:
+                                 el nombre del editor queda en el panel para el registro interno. --}}
+                            @if ($evento->actor_type)
+                                <p class="mt-3 text-sm text-stone-600">Registrado por el equipo editorial</p>
                             @endif
                         </li>
                     @endforeach
@@ -76,6 +78,13 @@
                     <li>
                         <a class="boton-revista w-full justify-center" href="{{ route('revista.autor.envio.archivo', [$envio->codigo_seguimiento, $tipo]) }}">
                             Descargar {{ $etiqueta }}
+                        </a>
+                    </li>
+                @endforeach
+                @foreach ($versiones as $version)
+                    <li>
+                        <a class="boton-revista w-full justify-center" href="{{ route('revista.autor.envio.version', [$envio->codigo_seguimiento, $version->numero]) }}">
+                            Descargar Versión corregida {{ $version->numero }}
                         </a>
                     </li>
                 @endforeach

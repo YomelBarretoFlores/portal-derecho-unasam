@@ -52,7 +52,10 @@ class RevistaRegresionesTest extends TestCase
 
         $envio->moverEstadoA('observado');
         $envio->save();
-        $this->postCorrection($envio)->assertRedirect(route('revista.envios'));
+        // Lands on the confirmation itself: the form sits far down the page,
+        // and a redirect to the top left the author seeing no answer at all.
+        $this->postCorrection($envio)->assertRedirect(route('revista.envios').'#correccion-recibida');
+        $this->get(route('revista.envios'))->assertSee('id="correccion-recibida"', false);
         $this->assertSame('correccion_recibida', $envio->refresh()->estado);
         $this->assertCount(1, $envio->versiones);
     }

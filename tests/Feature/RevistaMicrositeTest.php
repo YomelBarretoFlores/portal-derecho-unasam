@@ -119,7 +119,7 @@ class RevistaMicrositeTest extends TestCase
             'codigo_seguimiento' => strtolower($envio->codigo_seguimiento),
             'email_institucional_correccion' => 'autor@universidad.edu.pe',
             'manuscrito_corregido' => $this->docx('corregido.docx'),
-        ])->assertRedirect(route('revista.envios'));
+        ])->assertRedirect(route('revista.envios').'#correccion-recibida');
         $this->assertSame('correccion_recibida', $envio->refresh()->estado);
         $this->assertCount(1, $envio->versiones);
         $this->assertDatabaseCount('notifications', 4);

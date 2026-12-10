@@ -128,6 +128,8 @@ Route::prefix('revista')->name('revista.autor.')->group(function (): void {
         Route::get('/mis-envios', [MisEnviosController::class, 'index'])->name('mis-envios');
         Route::get('/mis-envios/{codigo}', [MisEnviosController::class, 'show'])->name('envio');
         Route::get('/mis-envios/{codigo}/archivo/{tipo}', [MisEnviosController::class, 'archivo'])->name('envio.archivo');
+        Route::get('/mis-envios/{codigo}/version/{numero}', [MisEnviosController::class, 'version'])
+            ->whereNumber('numero')->name('envio.version');
         Route::post('/mis-envios/{codigo}/correccion', [MisEnviosController::class, 'correccion'])
             ->middleware('throttle:5,60')->name('envio.correccion');
     });

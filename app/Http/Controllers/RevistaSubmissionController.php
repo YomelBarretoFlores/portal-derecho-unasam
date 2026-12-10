@@ -203,7 +203,9 @@ class RevistaSubmissionController extends Controller
 
         $submissions->addCorrection($envio, $request->file('manuscrito_corregido'), $data['nota_autor'] ?? null);
 
-        return to_route('revista.envios')->with('correction_success', true);
+        // Al aviso, no a lo alto de la página: el formulario está muy abajo y,
+        // sin el ancla, el autor no veía ninguna respuesta tras enviar.
+        return to_route('revista.envios')->withFragment('correccion-recibida')->with('correction_success', true);
     }
 
     /**

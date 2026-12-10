@@ -5,6 +5,7 @@ namespace App\Notifications\Autor;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
 
 /**
  * El correo con el enlace para elegir una contraseña nueva.
@@ -22,6 +23,21 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 class RestablecerContrasena extends ResetPassword implements ShouldQueue
 {
     use Queueable;
+
+    /** En español: el texto de serie de Laravel llegaba en inglés. */
+    public function toMail($notifiable): MailMessage
+    {
+        $minutos = (int) config('auth.passwords.autores.expire', 60);
+
+        return (new MailMessage)
+            ->subject('Elige una contraseña nueva')
+            ->greeting('Hola:')
+            ->line('Recibimos una solicitud para cambiar la contraseña de tu cuenta de autor.')
+            ->action('Elegir una contraseña nueva', $this->resetUrl($notifiable))
+            ->line('El enlace caduca en '.$minutos.' minutos.')
+            ->line('Si no pediste el cambio, ignora este mensaje: tu contraseña sigue siendo la misma.')
+            ->salutation('Equipo editorial');
+    }
 
     protected function resetUrl($notifiable): string
     {
